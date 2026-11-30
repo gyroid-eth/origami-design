@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { hostname as osHostname, homedir } from "node:os";
 import { spawn } from "node:child_process";
 import { dirname, join } from "node:path";
@@ -758,15 +759,47 @@ export class DurableDocumentStore {
   }
 }
 
-async function acquireWriterLock(storeDir, identity, { lockfPath = "/usr/bin/lockf" } = {}) {
+function resolveWriterLockCommand(lockfPath) {
+  if (lockfPath !== undefined) {
+    const isFlock = /(?:^|\/)flock$/.test(String(lockfPath));
+    return {
+      bin: lockfPath,
+      args: (path) => (isFlock
+        ? ["-n", "-E", "75", path, "/bin/sh", "-c", "printf READY >&3; cat"]
+        : ["-kw", "-t", "0", path, "/bin/sh", "-c", "printf READY >&3; cat"]),
+    };
+  }
+  if (existsSync("/usr/bin/lockf")) {
+    return {
+      bin: "/usr/bin/lockf",
+      args: (path) => ["-kw", "-t", "0", path, "/bin/sh", "-c", "printf READY >&3; cat"],
+    };
+  }
+  for (const flockBin of ["/usr/bin/flock", "/bin/flock"]) {
+    if (existsSync(flockBin)) {
+      return {
+        bin: flockBin,
+        args: (path) => ["-n", "-E", "75", path, "/bin/sh", "-c", "printf READY >&3; cat"],
+      };
+    }
+  }
+  return {
+    bin: "/usr/bin/lockf",
+    args: (path) => ["-kw", "-t", "0", path, "/bin/sh", "-c", "printf READY >&3; cat"],
+  };
+}
+
+async function acquireWriterLock(storeDir, identity, { lockfPath } = {}) {
   await mkdir(storeDir, { recursive: true });
   const path = join(storeDir, "writer.lock");
-  // macOS lockf is an advisory kernel lock: it is released automatically if the
-  // host crashes. The child holds the lock while reading stdin; a closed parent
-  // pipe terminates it, so a stale metadata file never masquerades as a live lock.
+  const helper = resolveWriterLockCommand(lockfPath);
+  const resolvedLockfPath = helper.bin;
+  // Advisory kernel lock (macOS lockf / Linux flock): released automatically if
+  // the host crashes. The child holds the lock while reading stdin; a closed
+  // parent pipe terminates it, so stale metadata never masquerades as a live lock.
   const processHandle = spawn(
-    lockfPath,
-    ["-kw", "-t", "0", path, "/bin/sh", "-c", "printf READY >&3; cat"],
+    resolvedLockfPath,
+    helper.args(path),
     { stdio: ["pipe", "ignore", "pipe", "pipe"] },
   );
   await new Promise((resolve, reject) => {
@@ -790,33 +823,34 @@ async function acquireWriterLock(storeDir, identity, { lockfPath = "/usr/bin/loc
       processHandle.kill("SIGKILL");
       finish(reject, new StoreError("writer_lock_timeout", `timed out acquiring ${path}`, 503, {
         path,
-        lockfPath,
+        lockfPath: resolvedLockfPath,
         stderr: stderrText(),
       }));
     }, 5_000);
     processHandle.once("error", (error) => finish(reject, new StoreError(
       "writer_lock_unavailable",
-      `failed to start writer lock helper ${lockfPath}: ${error.message}`,
+      `failed to start writer lock helper ${resolvedLockfPath}: ${error.message}`,
       503,
-      { path, lockfPath, spawnCode: error.code || null, stderr: stderrText() },
+      { path, lockfPath: resolvedLockfPath, spawnCode: error.code || null, stderr: stderrText() },
     )));
     processHandle.once("exit", (exitCode, signal) => {
-      // macOS lockf(1) reports a non-blocking contention timeout as EX_TEMPFAIL.
-      // Other exits mean the helper itself failed; calling those "held" sends an
-      // operator looking for a lock owner that does not exist.
+      // macOS lockf(1) and Linux flock(1) with -E 75 report non-blocking
+      // contention as exit code 75 (EX_TEMPFAIL). Other exits mean the helper
+      // itself failed; calling those "held" sends an operator looking for a
+      // lock owner that does not exist.
       if (exitCode === 75) {
         finish(reject, new StoreError("writer_lock_held", `store writer lock is already held: ${path}`, 423, {
           path,
-          lockfPath,
+          lockfPath: resolvedLockfPath,
           exitCode,
           signal,
           stderr: stderrText(),
         }));
         return;
       }
-      finish(reject, new StoreError("writer_lock_unavailable", `writer lock helper ${lockfPath} failed`, 503, {
+      finish(reject, new StoreError("writer_lock_unavailable", `writer lock helper ${resolvedLockfPath} failed`, 503, {
         path,
-        lockfPath,
+        lockfPath: resolvedLockfPath,
         exitCode,
         signal,
         stderr: stderrText(),
