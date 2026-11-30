@@ -1,0 +1,19 @@
+Origami Simulator vendored oracle
+
+This directory contains a local, minimally modified copy of Origami Simulator
+for the origami-design B0' iframe oracle spike.
+
+Upstream:
+  Origami Simulator
+  Amanda Ghassaei, Erik Demaine, Neil Gershenfeld
+  https://github.com/amandaghassaei/OrigamiSimulator
+
+License:
+  MIT. See LICENSE in this directory.
+
+Local modifications:
+  - Added postMessage readback of dynamic solver positions and metrics after
+    the existing GPUMath readPixels path.
+  - Added thin postMessage control ops for importFold/importSVG,
+    setCreasePercent, step, getPositions, pause/resume, and setNumSteps.
+  - Added oracle.mjs and probe files for parent-frame control.

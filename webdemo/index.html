@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M1 Vertex Snap Web Demo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172026;
+      --muted: #5f6f78;
+      --panel: #f7f9f7;
+      --line: #d6ddd9;
+      --mountain: #d62929;
+      --valley: #2468d8;
+      --smooth: #e64b9b;
+      --surface-a: #3f8fc0;
+      --surface-b: #f0b34d;
+      --bg: #eef3ee;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+      overflow: hidden;
+    }
+
+    body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+    }
+
+    #stage {
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(238, 243, 238, 0.86)),
+        radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.95), rgba(223, 232, 225, 0.2) 54%, rgba(197, 211, 202, 0.42));
+    }
+
+    canvas.webgl {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    #titlebar {
+      position: absolute;
+      top: 20px;
+      left: 22px;
+      right: 22px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      pointer-events: none;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 700px;
+      font-size: clamp(1.55rem, 3.4vw, 3.3rem);
+      line-height: 1.02;
+      font-weight: 760;
+    }
+
+    .tagline {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: clamp(0.82rem, 1.4vw, 0.98rem);
+      line-height: 1.45;
+    }
+
+    .legend {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      max-width: 270px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .key {
+      width: 24px;
+      height: 3px;
+      border-radius: 999px;
+      display: inline-block;
+      background: #111;
+    }
+
+    .key.mountain {
+      background: var(--mountain);
+    }
+
+    .key.valley {
+      background: repeating-linear-gradient(90deg, var(--valley) 0 7px, transparent 7px 11px);
+    }
+
+    .key.smooth {
+      height: 5px;
+      background: var(--smooth);
+    }
+
+    #pulse {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, rgba(230, 75, 155, 0.18), transparent 28%);
+      opacity: 0;
+      transition: opacity 80ms linear;
+    }
+
+    aside {
+      min-width: 0;
+      border-left: 1px solid var(--line);
+      background: rgba(247, 249, 247, 0.96);
+      display: grid;
+      grid-template-rows: auto auto auto minmax(220px, 1fr) auto;
+      gap: 18px;
+      padding: 22px;
+    }
+
+    .readout {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .metric {
+      min-width: 0;
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+    }
+
+    .value {
+      display: block;
+      margin-top: 5px;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .control {
+      display: grid;
+      gap: 12px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--smooth);
+    }
+
+    .phase-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mode-controls {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+    }
+
+    button {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 6px;
+      font: inherit;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    button[aria-pressed="true"] {
+      border-color: var(--smooth);
+      background: #fff0f7;
+      color: #9b1c5a;
+    }
+
+    .strain-bar {
+      display: grid;
+      grid-template-columns: auto minmax(72px, 1fr) auto;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.74rem;
+      white-space: nowrap;
+    }
+
+    .strain-bar[hidden] {
+      display: none;
+    }
+
+    .strain-bar i {
+      display: block;
+      height: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(23, 32, 38, 0.16);
+      background: linear-gradient(90deg, #2b6fcf, #ffffff 48%, #d8342a);
+    }
+
+    #chart {
+      width: 100%;
+      min-height: 220px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+    }
+
+    .status {
+      min-height: 36px;
+      color: var(--muted);
+      font-size: 0.83rem;
+      line-height: 1.45;
+    }
+
+    .status strong {
+      color: var(--ink);
+      font-weight: 680;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(48vh, 1fr) auto;
+        overflow: auto;
+      }
+
+      #stage {
+        min-height: 52vh;
+      }
+
+      aside {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        grid-template-rows: auto auto auto 210px auto;
+        padding: 16px;
+      }
+
+      #titlebar {
+        top: 14px;
+        left: 14px;
+        right: 14px;
+        flex-direction: column;
+      }
+
+      .legend {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="stage">
+    <canvas class="webgl" id="scene"></canvas>
+    <div id="pulse"></div>
+    <div id="titlebar">
+      <div>
+        <h1>M1 vertex snap</h1>
+        <div class="tagline">頂点を押すとパチンと裏返る = 折り紙の双安定 / Push the vertex and it snaps through = bistable origami.</div>
+      </div>
+      <div class="legend" aria-label="line legend">
+        <span><i class="key mountain"></i>M mountain</span>
+        <span><i class="key valley"></i>V valley</span>
+        <span><i class="key smooth"></i>smooth PTD</span>
+      </div>
+    </div>
+  </main>
+  <aside>
+    <div class="readout">
+      <div class="metric">
+        <span class="label">h</span>
+        <span class="value" id="hValue">0.000</span>
+      </div>
+      <div class="metric">
+        <span class="label">energy</span>
+        <span class="value" id="energyValue">0.000</span>
+      </div>
+      <div class="metric">
+        <span class="label">edge</span>
+        <span class="value" id="edgeValue">0</span>
+      </div>
+    </div>
+    <div class="control">
+      <input id="phase" type="range" min="0" max="1" step="0.001" value="0" aria-label="push release phase">
+      <div class="phase-row">
+        <span>push</span>
+        <span id="phaseValue">0%</span>
+        <span>release</span>
+      </div>
+    </div>
+    <div class="mode-controls">
+      <button id="strainToggle" type="button" aria-pressed="false">strain view</button>
+      <div id="strainBar" class="strain-bar" hidden>
+        <span>low ψ</span>
+        <i></i>
+        <span>high ψ</span>
+      </div>
+    </div>
+    <canvas id="chart"></canvas>
+    <div class="status" id="status">Loading snap frames...</div>
+  </aside>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+    const sceneCanvas = document.getElementById("scene");
+    const phaseInput = document.getElementById("phase");
+    const phaseValue = document.getElementById("phaseValue");
+    const hValue = document.getElementById("hValue");
+    const energyValue = document.getElementById("energyValue");
+    const edgeValue = document.getElementById("edgeValue");
+    const chartCanvas = document.getElementById("chart");
+    const statusEl = document.getElementById("status");
+    const pulseEl = document.getElementById("pulse");
+    const strainToggle = document.getElementById("strainToggle");
+    const strainBar = document.getElementById("strainBar");
+
+    const renderer = new THREE.WebGLRenderer({ canvas: sceneCanvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(38, 1, 0.05, 100);
+    camera.position.set(2.7, -3.2, 2.05);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.target.set(0, 0, 0);
+
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x94a39a, 1.8));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.8);
+    keyLight.position.set(3, -4, 5);
+    scene.add(keyLight);
+
+    const root = new THREE.Group();
+    root.rotation.x = -0.08;
+    scene.add(root);
+
+    const surfaceGeometry = new THREE.BufferGeometry();
+    const surfaceMaterial = new THREE.MeshStandardMaterial({
+      side: THREE.DoubleSide,
+      vertexColors: true,
+      roughness: 0.62,
+      metalness: 0.02,
+      transparent: true,
+      opacity: 0.82,
+    });
+    const surfaceMesh = new THREE.Mesh(surfaceGeometry, surfaceMaterial);
+    root.add(surfaceMesh);
+
+    const nodeMarker = new THREE.Mesh(
+      new THREE.SphereGeometry(0.055, 24, 16),
+      new THREE.MeshStandardMaterial({ color: 0x172026, roughness: 0.38 })
+    );
+    root.add(nodeMarker);
+
+    const snapHalo = new THREE.Mesh(
+      new THREE.SphereGeometry(0.12, 32, 16),
+      new THREE.MeshBasicMaterial({ color: 0xe64b9b, transparent: true, opacity: 0.0 })
+    );
+    root.add(snapHalo);
+
+    const lineGroup = new THREE.Group();
+    root.add(lineGroup);
+
+    const colors = {
+      mountain: 0xd62929,
+      valley: 0x2468d8,
+      smooth: 0xe64b9b,
+      boundary: 0x172026,
+    };
+
+    let payload = null;
+    let frames = [];
+    let currentPhase = 0;
+    let lineObjects = [];
+    let strainMode = false;
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function mixFrame(phase) {
+      const scaled = phase * (frames.length - 1);
+      const leftIndex = Math.max(0, Math.min(frames.length - 1, Math.floor(scaled)));
+      const rightIndex = Math.max(0, Math.min(frames.length - 1, leftIndex + 1));
+      const t = scaled - leftIndex;
+      const left = frames[leftIndex];
+      const right = frames[rightIndex];
+      const mixPoints = (key) => left[key].map((point, index) => {
+        const other = right[key][index];
+        return [
+          lerp(point[0], other[0], t),
+          lerp(point[1], other[1], t),
+          lerp(point[2], other[2], t),
+        ];
+      });
+      const creases = left.creases.map((crease, index) => {
+        const other = right.creases[index];
+        return {
+          ...crease,
+          rho_deg: lerp(crease.rho_deg, other.rho_deg, t),
+          deviation_abs_deg: lerp(crease.deviation_abs_deg, other.deviation_abs_deg, t),
+          smoothing: lerp(crease.smoothing, other.smoothing, t),
+          assignment: t < 0.5 ? crease.assignment : other.assignment,
+          fold_sign: t < 0.5 ? crease.fold_sign : other.fold_sign,
+        };
+      });
+      const strain = {};
+      strain.facet_bend_psi_deg = left.strain.facet_bend_psi_deg.map((value, index) => lerp(value, right.strain.facet_bend_psi_deg[index], t));
+      strain.facet_bend_abs_deg = left.strain.facet_bend_abs_deg.map((value, index) => lerp(value, right.strain.facet_bend_abs_deg[index], t));
+      strain.crease_deviation_abs_deg = left.strain.crease_deviation_abs_deg.map((value, index) => lerp(value, right.strain.crease_deviation_abs_deg[index], t));
+      strain.max_facet_bend_abs_deg = lerp(left.strain.max_facet_bend_abs_deg, right.strain.max_facet_bend_abs_deg, t);
+      strain.max_crease_deviation_abs_deg = lerp(left.strain.max_crease_deviation_abs_deg, right.strain.max_crease_deviation_abs_deg, t);
+      return {
+        ...left,
+        phase,
+        h: lerp(left.h, right.h, t),
+        energy: lerp(left.energy, right.energy, t),
+        snap_intensity: lerp(left.snap_intensity, right.snap_intensity, t),
+        vertices: mixPoints("vertices"),
+        surface_vertices: mixPoints("surface_vertices"),
+        facet_z: left.facet_z.map((value, index) => lerp(value, right.facet_z[index], t)),
+        creases,
+        strain,
+        smoothed_edge: {
+          ...left.smoothed_edge,
+          smoothing: lerp(left.smoothed_edge.smoothing, right.smoothed_edge.smoothing, t),
+          rho_deg: lerp(left.smoothed_edge.rho_deg, right.smoothed_edge.rho_deg, t),
+        },
+      };
+    }
+
+    function colorForZ(z) {
+      const [zMin, zMax] = payload.metadata.z_range;
+      const u = Math.max(0, Math.min(1, (z - zMin) / Math.max(zMax - zMin, 1e-9)));
+      const low = new THREE.Color(0x3f8fc0);
+      const mid = new THREE.Color(0xf7f9f7);
+      const high = new THREE.Color(0xf0b34d);
+      if (u < 0.5) return low.lerp(mid, u / 0.5);
+      return mid.lerp(high, (u - 0.5) / 0.5);
+    }
+
+    function colorForStrain(absPsi) {
+      const maxPsi = payload.metadata.strain_range.facet_bend_abs_deg[1];
+      const u = Math.max(0, Math.min(1, absPsi / Math.max(maxPsi * 0.5, 1e-9)));
+      const low = new THREE.Color(0x2b6fcf);
+      const mid = new THREE.Color(0xffffff);
+      const high = new THREE.Color(0xd8342a);
+      if (u < 0.5) return low.lerp(mid, u / 0.5);
+      return mid.lerp(high, (u - 0.5) / 0.5);
+    }
+
+    function updateSurface(frame) {
+      const positions = new Float32Array(frame.surface_vertices.length * 3);
+      for (let i = 0; i < frame.surface_vertices.length; i += 1) {
+        const point = frame.surface_vertices[i];
+        positions[3 * i + 0] = point[0];
+        positions[3 * i + 1] = point[1];
+        positions[3 * i + 2] = point[2];
+      }
+
+      if (!surfaceGeometry.index) {
+        const indices = [];
+        for (const face of payload.topology.surface_faces) {
+          indices.push(...face.vertices);
+        }
+        surfaceGeometry.setIndex(indices);
+      }
+
+      const colorAttr = new Float32Array(frame.surface_vertices.length * 3);
+      for (const face of payload.topology.surface_faces) {
+        const facet = face.facet;
+        const color = strainMode
+          ? colorForStrain(frame.strain.facet_bend_abs_deg[facet])
+          : colorForZ(frame.facet_z[facet]);
+        for (const index of face.vertices) {
+          colorAttr[3 * index + 0] = color.r;
+          colorAttr[3 * index + 1] = color.g;
+          colorAttr[3 * index + 2] = color.b;
+        }
+      }
+      surfaceGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      surfaceGeometry.setAttribute("color", new THREE.BufferAttribute(colorAttr, 3));
+      surfaceGeometry.computeVertexNormals();
+    }
+
+    function makeLine(edge, material) {
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute("position", new THREE.BufferAttribute(new Float32Array(6), 3));
+      const line = new THREE.Line(geometry, material);
+      line.computeLineDistances();
+      return { line, edge };
+    }
+
+    function lineMaterialForCrease(crease) {
+      const maxDeviation = payload.metadata.strain_range.crease_deviation_abs_deg[1];
+      const strainAlpha = 0.28 + 0.72 * Math.max(0, Math.min(1, crease.deviation_abs_deg / Math.max(maxDeviation, 1e-9)));
+      const opacity = strainMode ? strainAlpha : 0.95;
+      if (crease.assignment === "smooth") {
+        return new THREE.LineBasicMaterial({ color: colors.smooth, transparent: true, opacity: Math.max(opacity, 0.82) });
+      }
+      if (crease.assignment === "V") {
+        return new THREE.LineDashedMaterial({ color: colors.valley, dashSize: 0.08, gapSize: 0.055, transparent: true, opacity });
+      }
+      return new THREE.LineBasicMaterial({ color: colors.mountain, transparent: true, opacity });
+    }
+
+    function rebuildLines(frame) {
+      for (const item of lineObjects) lineGroup.remove(item.line);
+      lineObjects = [];
+      for (const edge of payload.topology.boundary_edges) {
+        const item = makeLine(edge, new THREE.LineBasicMaterial({ color: colors.boundary, transparent: true, opacity: 0.8 }));
+        lineObjects.push(item);
+        lineGroup.add(item.line);
+      }
+      for (const crease of frame.creases) {
+        const topo = payload.topology.creases[crease.index];
+        const item = makeLine(topo.vertices, lineMaterialForCrease(crease));
+        lineObjects.push(item);
+        lineGroup.add(item.line);
+      }
+    }
+
+    function updateLines(frame, force = false) {
+      if (force || lineObjects.length === 0) rebuildLines(frame);
+      let cursor = 0;
+      const updateItem = (item) => {
+        const [a, b] = item.edge;
+        const p0 = frame.vertices[a];
+        const p1 = frame.vertices[b];
+        const pos = item.line.geometry.attributes.position.array;
+        pos[0] = p0[0]; pos[1] = p0[1]; pos[2] = p0[2];
+        pos[3] = p1[0]; pos[4] = p1[1]; pos[5] = p1[2];
+        item.line.geometry.attributes.position.needsUpdate = true;
+        item.line.computeLineDistances();
+      };
+      for (const item of lineObjects) {
+        updateItem(item);
+        cursor += 1;
+      }
+      const creaseStart = payload.topology.boundary_edges.length;
+      for (let i = 0; i < frame.creases.length; i += 1) {
+        const crease = frame.creases[i];
+        const object = lineObjects[creaseStart + i].line;
+        object.material.dispose();
+        object.material = lineMaterialForCrease(crease);
+        object.scale.setScalar(1 + crease.smoothing * 0.02);
+      }
+    }
+
+    function updateReadout(frame) {
+      hValue.textContent = frame.h.toFixed(3);
+      energyValue.textContent = frame.energy.toFixed(3);
+      edgeValue.textContent = String(frame.smoothed_edge.index);
+      phaseValue.textContent = `${Math.round(frame.phase * 100)}%`;
+      statusEl.innerHTML = `<strong>${frame.direction}</strong> | smooth edge ${frame.smoothed_edge.index} | rho ${frame.smoothed_edge.rho_deg.toFixed(1)} deg | ψ max ${frame.strain.max_facet_bend_abs_deg.toFixed(1)} deg`;
+      pulseEl.style.opacity = String(Math.min(0.45, frame.snap_intensity * 0.45));
+    }
+
+    function resizeChart() {
+      const rect = chartCanvas.getBoundingClientRect();
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      chartCanvas.width = Math.max(1, Math.floor(rect.width * ratio));
+      chartCanvas.height = Math.max(1, Math.floor(rect.height * ratio));
+    }
+
+    function drawChart(frame) {
+      const ctx = chartCanvas.getContext("2d");
+      const w = chartCanvas.width;
+      const h = chartCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+      const pad = Math.round(Math.min(w, h) * 0.13);
+      const chart = payload.metadata.energy_chart;
+      const [eMin, eMax] = chart.energy_range || payload.metadata.energy_range;
+      const [hMin, hMax] = chart.h_range || payload.metadata.h_range;
+      const pointFor = (row) => {
+        const x = pad + ((row.h - hMin) / Math.max(hMax - hMin, 1e-9)) * (w - 2 * pad);
+        const y = h - pad - ((row.energy - eMin) / Math.max(eMax - eMin, 1e-9)) * (h - 2 * pad);
+        return [x, y, row];
+      };
+      ctx.strokeStyle = "#d6ddd9";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad, pad);
+      ctx.lineTo(pad, h - pad);
+      ctx.lineTo(w - pad, h - pad);
+      ctx.stroke();
+      const drawMeasuredTrace = (direction, color, alpha) => {
+        const rows = payload.energy_curve.filter((row) => row.direction === direction);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = Math.max(1, w * 0.003);
+        ctx.setLineDash([Math.max(4, w * 0.01), Math.max(4, w * 0.012)]);
+        ctx.beginPath();
+        rows.map(pointFor).forEach(([x, y], index) => {
+          if (index === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        const arrowIndex = Math.max(1, Math.min(rows.length - 2, Math.floor(rows.length * (direction === "push" ? 0.36 : 0.64))));
+        const [x0, y0] = pointFor(rows[arrowIndex - 1]);
+        const [x1, y1] = pointFor(rows[arrowIndex + 1]);
+        const angle = Math.atan2(y1 - y0, x1 - x0);
+        const size = Math.max(6, w * 0.015);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x1 - size * Math.cos(angle - 0.48), y1 - size * Math.sin(angle - 0.48));
+        ctx.lineTo(x1 - size * Math.cos(angle + 0.48), y1 - size * Math.sin(angle + 0.48));
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      };
+      drawMeasuredTrace("release", "#e64b9b", 0.26);
+      drawMeasuredTrace("push", "#172026", 0.22);
+
+      const landscape = chart.landscape;
+      ctx.save();
+      ctx.strokeStyle = "#172026";
+      ctx.lineWidth = Math.max(3, w * 0.007);
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      landscape.map(pointFor).forEach(([x, y], index) => {
+        if (index === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      ctx.restore();
+
+      const labels = chart.landmarks;
+      ctx.font = `${Math.max(10, Math.round(w * 0.024))}px system-ui, sans-serif`;
+      for (const item of [labels.well_A, labels.barrier, labels.well_B]) {
+        const [lx, ly] = pointFor(item);
+        ctx.fillStyle = item.label === "barrier" ? "#9b1c5a" : "#5f6f78";
+        ctx.beginPath();
+        ctx.arc(lx, ly, Math.max(3, w * 0.007), 0, Math.PI * 2);
+        ctx.fill();
+        const text = item.label === "well B popped" ? `well B, U=${item.energy.toFixed(1)}` : item.label;
+        ctx.fillText(text, Math.min(w - pad - 82, lx + 7), Math.max(pad + 12, ly - 7));
+      }
+      const x = pad + ((frame.h - hMin) / Math.max(hMax - hMin, 1e-9)) * (w - 2 * pad);
+      const y = h - pad - ((frame.energy - eMin) / Math.max(eMax - eMin, 1e-9)) * (h - 2 * pad);
+      ctx.fillStyle = "#e64b9b";
+      ctx.beginPath();
+      ctx.arc(x, y, Math.max(5, w * 0.013), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#5f6f78";
+      ctx.font = `${Math.max(11, Math.round(w * 0.028))}px system-ui, sans-serif`;
+      ctx.fillText("U(h)", pad, pad - 8);
+      ctx.fillText("h", w - pad - 10, h - 9);
+      ctx.fillStyle = "#172026";
+      ctx.fillText("landscape", pad + 10, h - pad + 18);
+      ctx.fillStyle = "#5f6f78";
+      ctx.fillText("measured path", pad + 92, h - pad + 18);
+      ctx.fillStyle = "#9b1c5a";
+      ctx.fillText("release", pad + 194, h - pad + 18);
+    }
+
+    function updatePhase(phase, forceLines = false) {
+      currentPhase = Math.max(0, Math.min(1, phase));
+      phaseInput.value = String(currentPhase);
+      const frame = mixFrame(currentPhase);
+      updateSurface(frame);
+      updateLines(frame, forceLines);
+      const vertex = frame.vertices[0];
+      nodeMarker.position.set(vertex[0], vertex[1], vertex[2]);
+      snapHalo.position.copy(nodeMarker.position);
+      snapHalo.material.opacity = frame.snap_intensity * 0.35;
+      snapHalo.scale.setScalar(1 + frame.snap_intensity * 1.3);
+      updateReadout(frame);
+      drawChart(frame);
+    }
+
+    function resize() {
+      const rect = sceneCanvas.parentElement.getBoundingClientRect();
+      renderer.setSize(rect.width, rect.height, false);
+      camera.aspect = rect.width / Math.max(rect.height, 1);
+      camera.updateProjectionMatrix();
+      resizeChart();
+      if (payload) drawChart(mixFrame(currentPhase));
+    }
+
+    function animate() {
+      controls.update();
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    }
+
+    phaseInput.addEventListener("input", () => updatePhase(Number(phaseInput.value)));
+    strainToggle.addEventListener("click", () => {
+      strainMode = !strainMode;
+      strainToggle.setAttribute("aria-pressed", String(strainMode));
+      strainBar.hidden = !strainMode;
+      updatePhase(currentPhase, true);
+    });
+    window.addEventListener("resize", resize);
+
+    fetch("data/snap_frames.json")
+      .then((response) => {
+        if (!response.ok) throw new Error(`snap_frames.json ${response.status}`);
+        return response.json();
+      })
+      .then((data) => {
+        payload = data;
+        frames = payload.frames;
+        resize();
+        updatePhase(0, true);
+        statusEl.textContent = "Ready";
+        animate();
+      })
+      .catch((error) => {
+        statusEl.textContent = `Could not load data: ${error.message}`;
+      });
+  </script>
+</body>
+</html>

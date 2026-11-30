@@ -1,0 +1,1197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Origami Physics Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- html-to-image 1.11.13 (MIT) — SVG foreignObject approach; no iframe cloning -->
+  <!-- html2canvas 1.4.1 (MIT) — vendored; kept as fallback but not used for fullPagePNG -->
+  <script src="vendor/html-to-image.js"></script>
+  <link rel="stylesheet" href="ui/base.css">
+  <link rel="stylesheet" href="ui/controls.css">
+  <link rel="stylesheet" href="ui/presentation.css">
+</head>
+<body>
+  <!-- Full-width top layer (Shuto 2026-07-14): the app title sits alone on the top
+       row; nothing else shares its height, so the three panes below (3D view /
+       crease pattern / control panel) all start at the same line. Model name sits
+       under the title; solve status + mode chip anchor the right. -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-brand">
+      <div class="topbar-titleline">
+        <h1>Origami physics playground</h1>
+        <span class="topbar-credit">developed by Biomatter Lab</span>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span class="topbar-model" id="modelBadge">Miura sheet</span>
+      <div class="status" id="status">Loading solver worker...</div>
+      <div class="mode-row">
+        <span class="mode-chip" id="modeChip" data-mode="idle" title="Solve mode — auto-selected. Fast (live) while moving; Reference (exact) once settled. Backend is the exact CPU solver for now.">idle</span>
+        <span class="mode-note" id="modeNote" aria-live="polite"></span>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="workbench" id="workbench">
+      <div class="viewport3d" id="viewport3d">
+        <canvas id="scene" aria-label="origami physics scene"></canvas>
+        <span class="pane-label">3D view</span>
+        <canvas id="axisGizmo" aria-label="xyz axis gizmo"></canvas>
+        <!-- offload/import-centric (NobleEuler): generic-tool boot state. No special
+             models ship in the app; the user imports a pattern. Shown until a model
+             loads (hidden in applyState); pointer-events:none so drop/orbit pass through. -->
+        <div id="importPrompt" class="import-prompt">
+          <div class="import-prompt-title">Import a model to begin</div>
+          <div class="import-prompt-hint">Drop a file here · or browse the library</div>
+        </div>
+        <!-- Phase2 build overlay (NobleEuler): shown while a model build is in flight
+             (large tessellations can take many seconds). Elapsed timer + Cancel, which
+             terminates and recreates the worker (true abort). pointer-events:auto so the
+             cancel is clickable; only shown after a short delay so fast loads don't flash. -->
+        <div id="buildOverlay" style="position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; gap:14px; text-align:center; pointer-events:auto; backdrop-filter:blur(2px);">
+          <div class="build-spinner" aria-hidden="true"></div>
+          <div id="buildPhase" style="font-size:15px; color:#c7cedb;">Building model…</div>
+          <div id="buildElapsed" class="value" style="font-size:12px; opacity:.7;">0.0 s</div>
+          <button id="buildCancel" type="button">Cancel</button>
+        </div>
+        <!-- Shuto要望 (2026-07-09): fold progress is the most-used control, so mirror it as a
+             slim bar pinned to the bottom of the 3D view. Drives the same logic as the panel
+             slider (#foldSlider); syncFoldSliderMirror() keeps the two in step. -->
+        <div class="viewport-fold" id="viewportFold">
+          <span class="viewport-fold-label">Fold</span>
+          <input id="foldSliderView" type="range" min="0" max="1" step="0.01" value="0" aria-label="Fold progress">
+          <span class="viewport-fold-val" id="foldSliderViewVal">0%</span>
+        </div>
+      </div>
+      <div class="cp-splitter" id="cpSplitter" role="separator" aria-label="resize crease pattern panel" aria-orientation="vertical">
+        <button class="cp-collapse" id="cpCollapse" type="button" aria-pressed="false" title="collapse crease pattern">&gt;</button>
+      </div>
+      <section class="cp-panel" aria-label="crease pattern panel">
+        <canvas id="creasePattern" aria-label="2D crease pattern"></canvas>
+        <!-- Peer-pane parity (Shuto 2026-07-14): both canvas views read as "canvas +
+             floating chrome". The 3D view carries its title/badges in the corners and
+             its primary control (Fold) in a flat bar at the base; the CP mirrors that —
+             title top-left, metadata top-right, and every operating control in a flat
+             bottom bar sharing the fold bar's design language (bg-2, 1px divider, no
+             radius/shadow). -->
+        <div class="pane-label">Crease pattern</div>
+        <div class="cp-status" id="cpStatus">pattern loading</div>
+        <div class="cp-tools" id="cpTools">
+          <div class="cp-edit-toolbar" id="cpEditToolbar" aria-label="Crease pattern edit tools" hidden>
+            <button type="button" data-cp-pen="M" aria-pressed="true" title="Mountain pen">M</button>
+            <button type="button" data-cp-pen="V" aria-pressed="false" title="Valley pen">V</button>
+            <button type="button" data-cp-pen="B" aria-pressed="false" title="Boundary pen">B</button>
+            <button type="button" data-cp-tool="add" aria-pressed="true">Add</button>
+            <button type="button" data-cp-tool="move" aria-pressed="false">Move</button>
+            <button type="button" data-cp-tool="delete" aria-pressed="false">Delete</button>
+            <span class="cp-edit-spacer" aria-hidden="true"></span>
+            <button class="cp-edit-apply" id="cpEditApply" type="button">Apply</button>
+            <button id="cpEditRevert" type="button">Revert</button>
+          </div>
+          <div class="cp-head">
+            <button class="cp-edit-toggle" id="cpEditToggle" type="button" aria-pressed="false" title="Edit imported crease lines">Edit</button>
+            <span class="cp-tools-sep" aria-hidden="true"></span>
+            <button id="kLabelToggle" type="button" aria-pressed="false" aria-label="Kawasaki K labels" title="Show Kawasaki K readout labels on every vertex">K</button>
+            <button id="facetToggle" type="button" aria-pressed="false" aria-label="Diagonals" title="Show diagonal hinge edges">◇</button>
+            <button id="foldabilityToggle" type="button" aria-pressed="true" aria-label="Foldability coloring" title="Color vertices by local flat-foldability">✓</button>
+            <button id="cpZoomReset" type="button" aria-label="Fit crease pattern" title="Fit crease pattern to view">⌖</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <!-- 3D-pane HUD: model metadata badges only (top-right). The app title, model
+         name, solve status and mode chip moved up to the full-width .topbar so the
+         three pane tops (3D view / crease pattern / control panel) all align. -->
+    <div class="hud">
+      <div class="hud-side">
+        <div class="legend" aria-label="crease legend">
+          <span><i class="key m"></i>M</span>
+          <span><i class="key v"></i>V</span>
+        </div>
+        <div class="model-badges" aria-label="model metadata">
+          <span class="badge" id="topologyBadge">χ 1</span>
+          <span class="badge" id="foldabilityBadge">K n/a</span>
+          <!-- msg 4361 (CoralOstwald, weld-collapse investigation): live per-crease
+               (θ−rest) residual observation — a weld collapsing into an overfolded seam
+               shows up here as a residual spike before it's visible anywhere else. Backed
+               by getHingeResiduals(), which is the same worker numbers (state.hingeResiduals
+               once JauntyBell lands it — reshaped, not recomputed, otherwise). -->
+          <span class="badge" id="hingeResidualBadge" title="Max |θ−rest| across all live creases (getHingeResiduals()) — a weld overfold shows up here as a spike">θ−rest n/a</span>
+          <!-- Phase2 heaviness badge (NobleEuler): vertex count + a heavy flag so the
+               cost of the loaded model is always legible. -->
+          <span class="badge" id="heftBadge" hidden></span>
+          <span class="badge" id="fabricationBadge" hidden></span>
+          <!-- PLAN_self_intersection_contact P3: non-adjacent-panel tri-tri check
+               (worker-side, settle-time/model-load only — see requestSelfIntersectionCheck).
+               Hidden while clean (progressive disclosure); click highlights the offending
+               faces via highlightSelfIntersectingFaces(). -->
+          <span class="badge" id="selfIntersectBadge" hidden title="Non-adjacent panels pass through each other (Möller tri-tri) — click to highlight the intersecting faces"></span>
+          <!-- Hidden-tab rAF starvation is a solver pause, not just a stale canvas.
+               The chip appears while paused and remains as a truthful "resumed"
+               notice after reveal until the model settles. -->
+          <span class="badge" id="relaxStallBadge" hidden></span>
+          <!-- ㉓ (Shuto直接要望): twin tab id, so a human running several tabs in
+               parallel can point at "this one" and an AI can cross-check GET /tabs
+               against what it's actually commanding. Hidden while twin-server isn't
+               reachable (no chip is better than a chip claiming a broken connection). -->
+          <span class="badge" id="twinTabBadge" hidden title="Twin tab id (click to copy full id) — cross-check against GET /tabs on the digital-twin server"></span>
+        </div>
+      </div>
+    </div>
+    <div class="pin-menu" id="pinMenu" hidden>
+      <div class="pin-menu-title" id="pinMenuTitle">Pin axes</div>
+      <label><input type="checkbox" data-pin-axis="0">x</label>
+      <label><input type="checkbox" data-pin-axis="1">y</label>
+      <label><input type="checkbox" data-pin-axis="2">z</label>
+    </div>
+    <div class="move-menu" id="moveMenu" hidden>
+    </div>
+    <script id="playgroundAgentState" type="application/json">{}</script>
+  </main>
+
+  <div class="aside-splitter" id="asideSplitter" role="separator" aria-label="resize control panel" aria-orientation="vertical">
+    <button class="aside-collapse" id="asideCollapse" type="button" aria-pressed="false" title="collapse control panel">&gt;</button>
+  </div>
+
+  <aside>
+    <div class="pane-label aside-pane-label">Control panel</div>
+    <section data-section="model" data-section-default="open">
+      <div class="group-title">Model</div>
+      <!-- offload (NobleEuler): special presets are hidden from the human UI (generic-tool
+           pivot). The <select> + options stay in the DOM so MODEL_PRESETS, the
+           loadModelPreset() API, headless agents and tests keep working; the .json files
+           are retained as research assets. Humans load models via Import below. -->
+      <div class="row" id="presetRow" hidden style="display:none">
+        <label for="modelPreset">Preset</label>
+        <select id="modelPreset">
+          <option value="sheet" selected>Miura sheet</option>
+          <option value="./data/playground_m1_single_vertex.json">M1 reference</option>
+          <option value="./data/playground_miura_vertex.json">true Miura vertex</option>
+          <option value="./data/playground_miura3x3_beta.json">Miura beta</option>
+          <option value="./data/playground_kresling.json">Kresling cylinder</option>
+          <option value="./data/playground_zf_vertex_compliant.json">ZF compliant vertex</option>
+          <option value="./data/playground_seam_cylinder.json">seam cylinder</option>
+          <option value="./data/playground_tri_prism_3square.json">3-square strip (weld demo)</option>
+          <option value="./data/playground_tri_prism_3x2.json">3×2 strip (2-seam weld)</option>
+          <option value="./data/playground_kresling_foldweld.json">Kresling cylinder (column weld)</option>
+        </select>
+      </div>
+      <div class="data-group">
+        <div class="data-group-title">Data</div>
+        <!-- Phase2 model browser (NobleEuler): the OS model library, the primary way to
+             load. Opens a searchable category gallery built from os_model_manifest.json. -->
+        <div class="row">
+          <label for="openGallery">Library</label>
+          <button id="openGallery" type="button">Browse models</button>
+        </div>
+        <!-- §9 #16 wants a new action's home to be the command palette, not
+             permanent chrome. That palette is not built yet (describe() already
+             carries paletteExposure for it), so the ledger sits beside its
+             functional twin — the other "load a design from a collection"
+             action — and should move into the palette once it exists. -->
+        <div class="row">
+          <label for="openLedger">Ledger</label>
+          <button id="openLedger" type="button">Model ledger</button>
+        </div>
+        <div class="row">
+          <label for="modelFile">Import</label>
+          <input id="modelFile" type="file" accept=".fold,.svg,.dxf,.png,.jpg,.jpeg,.json,application/json,image/svg+xml,image/png,image/jpeg">
+        </div>
+        <!-- Material choice, inline, beside the controls that trigger a load.
+             This used to be a window.confirm(): a native dialog halts ALL page
+             JS, which not only breaks §9 #13 (never stop the loop with a modal)
+             but freezes every headless/twin driver until a human clicks it. The
+             design now loads immediately with the safe fallback (keep current,
+             marked mat:user≠file) and the choice waits here — at Library/Import,
+             where the attention that started the load already is (§5), rather
+             than at the foot of a scrolling panel where it is never seen. -->
+        <!-- Restore view, inline (2026-07-17, Shuto approved). An exported file
+             carries the look it was saved with, but a plain file import has no
+             ledger row to offer it from — so without this the view rides in the
+             JSON unreachable, which was Shuto's original complaint. Offered, never
+             applied: an import must not rearrange someone's camera and colours
+             behind their back. Same home as the material choice: beside Import,
+             where the attention that started the load already is. -->
+        <div class="material-choice view-offer" id="viewOffer" hidden>
+          <div class="material-choice-head" id="viewOfferHead"></div>
+          <div class="material-choice-actions">
+            <button id="viewOfferRestore" type="button">Restore view</button>
+            <button id="viewOfferDismiss" type="button">Dismiss</button>
+          </div>
+        </div>
+        <div class="material-choice" id="materialChoice" hidden>
+          <div class="material-choice-head" id="materialChoiceHead"></div>
+          <div class="material-choice-diff" id="materialChoiceDiff"></div>
+          <div class="material-choice-actions">
+            <button id="materialApplyFile" type="button" class="primary">Apply file</button>
+            <button id="materialKeepCurrent" type="button">Keep current</button>
+          </div>
+        </div>
+        <div class="row">
+          <label for="exportJson">Export</label>
+          <button id="exportJson" type="button">JSON</button>
+        </div>
+        <div class="row">
+          <label for="printCp">Print</label>
+          <button id="printCp" type="button">CP</button>
+        </div>
+        <div class="drop-target" id="modelDrop">JSON · FOLD · SVG · DXF · IMG</div>
+      </div>
+    </section>
+
+    <section id="cpEditorSection" data-section="cp-editor" data-section-default="open" hidden style="display:none">
+      <div class="group-title">CP editor</div>
+      <div class="hint">Snap &amp; direction for Add / Move.</div>
+      <div class="row">
+        <label for="cpSnapVerticesToggle">Snap to vertices</label>
+        <button id="cpSnapVerticesToggle" type="button" aria-pressed="true">on</button>
+      </div>
+      <div class="row">
+        <label for="cpSnapIntersectionsToggle">Snap to intersections</label>
+        <button id="cpSnapIntersectionsToggle" type="button" aria-pressed="true">on</button>
+      </div>
+      <div class="row">
+        <label for="cpSnapEdgesToggle">Snap to edges</label>
+        <button id="cpSnapEdgesToggle" type="button" aria-pressed="true">on</button>
+      </div>
+      <div class="row">
+        <label for="cpSnapNormalsToggle">Snap to edge normals</label>
+        <button id="cpSnapNormalsToggle" type="button" aria-pressed="false">off</button>
+      </div>
+      <div class="row">
+        <label for="cpSnapAxisSelect">Axis constraint</label>
+        <select id="cpSnapAxisSelect">
+          <option value="off" selected>off</option>
+          <option value="X">X</option>
+          <option value="Y">Y</option>
+        </select>
+      </div>
+      <div class="row wide">
+        <label for="cpSnapRadiusSlider">Snap radius</label>
+        <input id="cpSnapRadiusSlider" type="range" min="1" max="40" step="1" value="8">
+        <span class="value" id="cpSnapRadiusLabel">8 px</span>
+      </div>
+    </section>
+
+    <!-- offload (NobleEuler): the parametric Miura-sheet generator (Rows/Cols/Fan angle/
+         Mesh) is a special model generator; hidden from the human UI (generic-tool pivot).
+         Inputs stay in the DOM so readParams()/applyParams() and the sheet code path keep
+         working for headless/tests; humans import models instead. -->
+    <section id="geometrySection" hidden style="display:none">
+      <div class="group-title">Geometry</div>
+      <div class="row">
+        <label for="rowsInput">Rows</label>
+        <input id="rowsInput" type="number" min="1" max="7" step="1" value="3">
+      </div>
+      <div class="row">
+        <label for="colsInput">Cols</label>
+        <input id="colsInput" type="number" min="1" max="7" step="1" value="3">
+      </div>
+      <div class="row">
+        <label for="angleInput">Fan angle</label>
+        <input id="angleInput" type="number" min="25" max="80" step="1" value="60">
+      </div>
+      <div class="row">
+        <label for="discInput">Mesh</label>
+        <select id="discInput">
+          <option value="single">single diagonal</option>
+          <option value="x">X facets</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- offload (NobleEuler): material/solver stiffness applies to any model (generic), but
+         it's not a primary operator — moved into a collapsed Advanced disclosure so it's out
+         of the main flow while still reachable. -->
+    <section data-section="material" data-section-default="collapsed">
+      <div class="group-title">Advanced · material &amp; solver</div>
+      <div class="row">
+        <label for="kaInput">ka</label>
+        <input id="kaInput" type="number" min="0.000001" max="1000000000" step="1" value="30">
+      </div>
+      <div class="row">
+        <label for="kcInput">kc</label>
+        <input id="kcInput" type="number" min="0.000001" max="1000000000" step="0.05" value="0.9">
+      </div>
+      <div class="row">
+        <label for="kbInput">kb</label>
+        <input id="kbInput" type="number" min="0.000001" max="1000000000" step="0.05" value="0.9">
+      </div>
+      <!-- A JSON material declaration is the reproducible default. Human loads ask before
+           replacing divergent controls; this button is the explicit return path after Keep. -->
+      <div class="row">
+        <label for="stiffnessResetButton">Stiffness</label>
+        <button id="stiffnessResetButton" type="button" title="Apply the currently loaded JSON file's ka/kc/kb values">apply loaded file</button>
+      </div>
+      <div class="row">
+        <label for="iterInput">Iter/tick</label>
+        <input id="iterInput" type="number" min="1" max="40" step="1" value="24">
+      </div>
+    </section>
+
+    <section data-section="simulate" data-section-default="open">
+      <div class="group-title">Simulate</div>
+      <div class="row">
+        <label for="startInput">Start from</label>
+        <select id="startInput">
+          <option value="open" selected>open</option>
+          <option value="flat">flat-folded</option>
+          <option value="rest">rest embedding</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="resetButton">Reset</label>
+        <button id="resetButton" type="button">initial</button>
+      </div>
+      <div class="row wide">
+        <label id="foldLabel" for="foldSlider">Fold progress</label>
+        <input id="foldSlider" type="range" min="0" max="1" step="0.01" value="0">
+        <span class="fold-meta" id="foldMarker" hidden></span>
+      </div>
+      <div class="row wide toggle-field">
+        <div class="toggle-head">
+          <span class="toggle-label">Auto-fit view</span>
+          <label class="switch" title="On: reframe the model to fill the view each frame. Off: hold a fixed scale so the model visibly shrinks as it folds.">
+            <input id="autoFitToggle" type="checkbox" checked>
+            <span class="switch-track"><span class="switch-knob"></span></span>
+            <span class="switch-state" aria-hidden="true"></span>
+          </label>
+        </div>
+        <span class="toggle-hint">off keeps scale fixed</span>
+      </div>
+      <div class="row wide">
+        <label for="autoFitSizeSlider">Fit size (%)</label>
+        <input id="autoFitSizeSlider" type="range" min="50" max="150" step="1" value="84">
+        <input id="autoFitSizeInput" class="value" type="number" min="50" max="150" step="1" value="84" aria-label="Auto-fit size percent" style="width:56px">
+      </div>
+      <div class="row">
+        <label for="pinReset">Pins</label>
+        <button id="pinReset" type="button">clear</button>
+      </div>
+      <!-- offload (NobleEuler): snap-experiment controls are special bistable-demo UI;
+           hidden from the generic tool. Elements kept in DOM so their JS handlers don't
+           null-ref. -->
+      <div class="row" style="display:none">
+        <label for="snapSoundToggle">Snap sound</label>
+        <button id="snapSoundToggle" type="button" aria-pressed="true">on</button>
+      </div>
+      <div class="row" style="display:none">
+        <label for="snapReplay">Snap path</label>
+        <button id="snapReplay" type="button">replay</button>
+      </div>
+    </section>
+
+    <!-- === W2-3 drive edge UI (RainyTuring) BEGIN === -->
+    <section id="driveSection" data-section="drive" data-section-default="open">
+      <div class="group-title">Crease drive</div>
+      <div class="row wide">
+        <label for="driveEdgeSelect">Crease</label>
+        <select id="driveEdgeSelect" class="drive-edge-select-compat" aria-label="selected drive crease"><option value="">— pick a crease —</option></select>
+        <div class="drive-edge-focus">
+          <div id="driveEdgeCurrent" class="drive-edge-current" title="Click a crease in the CP panel or 3D view">click a crease in CP or 3D</div>
+          <div class="drive-edge-search">
+            <input id="driveEdgeSearch" type="search" placeholder="edge id" aria-label="find drive crease by id">
+            <button id="driveEdgeSearchPick" type="button">select</button>
+          </div>
+          <div id="driveEdgeHistory" class="drive-edge-history" aria-label="recent driven creases"></div>
+        </div>
+      </div>
+      <div class="row wide">
+        <label id="driveTargetLabel" for="driveTargetSlider">Target ∠ 0°</label>
+        <input id="driveTargetSlider" type="range" min="-180" max="180" step="1" value="0">
+        <input id="driveTargetInput" type="number" min="-180" max="180" step="1" value="0" aria-label="target fold angle (deg)">
+      </div>
+      <div class="edge-edit-panel" id="edgeMenu" hidden>
+        <div class="edge-edit-head">
+          <div class="edge-menu-title" id="edgeMenuTitle">Edge edit</div>
+          <div class="edge-edit-actions">
+            <button type="button" id="edgeFlip" title="Flip selected crease mountain/valley">M/V</button>
+            <button type="button" id="edgeUndo" title="Undo edge edit">undo</button>
+            <button type="button" id="edgeRedo" title="Redo edge edit">redo</button>
+          </div>
+        </div>
+        <div class="edge-edit-target">
+          <label for="edgeAngleInput">Edit ∠</label>
+          <div class="edge-edit-target-controls">
+            <input id="edgeAngleInput" type="number" min="-180" max="180" step="1" aria-label="target fold angle">
+            <button type="button" id="edgeAngleApply">set</button>
+          </div>
+        </div>
+      </div>
+      <div class="edge-edit-panel" id="bulkMvMenu" hidden>
+        <div class="edge-edit-head">
+          <div class="edge-menu-title" id="bulkMvTitle">creases selected</div>
+          <div class="edge-edit-actions">
+            <button type="button" id="bulkSetM" title="Set all selected creases to mountain">Set M</button>
+            <button type="button" id="bulkSetV" title="Set all selected creases to valley">Set V</button>
+            <button type="button" id="bulkNeutral" title="Make all selected creases neutral (flat, no fold — renders white like a border)">Neutral</button>
+            <button type="button" id="bulkFlipMv" title="Flip M/V of all selected creases">Flip</button>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <label for="driveButton">Action</label>
+        <button id="driveButton" type="button" disabled>drive → relax</button>
+      </div>
+      <!-- offload (NobleEuler): keep the plain requested/realised angle + a single "settled"
+           indicator. residual/branch are research/bistable diagnostics — hidden (elements
+           kept in DOM for their JS writers). -->
+      <div class="readout" id="driveReadout" hidden>
+        <div class="metric"><span class="label">requested</span><span class="value" id="driveRequested">—</span></div>
+        <div class="metric"><span class="label">realised</span><span class="value" id="driveRealised">—</span></div>
+        <div class="metric" style="display:none"><span class="label">residual</span><span class="value" id="driveResidual">—</span></div>
+        <div class="metric" style="display:none"><span class="label">branch</span><span class="value" id="driveBranch">—</span></div>
+        <div class="metric"><span class="label">settled</span><span class="value" id="driveConverged">—</span></div>
+      </div>
+      <div class="drive-status" id="driveStatus"></div>
+    </section>
+    <!-- === W2-3 drive edge UI (RainyTuring) END === -->
+
+    <!-- === W2-3→MVP fold→weld→close UI (RainyTuring) BEGIN === -->
+    <section id="foldWeldSection" data-section="weld" data-section-default="open">
+      <div class="group-title">Weld / seam</div>
+      <div class="row wide">
+        <label>Mode</label>
+        <div class="fw-toggle" id="areaWeldModeToggle" role="group" aria-label="weld mode">
+          <button id="foldWeldModeEdges" type="button" aria-pressed="true">Edges</button>
+          <button id="foldWeldModeFaces" type="button" aria-pressed="false">Faces</button>
+        </div>
+      </div>
+      <div id="foldWeldEdgesBody">
+      <div class="fw-hint">Select boundary edges → weld to close.</div>
+      <div class="row">
+        <label>Edges</label>
+        <span class="fw-sel" id="foldWeldSel">select 2 free-end edges</span>
+      </div>
+      <div class="row wide">
+        <label>Declare</label>
+        <div class="btn-group">
+          <button id="foldWeldDeclarePair" class="primary" type="button" disabled>declare selected pair</button>
+          <button id="foldWeldClearDeclaration" type="button" disabled>clear</button>
+        </div>
+      </div>
+      <div class="row wide">
+        <label for="foldWeldProposePattern">Seam M/V</label>
+        <div class="btn-group">
+          <button id="foldWeldProposePattern" type="button" disabled title="Match each declared boundary edge's M/V + target angle to the nearest parallel internal crease (pattern continuation) — sets the seam's design intent before welding, instead of leaving it a free end">propose seam M/V</button>
+        </div>
+      </div>
+      <div class="row wide">
+        <label title="Box-select creases (shift-drag the crease pattern), then set the whole selection's mountain/valley — for fixing an auto-proposal that came out wrong">Set selected M/V</label>
+        <div class="btn-group">
+          <button id="bulkSetMWeld" type="button" title="Set all box-selected creases to mountain">Set M</button>
+          <button id="bulkSetVWeld" type="button" title="Set all box-selected creases to valley">Set V</button>
+          <button id="bulkNeutralWeld" type="button" title="Make all box-selected creases neutral (flat, no fold — renders white like a border)">Neutral</button>
+          <button id="bulkFlipMvWeld" type="button" title="Flip M/V of all box-selected creases">Flip</button>
+        </div>
+      </div>
+      <div class="seam-progress" id="seamProgress" hidden>
+        <div class="seam-progress-bar"><i id="seamProgressFill"></i></div>
+        <span class="seam-progress-label" id="seamProgressLabel">0/0</span>
+      </div>
+      <div class="readout" id="foldWeldLiveReadout">
+        <div class="metric"><span class="label">declared pair</span><span class="value" id="fwDeclaredPair">—</span></div>
+        <div class="metric"><span class="label">live gap</span><span class="value" id="fwLiveGap">—</span></div>
+        <div class="metric"><span class="label">gap limit</span><span class="value" id="fwGapLimit">—</span></div>
+        <div class="metric"><span class="label">weld</span><span class="value" id="fwWeldable">—</span></div>
+      </div>
+      <div class="row wide">
+        <label for="foldWeldButton">Action</label>
+        <div class="btn-group">
+          <button id="foldWeldButton" class="primary" type="button" disabled>weld selected edges</button>
+          <button id="foldWeldExit" type="button" style="display:none" title="leave the fold-weld view and resume normal relax">exit</button>
+        </div>
+      </div>
+      <!-- Phase2 (DustySomerville): the multi-pair "Explicit" batch tool is only needed
+           for models with 2+ independent seams (e.g. tri_prism_3x2 — a single Declare
+           pair/weld cycle isn't enough), and even then it's a secondary path — collapsed
+           by default (existing details.advanced disclosure) so it doesn't compete for
+           space with the primary Declare -> weld flow. Hidden entirely for 1-seam models
+           via updateFoldWeldExplicitVisibility(); elements stay in the DOM so their JS
+           refs/handlers don't null-ref and headless/tests keep working. -->
+      <details class="advanced" id="foldWeldExplicitRow">
+        <summary>Explicit</summary>
+        <div class="row wide fw-pair-hint">Shift-drag to box-select; alt-drag to pair directly.</div>
+        <div class="row wide">
+          <div class="fw-pair-tools">
+            <button id="foldWeldAddPair" type="button" disabled>add selected pair</button>
+            <button id="foldWeldPairOrder" type="button" disabled>pair selection in order</button>
+            <button id="foldWeldPairClicks" type="button" disabled title="Pair by click order — 1st with 2nd, 3rd with 4th, … Each pair welds as its own independent seam (shared-vertex slit edges welcome).">pair clicks (1-2, 3-4)</button>
+            <button id="foldWeldProposePairs" type="button" disabled title="Box-select (shift-drag on the crease pattern) a set of boundary edges, then auto-propose nearest-compatible pairs for review">propose pairs</button>
+            <button id="foldWeldUndoPair" type="button" disabled>undo pair</button>
+            <button id="foldWeldClearPairs" type="button" disabled>clear</button>
+            <button id="foldWeldExplicitButton" type="button" disabled>weld explicit pairs</button>
+          </div>
+          <div class="fw-pair-list" id="foldWeldPairList">no explicit pairs</div>
+        </div>
+      </details>
+      <!-- offload (NobleEuler): the open/closed stage-A/B preview toggle and its bistable
+           readouts (seam gap, Kabsch, converged) are special demo diagnostics — and obsolete
+           now that a successful weld auto-promotes to an editable closed model. Hidden;
+           elements kept in DOM so their JS refs/handlers don't null-ref. -->
+      <div class="row wide" style="display:none">
+        <label>View</label>
+        <div class="fw-toggle" role="group" aria-label="fold-weld stage view">
+          <button id="foldWeldViewA" type="button" aria-pressed="false" disabled>open (before)</button>
+          <button id="foldWeldViewB" type="button" aria-pressed="false" disabled>closed (after)</button>
+        </div>
+      </div>
+      <div class="fw-stage-title" style="display:none">stage A · open fold (unwelded)</div>
+      <div class="readout" id="foldWeldReadout" hidden style="display:none">
+        <div class="metric"><span class="label">seam max gap</span><span class="value" id="fwSeamGap">—</span></div>
+        <div class="metric"><span class="label">energy</span><span class="value" id="fwEnergyA">—</span></div>
+        <div class="metric"><span class="label">max bar strain</span><span class="value" id="fwStrainA">—</span></div>
+        <div class="metric"><span class="label">converged</span><span class="value" id="fwConvergedA">—</span></div>
+      </div>
+      <div class="fw-stage-title" style="display:none">stage B · welded closed</div>
+      <div class="readout" id="foldWeldReadoutB" hidden style="display:none">
+        <div class="metric"><span class="label">energy</span><span class="value" id="fwEnergyB">—</span></div>
+        <div class="metric"><span class="label">max bar strain</span><span class="value" id="fwStrainB">—</span></div>
+        <div class="metric"><span class="label">Kabsch vs static</span><span class="value" id="fwKabsch">—</span></div>
+        <div class="metric"><span class="label">converged</span><span class="value" id="fwConvergedB">—</span></div>
+      </div>
+      </div>
+      <!-- Faces mode (area weld — exact node identification over whole original
+           material polygons, not the triangulated canonical faces). Read-only
+           to the physics core (webdemo/area_weld.mjs); this panel only picks
+           faces, previews the vertex mapping, and dispatches add/remove. -->
+      <div id="foldWeldFacesBody" hidden>
+        <div class="fw-hint">Pick two original-polygon faces from the crease pattern → weld to bond them.</div>
+        <div class="row wide">
+          <label for="areaWeldFaceASelect">Face A</label>
+          <select id="areaWeldFaceASelect" aria-label="area weld face A"><option value="">select a face…</option></select>
+        </div>
+        <div class="row wide">
+          <label for="areaWeldFaceBSelect">Face B</label>
+          <select id="areaWeldFaceBSelect" aria-label="area weld face B"><option value="">select a face…</option></select>
+        </div>
+        <div class="fw-hint" id="areaWeldMapping">select two faces to preview vertex correspondence</div>
+        <div class="row wide">
+          <label>Action</label>
+          <div class="btn-group">
+            <button id="areaWeldAddButton" class="primary" type="button" disabled>weld faces</button>
+          </div>
+        </div>
+        <div class="row">
+          <label>Area bonds</label>
+          <span class="fw-sel" id="areaWeldBondCount">0</span>
+        </div>
+        <div class="fw-pair-list" id="areaWeldBondList">no area bonds</div>
+      </div>
+      <div class="foldweld-status" id="foldWeldStatus"></div>
+    </section>
+    <!-- === W2-3→MVP fold→weld→close UI (RainyTuring) END === -->
+
+    <!-- === Soft spring (INTEGRATION.md, msg 4297) BEGIN ===
+         Pre-weld gap-closing authoring tool: attach a spring across the reviewed weld
+         pair(s), ramp tension to pull the seam near-coincident, optionally curl-nudge to
+         break symmetry first, then weld strain-free instead of stretching a seam bar
+         across a residual fold-percent gap. Placed directly after foldWeldSection per
+         INTEGRATION.md ("the spring is a pre-weld gap-closing authoring tool"). -->
+    <section id="softSpringSection" data-section="soft-spring" data-section-default="open">
+      <div class="group-title">Soft spring</div>
+      <div class="fw-hint">Attach a thread, then contract to close the seam.</div>
+      <div class="row wide">
+        <label>Attach</label>
+        <div class="btn-group">
+          <button id="softSpringAttach" class="primary" type="button">attach</button>
+          <button id="softSpringDetach" type="button" disabled>detach</button>
+        </div>
+      </div>
+      <!-- Shuto実機フィードバック (msg 4319): "attach されているか UI で分からない" — the old UI
+           only showed this indirectly (button disabled-state, readout dashes). Make it a
+           single unmissable status line right under the Attach action, mirroring the
+           foldWeldSel/fwWeldable status-chip pattern used in the Weld/seam panel above. -->
+      <div class="row">
+        <label>Status</label>
+        <span class="value" id="ssAttachStatus">no thread</span>
+      </div>
+      <div class="row">
+        <label>Preview</label>
+        <span class="ss-attach-preview" id="ssAttachPreview">select a weld pair to preview</span>
+      </div>
+      <!-- Shuto直接要望 (msg 4311): the spring's real control is "shorten the thread's rest
+           length from today's gap toward 0" (contraction), not tension — tension is just
+           "how firmly the thread is held" and does nothing at contraction=0. Contraction is
+           the primary, default-visible control; tension is progressive-disclosure. -->
+      <div class="row wide">
+        <label for="softSpringContraction">Contraction</label>
+        <input id="softSpringContraction" type="range" min="0" max="1" step="0.01" value="0" disabled>
+        <span class="value" id="softSpringContractionLabel">0.00</span>
+      </div>
+      <div class="row">
+        <label for="softSpringShowLines">Thread lines</label>
+        <button id="softSpringShowLines" type="button" aria-pressed="true">on</button>
+      </div>
+      <!-- Shuto実機フィードバック (msg 4319): "tension 等の調整 UI が無い" — it was here all
+           along but the generic "Advanced" label read as unrelated boilerplate and got
+           skipped. Renamed to name exactly what's inside, so it reads as "the tension
+           control", not a settings dump. -->
+      <details class="advanced" id="softSpringAdvanced">
+        <summary>Thread controls</summary>
+        <div class="row wide">
+          <label for="softSpringTension">Tension</label>
+          <input id="softSpringTension" type="range" min="0" max="1" step="0.01" value="1" disabled>
+          <span class="value" id="softSpringTensionLabel">1.00</span>
+        </div>
+        <div class="fw-hint">0 = slack, 1 = fully firm.</div>
+        <div class="row wide">
+          <label>Symmetry</label>
+          <button id="softSpringNudge" type="button" disabled title="Nudge positions out of plane before reeling in, so a perfectly symmetric seam can choose a curl direction">nudge (symmetry break)</button>
+        </div>
+        <div class="fw-hint">Nudge a symmetric seam to pick a curl direction.</div>
+      </details>
+      <div class="readout" id="softSpringReadout">
+        <div class="metric"><span class="label">pairs</span><span class="value" id="ssPairCount">—</span></div>
+        <div class="metric"><span class="label">gap (max)</span><span class="value" id="ssMaxGap">—</span></div>
+        <div class="metric"><span class="label">gap (mean)</span><span class="value" id="ssMeanGap">—</span></div>
+        <div class="metric"><span class="label">length</span><span class="value" id="ssLength">—</span></div>
+        <div class="metric"><span class="label">rest</span><span class="value" id="ssRestLength">—</span></div>
+      </div>
+      <div class="ss-pair-list" id="softSpringPairList">no thread pairs</div>
+      <div class="foldweld-status ss-warning" id="softSpringWarnings" aria-live="polite"></div>
+      <div class="foldweld-status" id="softSpringStatus"></div>
+    </section>
+    <!-- === Soft spring (INTEGRATION.md, msg 4297 / 4311 / 4319) END === -->
+
+    <!-- === Generic Node dynamics (NobleEuler) ===
+         The generic successor to the special Kresling snap-test panel: select any
+         vertices, push along an axis, release to relax. Output is branch-agnostic
+         (branchId before/after → "settled to a new state" = a snap). No model-specific
+         heights/basins/copy. Same instrument pattern as Crease drive. -->
+    <section data-section="node" data-section-default="open">
+      <div class="group-title">Node dynamics</div>
+      <div class="fw-hint">Select vertices, drive, release — a new branch is a snap-through.</div>
+      <div class="row">
+        <label>Driver</label>
+        <span class="fw-sel" id="ndSel">select 1+ vertices</span>
+      </div>
+      <div class="row wide">
+        <label>Axis</label>
+        <div class="fw-toggle" role="group" aria-label="displacement axis">
+          <button id="ndAxisX" type="button" data-nd-axis="0" aria-pressed="false">x</button>
+          <button id="ndAxisY" type="button" data-nd-axis="1" aria-pressed="false">y</button>
+          <button id="ndAxisZ" type="button" data-nd-axis="2" aria-pressed="true">z</button>
+        </div>
+      </div>
+      <div class="row wide">
+        <label id="ndMagLabel" for="ndMagSlider">Displacement 0.0 mm</label>
+        <input id="ndMagSlider" type="range" min="-14" max="14" step="0.5" value="0">
+        <input id="ndMagInput" type="number" min="-60" max="60" step="0.5" value="0" aria-label="displacement magnitude mm">
+      </div>
+      <div class="row wide">
+        <label for="moveStepInput">Step</label>
+        <input id="moveStepInput" type="number" min="0" step="0.1" value="0.5" aria-label="move step millimeters">
+        <div class="btn-group">
+          <button type="button" id="moveMinus">-</button>
+          <button type="button" id="movePlus">+</button>
+          <button type="button" id="moveRelease">release</button>
+        </div>
+      </div>
+      <div class="row wide">
+        <label for="ndDrive">Action</label>
+        <div class="btn-group">
+          <button id="ndDrive" class="primary" type="button" disabled>drive &rarr; relax</button>
+          <button id="ndRelease" type="button" disabled>release</button>
+        </div>
+      </div>
+      <div class="readout" id="ndReadout" hidden>
+        <div class="metric"><span class="label">displacement</span><span class="value" id="ndRealised">&mdash;</span></div>
+        <div class="metric"><span class="label">result</span><span class="value" id="ndResult">&mdash;</span></div>
+        <div class="metric"><span class="label">settled</span><span class="value" id="ndConverged">&mdash;</span></div>
+      </div>
+      <div class="drive-status" id="ndStatus"></div>
+    </section>
+
+    <section id="analyzeSection" data-section="analyze" data-section-default="open">
+      <div class="group-title">A/B analyzer</div>
+      <div class="row wide">
+        <label>Marks</label>
+        <div class="btn-group">
+          <button id="analyzeMarkA" type="button">Mark A</button>
+          <button id="analyzeMarkB" type="button">Mark B</button>
+        </div>
+      </div>
+      <div class="row wide">
+        <label>Restore</label>
+        <div class="btn-group">
+          <button id="analyzeGoA" type="button" disabled>Go to A</button>
+          <button id="analyzeGoB" type="button" disabled>Go to B</button>
+        </div>
+      </div>
+      <div class="readout" id="analyzeMarkReadout">
+        <div class="metric"><span class="label">A</span><span class="value" id="analyzeMarkAState">—</span></div>
+        <div class="metric"><span class="label">B</span><span class="value" id="analyzeMarkBState">—</span></div>
+      </div>
+      <div class="row">
+        <label for="analyzeButton">Action</label>
+        <div class="analyze-action-main">
+          <button id="analyzeButton" class="primary" type="button" disabled>Analyze</button>
+          <button id="analyzeAdvancedToggle" type="button" aria-expanded="false" aria-controls="analyzeAdvanced" title="advanced analyzer options">⚙</button>
+        </div>
+      </div>
+      <div class="analyze-advanced" id="analyzeAdvanced" hidden>
+        <div class="row">
+          <label for="analyzeSaddleMethod">Saddle method</label>
+          <select id="analyzeSaddleMethod">
+            <option value="auto" selected>Auto (default)</option>
+            <option value="sweep">Sweep</option>
+            <option value="minmode">Min-mode</option>
+            <option value="arclength">Arc length (MGDCM)</option>
+            <option value="chain">Chain (no reaction coord)</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="analyzeGaugeMode">Gauge</label>
+          <select id="analyzeGaugeMode">
+            <option value="auto" selected>Auto</option>
+            <option value="projection">Projection</option>
+            <option value="anchors">Payload anchors</option>
+            <option value="pin_321">Pin 3-2-1</option>
+            <option value="pin_4corner">Pin 4 corners</option>
+          </select>
+        </div>
+        <div class="hint" id="analyzeChainHint" hidden></div>
+      </div>
+      <div id="analyzeProgress" hidden>
+        <div class="analyze-progress-head">
+          <span id="analyzeProgressText">analysis starting</span>
+          <button id="analyzeCancel" type="button">Cancel</button>
+        </div>
+        <div class="analyze-progress-bar" id="analyzeProgressBar" role="progressbar" aria-label="Analysis progress" aria-valuemin="0" aria-valuemax="100">
+          <i id="analyzeProgressFill"></i>
+        </div>
+      </div>
+      <div class="analyze-curve-wrap">
+        <div id="analyzePathWarning" class="analyze-path-warning" role="alert" hidden></div>
+        <canvas id="analyzeCurve" width="300" height="150" aria-label="E vs arc length analysis curve"></canvas>
+        <div id="analyzeCurveTooltip" role="status" hidden></div>
+      </div>
+      <div class="row wide">
+        <label id="analyzeScrubLabel" for="analyzeScrub">E(h) 0</label>
+        <input id="analyzeScrub" type="range" min="0" max="0" step="1" value="0" disabled>
+      </div>
+      <div class="readout" id="analyzeReadout" hidden>
+        <div class="metric" title="Model energy: 0.5*k*residual^2; stiffness k is not calibrated to physical units."><span class="label" id="analyzeBarrierLabel">barrier E [model units]</span><span class="value" id="analyzeBarrier">—</span></div>
+        <div class="metric" title="Model energy: 0.5*k*residual^2; stiffness k is not calibrated to physical units."><span class="label">saddle E [model units]</span><span class="value" id="analyzeSaddle">—</span></div>
+        <div class="metric" title="Model energy: 0.5*k*residual^2; stiffness k is not calibrated to physical units."><span class="label" id="analyzeWellDeltaLabel">well ΔE [model units]</span><span class="value" id="analyzeWellDelta">—</span></div>
+        <div class="metric analyze-point-metric"><span class="label" id="analyzePointLabel">point</span><span class="value" id="analyzePoint">—</span></div>
+        <div class="metric analyze-method-metric"><span class="label">method</span><span class="value" id="analyzeMethodUsed">—</span></div>
+      </div>
+      <div class="drive-status" id="analyzeStatus"></div>
+    </section>
+
+    <!-- === Snap test (push) UI (RainyTuring) BEGIN === -->
+    <!-- offload (NobleEuler): the snap-test panel is a special bistable-Kresling demo, not a
+         generic operator. Hidden from the tool UI; the snapPush/snapRelease API + all child
+         elements stay in the DOM so JS handlers don't null-ref and headless snap tests work. -->
+    <section id="snapSection" style="display:none">
+      <div class="group-title">Snap test (push)</div>
+      <div class="fw-hint">Load <b>Kresling cylinder</b> (bistable), pin the bottom, push the top down. Energy rises to a barrier (~Δh 6 mm); then <b>release</b> to let it snap to the folded state.</div>
+      <div class="row wide">
+        <label id="snapPushLabel" for="snapPushSlider">push Δh 0.0 mm</label>
+        <input id="snapPushSlider" type="range" min="0" max="14" step="0.5" value="0">
+      </div>
+      <div class="row">
+        <label for="snapAutoCommit">Auto-snap</label>
+        <input id="snapAutoCommit" type="checkbox" checked>
+        <span class="fw-sel" style="flex:1 1 auto;">let go automatically at the barrier</span>
+      </div>
+      <div class="row wide">
+        <label for="snapReleaseBtn">Action</label>
+        <div class="btn-group">
+          <button id="snapReleaseBtn" class="primary" type="button">release (let it snap)</button>
+          <button id="snapResetBtn" type="button" title="back to the deployed rest state">reset</button>
+        </div>
+      </div>
+      <div class="readout" id="snapReadout" hidden>
+        <div class="metric"><span class="label">top height</span><span class="value" id="snapHeight">—</span></div>
+        <div class="metric"><span class="label">energy</span><span class="value" id="snapEnergy">—</span></div>
+        <div class="metric"><span class="label">push force</span><span class="value" id="snapForce">—</span></div>
+        <div class="metric"><span class="label">basin</span><span class="value" id="snapBasin">—</span></div>
+        <div class="metric"><span class="label">snapped</span><span class="value" id="snapState">—</span></div>
+      </div>
+      <div class="foldweld-status" id="snapStatus"></div>
+    </section>
+    <!-- === Snap test (push) UI (RainyTuring) END === -->
+
+    <section data-section="readout" data-section-default="open">
+      <div class="group-title">Readout</div>
+      <!-- offload (NobleEuler): raw energy + the energy bar are research diagnostics; the
+           generic readout keeps the fold-fit strain and worker time. Elements kept in DOM. -->
+      <div class="readout readout-main">
+        <div class="metric" style="display:none">
+          <span class="label">energy</span>
+          <span class="value" id="energyValue">0.00e+0</span>
+        </div>
+        <div class="metric">
+          <span class="label">crease·facet</span>
+          <span class="value" id="strainValue">0.0 / 0.0 deg</span>
+        </div>
+        <div class="metric">
+          <span class="label">worker</span>
+          <span class="value" id="perfValue">0 ms</span>
+        </div>
+      </div>
+      <div class="bar" id="energyBar" aria-label="energy" style="display:none"><i id="energyFill"></i></div>
+    </section>
+
+    <section data-section="recorder" data-section-default="open">
+      <div class="group-title">Recorder</div>
+      <div class="row rec-row">
+        <label for="recToggle">Session</label>
+        <div class="rec-main">
+          <button id="recToggle" type="button" aria-pressed="false" title="Record timeline + webm to runs/&lt;timestamp&gt;_ui_rec[_&lt;name&gt;]/ (playgroundAPI.startRecording/stopRecording)">REC</button>
+          <button id="recOptionsToggle" type="button" aria-expanded="false" aria-controls="recOptions" title="recording settings">⚙</button>
+          <span class="rec-settings-chip" id="recSettingsChip">3D · 30fps</span>
+        </div>
+      </div>
+      <div class="row" id="recElapsedRow" hidden>
+        <label for="recElapsed">Elapsed</label>
+        <span class="value" id="recElapsed">00:00</span>
+      </div>
+      <div class="rec-details" id="recOptions" hidden>
+        <div class="row">
+          <label>Source</label>
+          <div class="rec-source" role="group" aria-label="recording source">
+            <button type="button" data-rec-source="3d" aria-pressed="true">3D</button>
+            <button type="button" data-rec-source="ui" aria-pressed="false">UI</button>
+          </div>
+        </div>
+        <div class="row">
+          <label for="recFps">fps</label>
+          <select id="recFps">
+            <option value="60">60</option>
+            <option value="30" selected>30</option>
+            <option value="15">15</option>
+            <option value="5">5</option>
+            <option value="1">1</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="recSampleHz">Sample Hz</label>
+          <select id="recSampleHz">
+            <option value="10">10</option>
+            <option value="5">5</option>
+            <option value="2" selected>2</option>
+            <option value="1">1</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="recSessionName">Name</label>
+          <input id="recSessionName" type="text" inputmode="latin" pattern="[A-Za-z0-9]*" maxlength="32" placeholder="optional" autocomplete="off">
+        </div>
+        <div class="row">
+          <label for="recDownloadCopy">Download copy</label>
+          <button id="recDownloadCopy" type="button" aria-pressed="false" title="Also save session.webm to the browser Downloads folder when recording stops">off</button>
+        </div>
+      </div>
+      <div class="hint" id="recStatus" title="">Not recording.</div>
+    </section>
+
+    <section data-section="view" data-section-default="collapsed">
+      <div class="group-title">View</div>
+      <div class="row">
+        <label for="themeToggle">Theme</label>
+        <button id="themeToggle" type="button" aria-pressed="true">dark</button>
+      </div>
+
+      <!-- ⑰ (Shuto 2026-07-14): View controls regrouped hierarchically — every
+           setting nests under the element it affects (Nodes / Creases / Pins /
+           Faces / Strain map) instead of a flat list of toggles + sibling
+           "advanced" panels. IDs/handlers unchanged; only the DOM grouping moved. -->
+      <details class="view-group" open id="viewGroupNodes">
+        <summary>Markers</summary>
+        <div class="row">
+          <label for="nodeVisToggle">Show</label>
+          <button id="nodeVisToggle" type="button" aria-pressed="true">on</button>
+        </div>
+        <div class="row wide">
+          <label for="markerSizeSlider">Size</label>
+          <input id="markerSizeSlider" type="range" min="0.01" max="0.20" step="0.005" value="0.066">
+        </div>
+        <div class="row wide">
+          <label for="nodeOpacitySlider">Opacity</label>
+          <input id="nodeOpacitySlider" type="range" min="0" max="1" step="0.05" value="0.6">
+          <span class="value" id="nodeOpacityLabel">0.60</span>
+        </div>
+        <div class="row">
+          <label for="nodeColorInput">Colour</label>
+          <input id="nodeColorInput" type="color" value="#dbf556">
+        </div>
+      </details>
+
+      <details class="view-group" open id="viewGroupCreases">
+        <summary>Creases</summary>
+        <div class="row">
+          <label for="mvHighlightToggle" title="Highlight the mountain (red) / valley (blue) creases in the 3D view">Show M/V</label>
+          <button id="mvHighlightToggle" type="button" aria-pressed="true">on</button>
+        </div>
+        <div class="row wide">
+          <label for="mvWidthSlider">Thickness</label>
+          <input id="mvWidthSlider" type="range" min="1" max="12" step="0.5" value="2.5">
+          <span class="value" id="mvWidthLabel">2.5</span>
+        </div>
+        <div class="row wide">
+          <label for="mvOpacitySlider">Opacity</label>
+          <input id="mvOpacitySlider" type="range" min="0.1" max="1" step="0.05" value="0.7">
+          <span class="value" id="mvOpacityLabel">0.70</span>
+        </div>
+        <div class="row">
+          <label for="flipHighlightToggle" title="Highlight creases whose live fold direction is opposite their scheduled M/V (lemon on the crease pattern) — where a bistable/snap flip is holding">Flipped</label>
+          <button id="flipHighlightToggle" type="button" aria-pressed="true">on</button>
+        </div>
+        <div class="row wide">
+          <label for="flipDeadbandSlider" title="Ignore near-flat / smoothed creases (both the live and scheduled angle must exceed this)">Deadband</label>
+          <input id="flipDeadbandSlider" type="range" min="0" max="45" step="1" value="15">
+          <span class="value" id="flipDeadbandLabel">15°</span>
+        </div>
+        <div class="row" id="creaseRow" hidden>
+          <label for="creaseToggle">Model</label>
+          <button id="creaseToggle" type="button" aria-pressed="false" title="Switch between the finite-width compliant strip and the zero-width simple model">simple</button>
+        </div>
+      </details>
+
+      <details class="view-group" open id="viewGroupPins">
+        <summary>Pins</summary>
+        <div class="row">
+          <label for="pinVisToggle">Show</label>
+          <button id="pinVisToggle" type="button" aria-pressed="true">on</button>
+        </div>
+      </details>
+
+      <details class="view-group" open id="viewGroupFaces">
+        <summary>Faces</summary>
+        <div class="row">
+          <label for="faceFlatToggle" title="Replace the glass/height face shading with one flat colour, so edge/bar colours stand out">Flat faces</label>
+          <button id="faceFlatToggle" type="button" aria-pressed="false">off</button>
+        </div>
+        <div class="row wide">
+          <label for="faceOpacitySlider">Opacity</label>
+          <input id="faceOpacitySlider" type="range" min="0" max="1" step="0.05" value="0.75">
+          <span class="value" id="faceOpacityLabel">0.75</span>
+        </div>
+        <div class="row">
+          <label for="faceColorInput">Flat colour</label>
+          <input id="faceColorInput" type="color" value="#4e6373">
+        </div>
+        <details class="advanced" id="glassAdvanced">
+          <summary>Glass &middot; tracing paper</summary>
+          <div class="row wide">
+            <label for="glassTransmissionSlider" title="How see-through the surface is (strain view off). 1 = fully transparent glass">Transmission</label>
+            <input id="glassTransmissionSlider" type="range" min="0" max="1" step="0.02" value="0.9">
+            <span class="value" id="glassTransmissionLabel">0.90</span>
+          </div>
+          <div class="row wide">
+            <label for="glassReflectionSlider" title="Environment reflection + clearcoat gloss + direct-light glint. 0 = no reflections, pure matte translucent (tracing paper)">Reflection</label>
+            <input id="glassReflectionSlider" type="range" min="0" max="1.5" step="0.05" value="0.1">
+            <span class="value" id="glassReflectionLabel">0.10</span>
+          </div>
+          <div class="row wide">
+            <label for="glassRoughnessSlider" title="Surface frost. 0 = clear glass, higher = frosted / tracing-paper">Frost</label>
+            <input id="glassRoughnessSlider" type="range" min="0" max="1" step="0.02" value="0.55">
+            <span class="value" id="glassRoughnessLabel">0.55</span>
+          </div>
+          <div class="row">
+            <label for="glassColorInput" title="Glass tint — applied as surface colour + volumetric absorption for real tinted-glass depth">Colour</label>
+            <input id="glassColorInput" type="color" value="#bcd4d6">
+          </div>
+        </details>
+      </details>
+
+      <details class="view-group" open id="viewGroupStrain">
+        <summary>Strain map</summary>
+      <div class="row">
+        <label for="strainViewSelect">Strain view</label>
+        <select id="strainViewSelect" aria-label="strain view">
+          <option value="off" selected>off</option>
+          <option value="axial">axial strain (%)</option>
+          <option value="residual">residual (deg)</option>
+          <option value="bar" title="Color each bar/edge LINE by its own strain — unlike axial (per-node max-aggregated), this surfaces a single locally-stretched bar even when its neighbors are relaxed">bar strain (%)</option>
+        </select>
+      </div>
+      <!-- offload (NobleEuler): energy/layer/fold-energy plots are research diagnostics —
+           hidden from the generic tool. Buttons kept in DOM for their JS handlers. -->
+      <div class="row" style="display:none">
+        <label for="energyToggle">Energy view</label>
+        <button id="energyToggle" type="button" aria-pressed="false">off</button>
+      </div>
+      <div class="row" style="display:none">
+        <label for="layerToggle">Layer view</label>
+        <button id="layerToggle" type="button" aria-pressed="false">off</button>
+      </div>
+      <div class="row" style="display:none">
+        <label for="foldEnergyToggle">Fold energy</label>
+        <button id="foldEnergyToggle" type="button" aria-pressed="false" title="Plot strain energy vs fold progress; sweep the Fold progress slider to grow the curve">off</button>
+      </div>
+      <div class="row" id="residualMaxRow">
+        <label for="strainMaxInput">Residual max</label>
+        <input id="strainMaxInput" type="number" min="1" max="180" step="1" value="30">
+      </div>
+      <div class="row" id="axialClipRow" hidden>
+        <label for="axialClipInput">Axial clip</label>
+        <input id="axialClipInput" type="number" min="0.1" max="100" step="0.1" value="5">
+      </div>
+      <div class="row" id="barClipRow" hidden>
+        <label for="barClipInput">Bar clip</label>
+        <input id="barClipInput" type="number" min="0.1" max="100" step="0.1" value="2">
+      </div>
+      <div class="row" id="autoClipRow" hidden>
+        <label for="autoClipToggle" title="Continuously fit the active strain view's clip to this model's current strain distribution (p98), so the colour range spans what's actually there instead of a fixed number. Editing the clip manually turns this off.">Auto clip</label>
+        <button id="autoClipToggle" type="button" aria-pressed="false">off</button>
+      </div>
+      <div class="strain-scale" id="residualScale">
+        <div class="strain-ticks">
+          <span>0</span>
+          <span id="strainMidTick">15</span>
+          <span id="strainMaxTick">30 deg</span>
+        </div>
+        <i></i>
+      </div>
+      <div class="strain-scale" id="axialScale" hidden>
+        <div class="strain-ticks">
+          <span>0</span>
+          <span id="axialMidTick">2.5%</span>
+          <span id="axialMaxTick">5%</span>
+        </div>
+        <i></i>
+      </div>
+      <div class="strain-scale" id="barScale" hidden>
+        <div class="strain-ticks">
+          <span>0</span>
+          <span id="barMidTick">1%</span>
+          <span id="barMaxTick">2%</span>
+        </div>
+        <i></i>
+      </div>
+      <div class="strain-scale energy-scale" id="energyScale" hidden>
+        <div class="strain-ticks">
+          <span>0</span>
+          <span>log</span>
+          <span id="energyMaxTick">E</span>
+        </div>
+        <i></i>
+      </div>
+      </details>
+    </section>
+
+    <!-- Shuto要望 (2026-07-09): Differential (Δ dihedral) analyzer. Mark a reference config,
+         then deform and watch the per-crease dihedral change distribution on CP + 3D. -->
+    <section data-section="differential" data-section-default="collapsed">
+      <div class="group-title">Differential</div>
+      <div class="fw-hint">Mark a reference, then deform — creases colour by Δθ from it.</div>
+      <div class="row wide">
+        <label>Reference</label>
+        <div class="btn-group">
+          <button id="diffMarkBtn" class="primary" type="button">Mark reference</button>
+          <button id="diffClearBtn" type="button" disabled>Clear</button>
+        </div>
+      </div>
+      <div class="hint" id="diffReadout">no reference — Mark to start</div>
+      <div class="diff-legend" id="diffLegend" hidden>
+        <span>|Δθ|</span>
+        <span><i class="diff-key lo"></i>small</span>
+        <span><i class="diff-key mid"></i>mid</span>
+        <span><i class="diff-key hi"></i>large</span>
+      </div>
+      <details class="advanced" id="diffAdvanced">
+        <summary>Colour scale</summary>
+        <div class="row">
+          <label for="diffAutoClipToggle" title="Fit the ± colour range to the live Δθ distribution (p98)">Auto-fit</label>
+          <button id="diffAutoClipToggle" type="button" aria-pressed="true">auto</button>
+        </div>
+        <div class="row wide">
+          <label for="diffClipSlider" title="|Δθ| at which the colour saturates to red">Clip</label>
+          <input id="diffClipSlider" type="range" min="1" max="180" step="1" value="60">
+          <span class="value" id="diffClipLabel">60°</span>
+        </div>
+      </details>
+    </section>
+
+    <!-- Phase2 (DustySomerville): a real place for UI-level settings (as opposed to
+         model/solver params above) — starts with text size, the thing users actually
+         asked to control. Same collapsible section-manager mechanism as every other
+         panel here (see setupPanelManager()); collapsed by default since it's not
+         part of the primary import → fold → weld flow. -->
+    <section data-section="settings" data-section-default="collapsed">
+      <div class="group-title">Settings</div>
+      <div class="row wide">
+        <label for="savePanelDefaultsBtn" title="Save the whole control panel as this browser's boot default — the View look (glass/markers/creases/faces), solver material (ka/kc/kb, iter), and the section order/collapse. Model geometry and strain mode are not saved.">Panel defaults</label>
+        <div class="btn-group">
+          <button id="savePanelDefaultsBtn" class="primary" type="button">Save current</button>
+          <button id="resetPanelDefaultsBtn" type="button" title="Revert the whole panel to the factory defaults and clear the saved default">Reset</button>
+        </div>
+      </div>
+      <div class="row">
+        <label for="pingTabBtn" title="Tell an AI / twin observer which tab you're looking at (POST /tab/<id>/ping). The observer reads GET /tabs on the digital-twin server and picks the most-recently-pinged tab. Advisory routing only — does not change the model.">Twin tab</label>
+        <button id="pingTabBtn" type="button">Ping this tab</button>
+      </div>
+      <div class="row wide">
+        <label id="uiScaleLabel" for="uiScaleSlider">UI text size 100%</label>
+        <input id="uiScaleSlider" type="range" min="0.85" max="1.3" step="0.05" value="1">
+      </div>
+    </section>
+
+    <section>
+      <div class="hint" id="dragHint">Pick an interior vertex. Drag vertically to impose a normal displacement; release to let the sheet relax.</div>
+    </section>
+  </aside>
+
+  <!-- ============================================================================
+       Phase2 model browser (NobleEuler): searchable, category gallery built from
+       webdemo/data/os_model_manifest.json (88 OS models). Ready models are active;
+       unsupported are disabled with the manifest reason; each card badges source
+       (SVG/FOLD), vertex count and a heavy flag. Lazy conversion endpoint is pending
+       (SwiftTesla) — until then ready cards show an actionable CLI hint and the one
+       pre-converted demo loads end-to-end.
+       ============================================================================ -->
+  <div id="galleryOverlay" class="gallery-overlay" style="display:none">
+    <div class="gallery-panel" role="dialog" aria-modal="true" aria-label="OS model library">
+      <div class="gallery-head">
+        <div class="gallery-title">Model library</div>
+        <input id="gallerySearch" type="search" placeholder="Search models…" aria-label="search models">
+        <button id="galleryClose" type="button" aria-label="close library">✕</button>
+      </div>
+      <div class="gallery-cats" id="galleryCats" role="tablist" aria-label="categories"></div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+      <div class="gallery-foot" id="galleryFoot"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================================
+       Model ledger (DESIGN_model_ledger v0 stage 2) — the lineage layer's table
+       view: every saved design with its parent, the ops that made it, and the
+       metrics it was measured with; click a row to load it into the workspace.
+       A stage-change overlay (DESIGN_playground_ui §5 layer 4), same as the model
+       library above, which it is functionally a twin of. Rows are built by
+       ui/ledger_panel.js from the public ledger.* API only.
+       ============================================================================ -->
+  <div id="ledgerOverlay" class="gallery-overlay ledger-overlay" style="display:none">
+    <div class="gallery-panel ledger-panel" role="dialog" aria-modal="true" aria-label="Model ledger">
+      <div class="gallery-head">
+        <div class="gallery-title">Model ledger</div>
+        <input id="ledgerLabel" type="text" placeholder="Label for current design…" aria-label="label for the saved design">
+        <button id="ledgerSave" type="button">Save current</button>
+        <button id="ledgerClose" type="button" aria-label="close ledger">✕</button>
+      </div>
+      <div class="ledger-table" id="ledgerTable" role="table" aria-label="ledger entries"></div>
+      <div class="ledger-foot gallery-foot" id="ledgerFoot"></div>
+    </div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="ui/playground.js"></script>
+  <script type="module" src="ui/playground_workflows.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "origami-design",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-based origami physics playground and transition-state analyzer for human + AI co-design",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node webdemo/serve.mjs",
+    "demo": "./run-demo.sh",
+    "dev": "./webdemo/dev_servers.sh",
+    "test": "npm run test:sanitize && npm run test:webdemo && npm run test:node",
+    "test:sanitize": "python3 scripts/sanitize_audit.py .",
+    "test:webdemo": "node scripts/run_node_tests.mjs --suite webdemo",
+    "test:node": "node scripts/run_node_tests.mjs --suite tests"
+  }
+}

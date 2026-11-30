@@ -1,0 +1,2346 @@
+
+/* ============================================================================
+   Precision folding instrument — generic-tool refinement (NobleEuler, per the
+   frontend-design skill). Direction: a calm dark technical instrument. The 3D
+   stage is the subject; the right rail reads as a quiet, legible control panel.
+   Single confident teal accent; semantic crease colours (M/V/seam) untouched;
+   monospace for every measured value; one restrained reveal on load.
+   ============================================================================ */
+aside { padding: var(--space-3) var(--space-3) 40px; gap: var(--space-4); }
+
+/* Section headers as instrument module labels: tight uppercase + an accent tick. */
+.group-title {
+  position: relative;
+  padding-left: 12px;
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  color: color-mix(in srgb, var(--muted) 90%, var(--ink));
+}
+.group-title::before {
+  content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 3px; height: 12px; border-radius: 2px;
+  background: var(--accent); opacity: 0.9;
+}
+
+/* Measured values: monospace, tabular — calm aligned readout across the panel. */
+.value, #foldWeldStatus, #driveStatus, .fw-sel {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.value { font-weight: 500; letter-spacing: -0.01em; }
+
+/* Main state readout now carries two metrics (energy diagnostic removed) — give the
+   crease·facet value room so "X.X / Y.Y deg" never clips. */
+.readout-main { grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.7fr); gap: var(--space-3); }
+
+/* Advanced disclosure: quiet collapsible so material/solver settings don't compete
+   with the primary import → fold → weld → edit flow. */
+details.advanced > summary {
+  cursor: pointer; list-style: none; user-select: none;
+  display: flex; align-items: center;
+}
+details.advanced > summary::-webkit-details-marker { display: none; }
+details.advanced > summary::after {
+  content: "›"; margin-left: auto; font-size: 1rem; line-height: 1;
+  color: var(--muted); transition: transform 0.18s ease;
+}
+details.advanced[open] > summary::after { transform: rotate(90deg); }
+details.advanced > .row { margin-top: var(--space-2); }
+
+/* Shuto (2026-07-09): the disclosed sub-level (M/V thickness & opacity) should read one
+   notch smaller than the top-level View rows, so the nested slider labels and their
+   value numbers don't shout as loud as the primary toggles above. The .value spans
+   otherwise fall back to the ~16px body default on their own line (no font-size rule). */
+#mvHighlightAdvanced .row label,
+#faceAppearanceAdvanced .row label,
+#flipHighlightAdvanced .row label,
+#diffAdvanced .row label,
+#nodeAppearanceAdvanced .row label { font-size: 0.7rem; }
+/* Differential analyzer legend (diverging Δθ colours, matching colorByDiff's HSL). */
+.diff-legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.7rem; color: var(--muted); margin-top: 4px; }
+.diff-legend .diff-key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 3px; vertical-align: middle; }
+.diff-key.lo { background: hsl(26, 22%, 55%); }
+.diff-key.mid { background: hsl(15, 60%, 50%); }
+.diff-key.hi { background: hsl(0, 90%, 45%); }
+#mvHighlightAdvanced .value,
+#faceAppearanceAdvanced .value,
+#flipHighlightAdvanced .value,
+#diffAdvanced .value,
+#nodeAppearanceAdvanced .value {
+  font-size: 0.7rem;
+  margin-top: 2px;
+  color: var(--muted);
+}
+
+/* Primary actions carry the accent so the main operators are obvious; secondary
+   controls stay neutral. .primary is the general form of this rule (any row's
+   main action, grouped or not) — foldWeldButton/driveButton kept as an
+   explicit id list too since they predate the .primary class and this way
+   nothing regresses if a class is ever dropped from markup. */
+.primary:not(:disabled), #foldWeldButton:not(:disabled), #driveButton:not(:disabled), #exportJson:hover, #printCp:hover {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--line));
+  background: color-mix(in srgb, var(--accent) 15%, var(--control));
+}
+button { transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease; }
+button:not(:disabled):hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+
+/* Import hero: a deliberate empty state. A faint folded-crease motif (mountain red /
+   valley blue at the fold convention) sits behind a clear call to load a pattern. */
+/* (Removed the decorative crease-pattern lattice behind the import prompt —
+   Shuto 2026-07-14: "weird lattice", distracting. The prompt is now just text.) */
+
+/* One calm staggered reveal of the control rail on load. */
+@media (prefers-reduced-motion: no-preference) {
+  aside > section { animation: panelIn 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  aside > section:nth-child(1) { animation-delay: 0.02s; }
+  aside > section:nth-child(2) { animation-delay: 0.06s; }
+  aside > section:nth-child(3) { animation-delay: 0.10s; }
+  aside > section:nth-child(4) { animation-delay: 0.14s; }
+  aside > section:nth-child(5) { animation-delay: 0.18s; }
+  aside > section:nth-child(n+6) { animation-delay: 0.22s; }
+  @keyframes panelIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+}
+
+/* ==========================================================================
+   Phase2 · Panel manager — every module collapses (caret) and drags to
+   reorder. Layout persisted (versioned) in localStorage; a newly added
+   section always appears (never auto-hidden by a stale saved layout).
+   The grip and caret stay quiet until hover so the default view reads calm.
+   ========================================================================== */
+section[data-section] > .group-title {
+  display: flex; align-items: center; gap: 7px;
+  cursor: pointer; user-select: none;
+}
+section[data-section] > .group-title:focus-visible {
+  outline: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  outline-offset: 2px; border-radius: 3px;
+}
+.pm-caret {
+  font-size: 0.9rem; line-height: 1; color: var(--muted);
+  transform: rotate(90deg); transition: transform 0.18s ease;
+}
+section[data-section].pm-collapsed > .group-title .pm-caret { transform: rotate(0deg); }
+section[data-section].pm-collapsed > .section-body { display: none; }
+.section-body { display: grid; gap: var(--space-2); }
+.pm-grip {
+  margin-left: auto; cursor: grab; color: var(--muted);
+  font-size: 0.78rem; line-height: 1; opacity: 0;
+  transition: opacity 0.16s ease; padding: 2px;
+}
+section[data-section]:hover > .group-title .pm-grip,
+section[data-section] > .group-title:focus-visible .pm-grip { opacity: 0.5; }
+.pm-grip:hover { opacity: 0.9 !important; color: var(--accent); }
+.pm-grip:active { cursor: grabbing; }
+section[data-section].pm-dragging { opacity: 0.4; }
+section[data-section].pm-drop-before { box-shadow: inset 0 2px 0 0 var(--accent); }
+section[data-section].pm-drop-after { box-shadow: inset 0 -2px 0 0 var(--accent); }
+
+/* ==========================================================================
+   Phase2 · Mode chip — a quiet intent label on the status row. Not a hardware
+   switch: "Fast · live" while the solve moves, "Reference · exact" once it
+   settles (the authoritative state a commit/export uses). A branch flip after
+   a settle is surfaced as a transient note (never a silent change).
+   ========================================================================== */
+.mode-row { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-1); min-height: 16px; }
+.mode-chip {
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+  font-size: 0.6rem; letter-spacing: 0.13em; text-transform: uppercase;
+  padding: 2px 9px 2px 7px; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--muted);
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+}
+.mode-chip::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor; opacity: 0.85;
+}
+.mode-chip[data-mode="reference"] {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.mode-chip[data-mode="fast"] { color: color-mix(in srgb, var(--muted) 70%, var(--ink)); }
+.mode-chip[data-mode="idle"] { opacity: 0.6; }
+.mode-note {
+  font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.04em;
+  color: var(--accent); opacity: 0; transition: opacity 0.3s ease;
+}
+.mode-note.show { opacity: 0.95; }
+
+/* ==========================================================================
+   Phase2 · Build overlay + heaviness badge — large tessellations take seconds
+   to build; show progress, allow a hard cancel, and always badge the model's
+   cost (vertex count, heavy flag).
+   ========================================================================== */
+#buildOverlay { background: color-mix(in srgb, var(--stage) 72%, transparent); z-index: 5; }
+.build-spinner {
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 2.5px solid color-mix(in srgb, var(--muted) 35%, transparent);
+  border-top-color: var(--accent); animation: buildSpin 0.8s linear infinite;
+}
+@keyframes buildSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .build-spinner { animation-duration: 2s; } }
+#buildCancel {
+  font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 5px 14px;
+}
+#heftBadge[data-heavy="true"] {
+  color: var(--ink);
+  border-color: color-mix(in srgb, #e0a23a 55%, var(--line));
+  background: color-mix(in srgb, #e0a23a 16%, transparent);
+}
+
+/* ==========================================================================
+   Phase2 · Model library (gallery) — a searchable, categorised browser over
+   the OS model manifest. Not a flat <select>: cards carry source, vertex count
+   and a heavy flag; unsupported models are visibly disabled with their reason.
+   ========================================================================== */
+.gallery-overlay {
+  position: fixed; inset: 0; z-index: 50;
+  background: color-mix(in srgb, #000 58%, transparent);
+  backdrop-filter: blur(3px);
+  align-items: center; justify-content: center; padding: var(--space-4);
+}
+.gallery-overlay[style*="flex"] { display: flex; }
+.gallery-panel {
+  width: min(900px, 94vw); max-height: 84vh;
+  display: grid; grid-template-rows: auto auto 1fr auto;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 24px 70px color-mix(in srgb, #000 55%, transparent);
+  overflow: hidden;
+}
+/* The app gives every <button> width:100% for the narrow sidebar; gallery buttons
+   size to content (cats/close/foot) or fill their grid cell (cards). */
+.gallery-panel button { width: auto; }
+.gallery-card { width: auto; }
+.gallery-head {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--line);
+}
+.gallery-title {
+  font-family: var(--font-display, inherit); font-weight: 700;
+  letter-spacing: 0.01em; font-size: 1rem; white-space: nowrap;
+}
+#gallerySearch {
+  flex: 1 1 auto; min-width: 0; padding: 7px 12px;
+  background: var(--control, color-mix(in srgb, var(--panel) 96%, #000 4%));
+  border: 1px solid var(--line); border-radius: 6px; color: var(--ink);
+  font-family: var(--font-mono); font-size: 0.8rem;
+}
+#gallerySearch:focus { outline: none; border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+#galleryClose { padding: 4px 10px; line-height: 1; }
+.gallery-cats {
+  display: flex; flex-wrap: wrap; gap: var(--space-1);
+  padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--line);
+}
+.gallery-cat {
+  font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 3px 10px; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--muted);
+  background: transparent; cursor: pointer; white-space: nowrap;
+}
+.gallery-cat[aria-selected="true"] {
+  color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.gallery-grid {
+  overflow: auto; padding: var(--space-3) var(--space-4);
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: var(--space-2); align-content: start;
+}
+.gallery-card {
+  display: grid; gap: 6px; padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line); border-radius: 0; text-align: left;
+  background: color-mix(in srgb, var(--panel) 92%, #000 4%); cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.14s ease;
+}
+.gallery-card:hover:not(.is-unsupported) {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+  transform: translateY(-1px);
+}
+.gallery-card.is-unsupported { opacity: 0.5; cursor: not-allowed; }
+.gallery-card-name {
+  font-weight: 500; font-size: 0.7rem; letter-spacing: 0.02em;
+  color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.gallery-card-meta {
+  display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
+  font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--muted);
+}
+.gallery-tag {
+  padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line);
+}
+.gallery-tag.src-svg { color: color-mix(in srgb, var(--accent) 80%, var(--ink)); }
+.gallery-tag.src-fold { color: color-mix(in srgb, var(--muted) 70%, var(--ink)); }
+.gallery-tag.heavy { color: var(--ink); border-color: color-mix(in srgb, #e0a23a 55%, var(--line)); background: color-mix(in srgb, #e0a23a 14%, transparent); }
+.gallery-tag.unsupported { color: #d98a8a; border-color: color-mix(in srgb, #d98a8a 45%, var(--line)); }
+.gallery-foot {
+  padding: var(--space-2) var(--space-4); border-top: 1px solid var(--line);
+  font-family: var(--font-mono); font-size: 0.64rem; color: var(--muted);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+}
+.gallery-foot button { font-size: 0.64rem; padding: 4px 12px; }
+.gallery-empty { grid-column: 1 / -1; padding: var(--space-4); text-align: center; color: var(--muted); font-size: 0.85rem; }
+
+/* Package A (edge/gaze labels, Shuto実機フィードバック 2026-07-07): CSS2DObject
+   chips replacing the old canvas-texture Sprite labels — real DOM text (crisp at
+   any zoom, no raster blur) in a translucent chip (structure behind it stays
+   legible instead of being hidden by an opaque quad). `--edge-label-color` is set
+   inline per-label (drive vs hover vs highlight color) by makeDriveEdgeLabel(). */
+.edge-label {
+  font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--edge-label-color, #2cd4c7);
+  padding: 6px 8px;
+  border-radius: 0; /* §4 角丸0 — matches the CP canvas selection chip */
+  border: 1.5px solid var(--edge-label-color, #2cd4c7);
+  /* Shuto実機フィードバック 2026-07-07 R3: 0.82 read as solid, not translucent —
+     and backdrop-filter's frosted-glass blur made it look even more opaque, not
+     less. Dropped to 0.5 and removed the blur so the geometry behind genuinely
+     shows through (the whole point of the CSS2D rewrite over the old opaque
+     canvas-texture sprite). */
+  background: rgba(7, 17, 19, 0.5);
+  white-space: nowrap;
+}
+.edge-label--hover {
+  border-width: 1px;
+  background: rgba(7, 17, 19, 0.3);
+}
+
+/* ===========================================================================
+   M7 projection chrome — copied from mockups/specimen.html and the locked
+   DESIGN_playground_ui.md tokens. This layer intentionally leaves the WebGL
+   M/V palette alone for the 2026-07-14 live demonstration.
+   ========================================================================== */
+:root {
+  --m7-bg: #171b22;
+  --m7-bg-2: #1d2230;
+  --m7-bg-3: #232a3a;
+  --m7-bg-4: #2c3548;
+  --m7-txt: #e8eef5;
+  --m7-txt-2: #9aacbe;
+  --m7-txt-3: #5c7088;
+  --m7-txt-4: #2e3e50;
+  --m7-divider: #252d3d;
+  --m7-accent: #d8c690;
+  --m7-accent-lo: rgba(216, 198, 144, 0.12);
+  --m7-accent-hi: rgba(216, 198, 144, 0.24);
+  --m7-seam: #c8d8e8;
+  --m7-seam-lo: rgba(200, 216, 232, 0.18);
+  --m7-danger: #c47a6a;
+  --m7-danger-lo: rgba(196, 122, 106, 0.12);
+  --m7-mono: "Menlo", "Monaco", "Lucida Console", monospace;
+  --m7-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --m7-fast: 120ms;
+  --m7-base: 180ms;
+  --m7-slow: 240ms;
+
+  /* Map the existing chrome vocabulary onto the locked specimen tokens. */
+  --ink: var(--m7-txt);
+  --muted: var(--m7-txt-2);
+  --line: var(--m7-divider);
+  --panel: var(--m7-bg-2);
+  --stage: var(--m7-bg);
+  --stage-hi: var(--m7-bg-3);
+  --control: var(--m7-bg-3);
+  --control-pressed: rgba(200, 216, 232, 0.06);
+  --active: var(--m7-accent);
+  --accent: var(--m7-accent);
+  --font-ui: var(--m7-mono);
+  --font-mono: var(--m7-mono);
+}
+
+html,
+body,
+input,
+select,
+button {
+  font-family: var(--m7-mono);
+  font-feature-settings: "tnum" 1;
+}
+
+#importPrompt {
+  font-family: var(--m7-mono) !important;
+}
+
+/* The specimen uses square instrument parts and depth by layers/dividers only. */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+main {
+  background: var(--m7-bg);
+}
+
+.viewport-fold,
+.pin-menu,
+.move-menu,
+.gallery-overlay,
+.gallery-panel,
+#analyzeCurveTooltip,
+.edge-label {
+  backdrop-filter: none;
+}
+
+.viewport-fold {
+  background: var(--m7-bg-2);
+  border-color: var(--m7-divider);
+}
+
+/* Frequent controls do not replay the old 500ms decorative entrance. */
+aside > section {
+  animation: none !important;
+}
+
+/* Specimen button: ghost by default, caps label, exact 120ms feedback. */
+button {
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--m7-divider);
+  background: transparent;
+  color: var(--m7-txt-2);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: transform var(--m7-fast) var(--m7-ease) !important;
+}
+
+button:not(:disabled):hover {
+  color: var(--m7-txt);
+  border-color: var(--m7-txt-3);
+  background: var(--m7-bg-3);
+}
+
+button:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+button:focus-visible {
+  outline: 1px solid var(--m7-accent);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  color: var(--m7-txt-4);
+  border-color: var(--m7-divider);
+  background: transparent;
+  transform: none;
+}
+
+.primary:not(:disabled),
+#foldWeldButton:not(:disabled),
+#driveButton:not(:disabled) {
+  color: var(--m7-accent);
+  border-color: rgba(216, 198, 144, 0.4);
+  background: var(--m7-accent-lo);
+}
+
+.primary:not(:disabled):hover,
+#foldWeldButton:not(:disabled):hover,
+#driveButton:not(:disabled):hover {
+  border-color: var(--m7-accent);
+  background: var(--m7-accent-hi);
+}
+
+/* Existing aria-pressed buttons become the specimen's rectangular switch.
+   On is neutral silver, never gold: a visible setting is not verified physics. */
+aside button[aria-pressed] {
+  position: relative;
+  padding-left: 46px;
+  color: var(--m7-txt-2);
+  border-color: var(--m7-divider);
+  background: transparent;
+}
+
+aside button[aria-pressed]::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  width: 28px;
+  height: 14px;
+  margin: 0;
+  transform: translateY(-50%);
+  border: 1px solid var(--m7-divider);
+  background: var(--m7-bg-3);
+  transition: none;
+}
+
+aside button[aria-pressed]::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translateY(-50%);
+  background: var(--m7-txt-3);
+  transition: transform var(--m7-fast) var(--m7-ease);
+}
+
+aside button[aria-pressed="true"] {
+  color: var(--m7-txt);
+  border-color: var(--m7-divider);
+  background: transparent;
+}
+
+aside button[aria-pressed="true"]::before {
+  border-color: var(--m7-seam-lo);
+  background: rgba(200, 216, 232, 0.06);
+}
+
+aside button[aria-pressed="true"]::after {
+  transform: translate(14px, -50%);
+  background: var(--m7-seam);
+}
+
+/* Preserve the recorder's destructive/live semantics without restoring pills. */
+#recToggle[aria-pressed="true"] {
+  color: var(--m7-danger);
+  border-color: rgba(196, 122, 106, 0.4);
+}
+
+#recToggle[aria-pressed="true"]::after {
+  background: var(--m7-danger);
+}
+
+#recToggle[aria-pressed="true"]::before {
+  border-color: rgba(196, 122, 106, 0.35);
+  background: var(--m7-danger-lo);
+  animation: none;
+}
+
+.switch-track {
+  width: 28px;
+  height: 14px;
+  border: 1px solid var(--m7-divider);
+  background: var(--m7-bg-3);
+  transition: none;
+}
+
+.switch-knob {
+  top: 1px;
+  left: 1px;
+  width: 10px;
+  height: 10px;
+  transform: none;
+  background: var(--m7-txt-3);
+  transition: transform var(--m7-fast) var(--m7-ease);
+}
+
+.switch:hover .switch-track {
+  border-color: var(--m7-txt-3);
+}
+
+.switch input:checked + .switch-track {
+  border-color: var(--m7-seam-lo);
+  background: rgba(200, 216, 232, 0.06);
+}
+
+.switch input:checked + .switch-track .switch-knob {
+  transform: translateX(14px);
+  background: var(--m7-seam);
+}
+
+.switch input:focus-visible + .switch-track {
+  outline: 1px solid var(--m7-accent);
+  outline-offset: 2px;
+}
+
+.switch-state,
+.switch input:checked ~ .switch-state {
+  color: var(--m7-txt-2);
+  transition: none;
+}
+
+/* Specimen slider: 1px track, 7x20 rectangular thumb, neutral measured-value
+   silver. Native range has no dynamic Chromium fill hook without a CSS value. */
+input[type="range"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  height: 20px;
+  min-height: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  accent-color: var(--m7-txt-2);
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(
+    to right,
+    var(--m7-txt-2) 0 var(--range-progress, 0%),
+    var(--m7-divider) var(--range-progress, 0%) 100%
+  );
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 7px !important;
+  height: 20px !important;
+  margin-top: -9.5px;
+  border: 1px solid var(--m7-txt-2);
+  border-radius: 0 !important;
+  background: var(--m7-bg-3);
+  box-shadow: none !important;
+}
+
+input[type="range"]:hover::-webkit-slider-thumb,
+input[type="range"]:focus-visible::-webkit-slider-thumb {
+  border-color: var(--m7-txt);
+  background: var(--m7-bg-4);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 1px;
+  border: 0;
+  background: var(--m7-divider);
+}
+
+input[type="range"]::-moz-range-progress {
+  height: 1px;
+  background: var(--m7-txt-2);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 7px !important;
+  height: 20px !important;
+  border: 1px solid var(--m7-txt-2);
+  border-radius: 0 !important;
+  background: var(--m7-bg-3);
+  box-shadow: none !important;
+}
+
+.row.wide:has(> input[type="range"]) {
+  grid-template-columns: minmax(88px, 1fr) minmax(80px, 1.6fr) auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.row.wide:has(> input[type="range"]) .value {
+  min-width: 42px;
+  margin: 0;
+  color: var(--m7-txt);
+  font-size: 11px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+input:not([type="range"]):not([type="color"]),
+select {
+  border-color: var(--m7-divider);
+  background: var(--m7-bg-3);
+  color: var(--m7-txt);
+  font-family: var(--m7-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Compact HUD: canvas first, then model identity, state, and debug telemetry. */
+.hud {
+  left: 16px;
+  top: 12px;
+  gap: 12px;
+}
+
+h1 {
+  max-width: none;
+  color: var(--m7-txt-2);
+  font-family: var(--m7-mono);
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.status {
+  max-width: 560px;
+  margin-top: 4px;
+  color: var(--m7-txt-3);
+  font-family: var(--m7-mono);
+  font-size: 9px;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.mode-row {
+  margin-top: 4px;
+}
+
+.mode-chip {
+  min-height: 18px;
+  padding: 2px 7px;
+  border-color: var(--m7-divider);
+  color: var(--m7-txt-3);
+  background: rgba(23, 27, 34, 0.88);
+  font-size: 7.5px;
+  letter-spacing: 0.14em;
+}
+
+.mode-chip::before {
+  display: none;
+}
+
+.mode-chip[data-mode="reference"] {
+  color: var(--m7-seam);
+  border-color: var(--m7-seam-lo);
+  background: rgba(200, 216, 232, 0.06);
+}
+
+.mode-note {
+  color: var(--m7-txt-2);
+  font-size: 8px;
+  transition: opacity var(--m7-base) var(--m7-ease);
+}
+
+.hud-side {
+  gap: 6px;
+}
+
+.legend {
+  color: var(--m7-txt-3);
+  font-family: var(--m7-mono);
+  font-size: 8px;
+}
+
+.model-badges {
+  max-width: 420px;
+  gap: 4px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 3px 7px;
+  border: 1px solid var(--m7-divider);
+  border-left: 2px solid var(--m7-txt-3);
+  background: rgba(23, 27, 34, 0.92);
+  color: var(--m7-txt-2);
+  font-family: var(--m7-mono);
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Author-level display must not override the HTML hidden-state contract. */
+.badge[hidden] {
+  display: none;
+}
+
+/* #modelBadge now lives in the topbar as the quiet model subtitle under the title
+   (not the old HUD accent badge) — recede it so it harmonises, not competes. */
+#modelBadge {
+  color: var(--m7-txt-3);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+#topologyBadge,
+#foldabilityBadge,
+#hingeResidualBadge,
+#heftBadge,
+#fabricationBadge {
+  border-left-color: var(--m7-txt-3);
+}
+
+#twinTabBadge {
+  border-color: transparent;
+  border-left-color: var(--m7-divider);
+  background: rgba(23, 27, 34, 0.5);
+  color: var(--m7-txt-3);
+  opacity: 0.62;
+  transition: opacity var(--m7-base) var(--m7-ease);
+}
+
+/* Panel headers adopt the specimen mode-label/title hierarchy as far as the
+   current single-node DOM permits: compact caps and a quiet divider. */
+aside {
+  border-color: var(--m7-divider);
+  background: var(--m7-bg-2);
+}
+
+section {
+  border-color: var(--m7-divider);
+}
+
+.group-title {
+  min-height: 24px;
+  padding-left: 0;
+  color: var(--m7-txt);
+  font-family: var(--m7-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.group-title::before {
+  display: none;
+}
+
+.pm-caret,
+.pm-grip,
+details.advanced > summary {
+  color: var(--m7-txt-3);
+}
+
+.pm-caret,
+details.advanced > summary::after {
+  transition: transform var(--m7-base) var(--m7-ease);
+}
+
+.pm-grip {
+  transition: opacity var(--m7-base) var(--m7-ease);
+}
+
+.row label,
+details.advanced > summary {
+  color: var(--m7-txt-2);
+  font-family: var(--m7-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.value,
+.fold-meta,
+.cp-status,
+.hint {
+  font-family: var(--m7-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* View controls: primary visual explanation first, incidental overlays quiet. */
+section[data-section="view"] .row:has(#mvHighlightToggle) label {
+  color: var(--m7-txt);
+  font-size: 11px;
+}
+
+section[data-section="view"] .row:has(#nodeVisToggle) label,
+section[data-section="view"] .row:has(#pinVisToggle) label {
+  color: var(--m7-txt-2);
+}
+
+section[data-section="view"] .row:has(#flipHighlightToggle) label,
+section[data-section="view"] .row:has(#faceFlatToggle) label {
+  color: var(--m7-txt-2);
+  font-size: 10px;
+}
+
+/* ⑰ (Shuto 2026-07-14): View panel hierarchy — each element type (Markers /
+   Creases / Pins / Faces / Strain map) is a collapsible group whose settings nest
+   beneath it. Category summary reads as a quiet sub-header; children indent so the
+   parent→child relationship is visible. */
+details.view-group {
+  border-top: 1px solid var(--m7-divider);
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+}
+details.view-group > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 20px;
+  color: var(--m7-txt);
+  font-family: var(--m7-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+details.view-group > summary::-webkit-details-marker { display: none; }
+details.view-group > summary::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-left: 4px solid var(--m7-txt-3);
+  border-top: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+  transition: transform var(--m7-base) var(--m7-ease);
+}
+details.view-group[open] > summary::before { transform: rotate(90deg); }
+details.view-group > .row,
+details.view-group > details.advanced {
+  margin-top: var(--space-2);
+  padding-left: 11px;
+}
+/* nested Glass panel: keep the deeper-level "advanced" summary quieter than the
+   category header, and indent its rows one more step. */
+details.view-group > details.advanced > summary { padding-left: 11px; }
+details.view-group > details.advanced > .row { padding-left: 22px; }
+
+.cp-splitter,
+.aside-splitter {
+  background: transparent;
+  transition: none;
+}
+
+.cp-splitter::before,
+.aside-splitter::before {
+  width: 1px;
+  height: 100%;
+  background: var(--m7-divider);
+  opacity: 1;
+  transition: none;
+}
+
+.cp-splitter:hover::before,
+.aside-splitter:hover::before,
+.cp-splitter.dragging::before,
+.aside-splitter.dragging::before {
+  background: var(--m7-txt-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  aside button[aria-pressed]::before,
+  aside button[aria-pressed]::after,
+  input[type="range"]::-webkit-slider-thumb,
+  #modelFile,
+  #modelFile::-webkit-file-upload-button,
+  #modelFile::file-selector-button {
+    transition-duration: 1ms !important;
+  }
+}
+
+/* ==========================================================================
+   GoldFermi M7 refinement — projector-grade fidelity pass (2026-07-14 demo).
+   Builds on the M7 layer above; does not replace it. Removes the rough edges a
+   pixel-blind pass could not see: the native grey file control, the oversized
+   Auto-fit label, the accent-coloured (unconfirmed) fold readout, and the
+   over-large select value. Canon: DESIGN_playground_ui.md §2/§3/§5/§9 +
+   specimen.html. DOM unchanged; the --range-progress fill contract is untouched.
+   ========================================================================== */
+
+/* --- Import: native file control → specimen ghost button ------------------
+   The universal `* { border-radius:0 }` reset never reaches
+   ::file-selector-button, so the raw grey rounded UA button and its
+   "No file chosen" text survived — the brightest element in the panel, and the
+   one thing that reads as "unstyled web form" on a projector. Rebuild it as the
+   same ghost button as BROWSE MODELS / JSON / CP so the value column aligns and
+   nothing competes with the model. */
+#modelFile {
+  display: inline-block;
+  width: auto;
+  min-height: 28px;
+  padding: 0;
+  border: 1px solid var(--m7-divider);
+  background: transparent;
+  color: transparent;            /* hide the UA "No file chosen" / filename text */
+  font-size: 0;
+  line-height: 26px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color var(--m7-fast) var(--m7-ease);
+}
+#modelFile:hover {
+  border-color: var(--m7-txt-3);
+}
+#modelFile::-webkit-file-upload-button,
+#modelFile::file-selector-button {
+  -webkit-appearance: none;
+  appearance: none;
+  width: auto;
+  min-height: 26px;
+  margin: 0;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  color: var(--m7-txt-2);
+  font-family: var(--m7-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--m7-fast) var(--m7-ease),
+              background var(--m7-fast) var(--m7-ease);
+}
+#modelFile:hover::-webkit-file-upload-button,
+#modelFile:hover::file-selector-button {
+  color: var(--m7-txt);
+  background: var(--m7-bg-3);
+}
+
+/* --- Auto-fit toggle row → terse row hierarchy (§3) ------------------------
+   .toggle-label kept its pre-M7 0.88rem / var(--ink) size, making a single
+   setting name the loudest text in the panel — louder than the section titles.
+   Drop it to the .row label scale; let the verbose hint recede to caption. */
+.toggle-label {
+  color: var(--m7-txt-2);
+  font-family: var(--m7-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+.toggle-hint {
+  color: var(--m7-txt-3);
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
+/* --- select value → measured-value scale ----------------------------------
+   The M7 layer restyled select colour/border but not its font-size, so the
+   "open" value rendered ~15px and outranked its neighbouring readouts. Match
+   the 11px measured-value scale; the UA chevron/background are left alone. */
+select {
+  min-height: 28px;
+  padding: 2px 10px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+/* --- Gold discipline: the fold readout is live physics, not confirmed (§2/§9-3)
+   Gold is the colour of *confirmed* physics. A 0–100% fold sweep is
+   in-progress, so its readout is a measured value (txt), never accent —
+   otherwise the gold "0%" reads as "verified" the instant the model loads. */
+.viewport-fold-val {
+  color: var(--m7-txt);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   EXPERIMENT — frosted-glass floating chrome (Shuto 2026-07-14: "曇りガラス的な UI")
+   The DESIGN §2 texture vocabulary names 曇りガラス/障子/和紙; the resolved Q5 put
+   grain+vignette on the CANVAS ground and kept panels flat (§4). This trial adds a
+   backdrop-blur ONLY to the chrome that floats OVER the canvas — the fold bar, the
+   CP tool bars and the model-library modal — so the physics shows through, blurred,
+   like light through a shoji screen. Panes/panels stay flat. Revert = delete block.
+   ══════════════════════════════════════════════════════════════════════════ */
+.viewport-fold,
+.cp-tools .cp-head,
+.cp-tools .cp-edit-toolbar {
+  background: color-mix(in srgb, var(--m7-bg-2) 56%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+/* Overlay barely dims (so the blurred workbench actually shows THROUGH the panel —
+   at 58% black there was nothing left to see); panel is genuinely translucent. */
+.gallery-overlay {
+  background: color-mix(in srgb, #000 22%, transparent);
+}
+.gallery-panel {
+  background: color-mix(in srgb, var(--m7-bg-2) 46%, transparent);
+  backdrop-filter: blur(22px) saturate(1.2);
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+}
+/* Every other chrome that floats over the canvas gets the same glass so the whole
+   UI reads cohesively (Shuto: 全体的にガラス感) — context menus, HUD badges,
+   floating chips, tooltips. Panels/panes/topbar stay flat (nothing behind them). */
+.pin-menu,
+.move-menu,
+#analyzeCurveTooltip {
+  background: color-mix(in srgb, var(--m7-bg-2) 58%, transparent);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+}
+.badge {
+  background: color-mix(in srgb, var(--m7-bg-2) 55%, transparent);
+  backdrop-filter: blur(12px) saturate(1.15);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+}
+.edge-label {
+  background: color-mix(in srgb, rgb(7, 17, 19) 40%, transparent);
+  backdrop-filter: blur(10px) saturate(1.15);
+  -webkit-backdrop-filter: blur(10px) saturate(1.15);
+}
+
+/* Drop zone — rebuilt in the panel's flat language (Shuto 2026-07-14: the old
+   dashed/rounded box read as a legacy widget). 0 radius, a subtle hairline-dashed
+   border to signal drop-ability without shouting, a "Drop a file" verb over the
+   accepted-format line, and an accent-lit solid border while a file is over it. */
+.drop-target {
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  min-height: 54px;
+  margin-top: 4px;
+  padding: 10px 8px;
+  border: 1px dashed var(--m7-txt-4);
+  border-radius: 0;
+  background: transparent;
+  color: var(--m7-txt-3);
+  font-family: var(--m7-mono);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: border-color var(--m7-fast) var(--m7-ease),
+    background var(--m7-fast) var(--m7-ease), color var(--m7-fast) var(--m7-ease);
+}
+.drop-target::before {
+  content: "Drop a file to import";
+  color: var(--m7-txt-2);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.drop-target.dragging {
+  border-style: solid;
+  border-color: var(--m7-accent);
+  background: var(--m7-accent-lo);
+  color: var(--m7-txt-2);
+}
+.drop-target.dragging::before {
+  content: "Release to import";
+  color: var(--m7-accent);
+}
+
+/* --- Specimen fidelity: buttons hover like the specimen, not a snap ---------
+   Measured against mockups/specimen.html: the specimen .btn fades colour +
+   border + background + transform over 120ms; the M7 layer had capped the
+   transition to `transform` only, so every button's hover colour/background
+   change SNAPPED. That instant jump is most of why the specimen read as "more
+   refined". Restore the four-property fade, and the specimen's comfortable 14px
+   horizontal padding (M7 used 10px). */
+button {
+  padding: 0 14px;
+  transition: color var(--m7-fast) var(--m7-ease),
+              border-color var(--m7-fast) var(--m7-ease),
+              background var(--m7-fast) var(--m7-ease),
+              transform var(--m7-fast) var(--m7-ease) !important;
+}
+/* the toggle track fades between states like the specimen instead of snapping */
+.switch-track {
+  transition: border-color var(--m7-fast) var(--m7-ease),
+              background var(--m7-fast) var(--m7-ease) !important;
+}
+aside button[aria-pressed]::before {
+  transition: border-color var(--m7-fast) var(--m7-ease),
+              background var(--m7-fast) var(--m7-ease);
+}
+
+/* --- Instrument ledgers: readouts, status values, labels, hints -----------
+   The sections below the first viewport (crease drive, weld/seam, soft spring,
+   node dynamics, A/B analyzer) never entered the specimen language. Three
+   faults ran through all of them:
+     1. status .value spans inherited the large ambient size — "no thread"
+        rendered ~18px, dwarfing the section titles;
+     2. the .readout grid used a fixed 0.85/1.5/0.72fr template that starved its
+        third column, so "gap (mean)" / "[model units]" wrapped unevenly and the
+        adjacent em-dash values sat at different heights = ragged;
+     3. labels sat at mixed sizes.
+   Bring the whole class into one measured-value hierarchy: §1 honesty of
+   numbers, §3 typographic scale, §11 objectives scoreboard. */
+
+/* Every measured value reads at one scale — 11px tnum, never the ambient size.
+   Semantic state colours (.value.ok/.bad/.warn/.snapped) keep their higher
+   specificity and are untouched. */
+.value {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--m7-txt);
+}
+
+/* Metric labels become section-label caps: small, quiet, uniform. Uniform width
+   stops the ragged wrapping and lets the values beneath them share a baseline. */
+.readout .label,
+.metric .label {
+  font-size: 7.5px;
+  letter-spacing: 0.16em;
+  color: var(--m7-txt-3);
+}
+
+/* Even tracks so every ledger aligns regardless of metric count (2–5). The old
+   fr ratios gave adjacent cells different widths → different wrap heights →
+   misaligned dashes. Equal tracks hold the values on one grid; top alignment
+   keeps a wrapped label from shoving its neighbours down. */
+.readout {
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 12px 10px;
+  align-items: start;
+}
+.metric .value {
+  margin-top: 3px;
+  white-space: normal;
+  text-overflow: clip;
+}
+
+/* Row spacing (Shuto): a label and its control sat far apart — the label column
+   was ~1fr, so a short label like "ka" left a wide empty gap before its box on
+   the right. Narrow the label column to a fixed track and right-align the label
+   so it hugs its control; the controls keep their shared left edge (still
+   vertically aligned) but the label↔control pair is now tight. */
+/* One consistent text↔component relationship for the entire control panel
+   (Shuto: the relationship was バラバラ — inconsistent row to row). Every row is
+   the same shape: the label sits right-aligned in one fixed narrow column so it
+   hugs its component, and the component sits natural-width, left-aligned
+   immediately after it. Buttons, selects, inputs, toggles and button-groups all
+   follow it identically. Slider rows add a third value column but share the same
+   label column so their labels line up with everyone else's. CSS-only — every
+   control id and event interface is untouched. */
+.row {
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+.row > label {
+  text-align: right;
+}
+.row > button,
+.row > select,
+.row > input:not([type="range"]):not([type="checkbox"]):not([type="color"]),
+.row > .fw-toggle,
+.row > .fw-sel,
+.row > .scrub {
+  width: auto;
+  min-width: 0;
+  justify-self: start;
+}
+
+/* Colour swatches (node / face colour) are <input type="color"> with ZERO
+   styling — the generic width:auto/min-width:0 above collapsed the swatch to a
+   sliver, so it read as a broken empty text box with a bare cursor. Render it as
+   a small ghost swatch button in the panel language: fixed square, 1px divider
+   frame, no radius, the chosen colour filling the well. */
+.row > input[type="color"] {
+  width: 30px;
+  height: 22px;
+  min-width: 30px;
+  padding: 0;
+  border: 1px solid var(--m7-divider);
+  background: transparent;
+  cursor: pointer;
+  justify-self: start;
+}
+.row > input[type="color"]:hover {
+  border-color: var(--m7-txt-3);
+}
+.row > input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 3px;
+}
+.row > input[type="color"]::-webkit-color-swatch {
+  border: 0;
+}
+.row > input[type="color"]::-moz-color-swatch {
+  border: 0;
+}
+.row.wide:has(> input[type="range"]) {
+  grid-template-columns: 84px minmax(80px, 1fr) auto;
+}
+
+/* Wide *stacked* rows — a label sitting above a full-width control block, e.g.
+   Crease-drive focus (.row.wide is single-column via base.css, higher specificity
+   than my .row grid). Here the label is a header over its control, not a value
+   hugging it, so right-alignment (my .row>label rule) left "Crease" orphaned at
+   the far-right edge. Left-align it as a quiet caps sub-label; range wide-rows
+   keep their inline 3-col layout from the rule above. */
+.row.wide:not(:has(> input[type="range"])) > label {
+  text-align: left;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--m7-txt-3);
+}
+
+/* Crease-drive focus block: it had ZERO styling and fell back to UA defaults —
+   the "click a crease in CP or 3D" line rendered as a bordered, bg-filled box
+   that read as an oversized text input (the loudest thing in the section) when
+   it is only a passive "which crease is selected" status readout. Strip it to a
+   quiet mono line; tighten the stack; let the search field + history recede. */
+.drive-edge-focus {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.drive-edge-current {
+  border: 0;
+  background: transparent;
+  padding: 2px 0;
+  min-height: 0;
+  font-family: var(--m7-mono);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  color: var(--m7-txt-2);
+}
+.drive-edge-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+}
+.drive-edge-history:empty {
+  display: none;
+}
+
+/* Instructional hints recede below the controls they explain (§7: a hint must
+   never outrank its control). Covers every hint class in the panel — .fw-hint,
+   the pre-M7 .hint (0.78rem muted, e.g. #dragHint "Pick an interior vertex…"),
+   .fw-pair-hint, .toggle-hint — so no explanatory copy competes with a value. */
+.fw-hint,
+.hint,
+.fw-pair-hint,
+.toggle-hint {
+  font-size: 9px;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  color: var(--m7-txt-3);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Canvas chrome — the shared instrument board (§1 night drafting table, §6
+   canvas > HUD > panel, §11 objectives scoreboard).
+   Shuto's read of the old top strip: "messy, no essential information, not
+   designed." Three faults, all fixable in CSS without touching the badge text
+   the workers own:
+     1. the solver telemetry ("… 31 iter · grad 9.8e-7 · bars 3.6e-7") sat at
+        the same weight as the model identity — raw debug shouting over meaning;
+     2. the crease-pattern pane wore a 12.5px titled header while the 3D pane
+        (its equal peer, §6) had only the 9px logo — the two peers read as
+        unequal;
+     3. the CP/aside splitters carried a permanent ">" collapse button wider
+        than the 1px seam (§5: a splitter must not assert itself as a component;
+        collapse is a hover affordance + double-click, not a parked button).
+   ========================================================================== */
+
+/* Solver telemetry (relax · pins · iter · grad · bars) is removed from under the
+   title (Shuto): it is debug noise, not product information. The top-left is the
+   logo alone. (The DOM node stays for the twin/API; it is only hidden.) */
+.status {
+  display: none;
+}
+
+/* App title was 9px — far too small to read as the product's name on a
+   projector. Give it the §1 logo lockup: the gold square mark (the origami
+   initial state — gold is licensed here as the logo mark, §2) + a legible caps
+   title, so the top-left reads as the product, not a footnote. */
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--m7-txt);
+}
+h1::before {
+  content: "";
+  flex: none;
+  width: 11px;
+  height: 11px;
+  background: var(--m7-accent);
+}
+
+/* The solve-mode / convergence indicator is worth keeping (Shuto) but doesn't
+   belong under the title. Move it to the top-right with the model identity, just
+   under the filename badge, so "which model + is it settled" read together and
+   the title stands alone. .hud is the positioned ancestor; its right edge is the
+   3D↔CP boundary, so right:0 anchors it over the 3D view's top-right. */
+.mode-row {
+  position: absolute;
+  top: 30px;
+  right: 0;
+  margin: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Badge strip: one quiet, aligned instrument ledger. Tight gaps, right-aligned,
+   uniform baseline so the model identity leads and the readouts trail evenly. */
+.model-badges {
+  gap: 4px 5px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+/* Unify the top-strip design language (Shuto): make the boxed tokens one family
+   — shared 24px height, radius 0, 1px seam, consistent letter-spacing. Case maps
+   to function, not decoration: actions and state labels are caps (mode chip, CP
+   tools), readouts stay mixed-case because they carry math symbols that caps
+   corrupts (χ Euler characteristic → X, θ → Θ) and because §11 sizes readout
+   *values* below caps. The 2px status left-rule (§5) is the one honest
+   difference between a readout and an action. */
+.badge {
+  min-height: 24px;
+  letter-spacing: 0.04em;
+}
+
+/* Shuto: the canvas overlay needs the model identity — not the full readout
+   dump. Keep the filename badge; retire the routine readouts (χ / K / θ-rest /
+   vertex count) and the clickable twin-tab "ping" id from over the model — they
+   live in the panel / API, not floating on the canvas (§6). The two fault badges
+   (self-intersection / solver stall) stay in the DOM, hidden until they fire. */
+#topologyBadge,
+#foldabilityBadge,
+#hingeResidualBadge,
+#heftBadge,
+#fabricationBadge,
+#twinTabBadge {
+  display: none;
+}
+.mode-chip {
+  min-height: 24px;
+  letter-spacing: 0.14em;
+}
+.cp-head button {
+  min-height: 24px;
+  height: 24px;
+}
+/* The M/V colour legend is removed from the 3D view (Shuto): the crease colours
+   are explained verbally in the demo and the presenter narrates M/V, so the
+   floating legend is noise on the canvas (§6: overlays must not clutter). */
+.legend {
+  display: none;
+}
+
+/* Peer panes: the crease pattern's title drops to the 3D logo's scale so the
+   two equal views (§6) read as equals, not header-vs-canvas. Now a corner overlay
+   on the CP canvas (mirrors the 3D view's top-left HUD title). */
+.cp-title {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 6;
+  pointer-events: none;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--m7-txt-3);
+}
+/* ── Peer-pane parity: CP operating controls as a floating bottom bar ──────────
+   The 3D view's primary control (Fold) lives in a flat bar pinned to the base of
+   its canvas (.viewport-fold: bg-2, 1px divider, no radius/shadow). The CP mirrors
+   it exactly — .cp-tools stacks the (contextual) edit toolbar above the always-on
+   tool row, both bottom-centred over the CP canvas in the identical language. */
+.cp-tools {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  /* A fold-bar-style fixed preferred width, capped to the pane. The head row hugs
+     its content (compact, centred); the edit row fills this width and only wraps
+     when the pane is genuinely too narrow — never spilling past the tray border. */
+  width: min(460px, calc(100% - 24px));
+  pointer-events: auto;
+}
+/* Each row is a fold-bar-language tray: flat bg-2 rectangle, 1px divider, no
+   radius/shadow. .cp-head is the always-on tool row; .cp-edit-toolbar the
+   contextual editing row that appears above it. */
+.cp-head,
+.cp-tools .cp-edit-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Wrap within the tray when the CP pane is narrowed via the splitter — the
+     8-button edit row can't fit one line at small widths; wrapping keeps every
+     button inside the box instead of spilling past its right border. */
+  flex-wrap: wrap;
+  gap: 4px;
+  /* 7px block padding → 24px button + 14 + 2 border = 40px, matching .viewport-fold */
+  padding: 7px 10px;
+  min-width: 0;
+  border: 1px solid var(--m7-divider);
+  background: var(--m7-bg-2);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+/* Edit row fills the tray width and wraps within it (never past the border);
+   the head row keeps its natural width (align-items:center leaves it compact). */
+.cp-tools .cp-edit-toolbar {
+  overflow: visible;
+  width: 100%;
+}
+/* Size edit buttons to their label, not the global width:100% (base.css:751,
+   meant for the sidebar) — otherwise each fills the tray and stacks vertically. */
+.cp-tools .cp-edit-toolbar button {
+  width: auto;
+  min-width: 0;
+}
+/* Keep the contextual editing row hidden until Edit CP is on. The combined
+   selector above ties [hidden]'s specificity, so restore the hide explicitly. */
+.cp-tools .cp-edit-toolbar[hidden] {
+  display: none;
+}
+/* Hairline dividers: between the Edit mode toggle and the view toggles, and
+   (in the edit row) between the pen/tool group and Apply/Revert. The edit-row
+   spacer was flex:1 — in a self-sizing floating bar that only forced a 1px
+   overflow; make it a plain 1px seam like .cp-tools-sep. */
+.cp-tools-sep,
+.cp-tools .cp-edit-spacer {
+  flex: 0 0 1px;
+  width: 1px;
+  align-self: stretch;
+  margin: 0 3px;
+  background: var(--m7-divider);
+}
+
+/* CP-head tool buttons: the single-glyph icons (◇ ✓ ⌖) were cryptic and the
+   bold 650 weight fought the ghost language; the active toggle lit gold, which
+   §2 reserves for confirmed physics, not a view setting. Relabel the glyphs to
+   terse caps words (Shuto: text beats these icons — JS never rewrites their
+   textContent), drop to the ghost weight, and make the active state the same
+   neutral silver as every other toggle. */
+.cp-head button {
+  width: auto;
+  min-width: 0;
+  padding: 0 7px;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+/* Active toggle = neutral silver, both trays. The edit row's pen/tool toggles
+   inherited base.css's gold active state, which §2 reserves for confirmed physics
+   and which split the language from the head row's silver. Unify to silver. */
+.cp-head button[aria-pressed="true"],
+.cp-tools .cp-edit-toolbar button[aria-pressed="true"] {
+  color: var(--m7-txt);
+  border-color: var(--m7-txt-3);
+  background: var(--m7-bg-3);
+}
+/* Relabel via ::after. The base rule is display:grid/place-items:center, which
+   stacks the (font-size:0) original glyph node and the ::after label into two
+   grid rows — pushing the label below centre. Switch to flex so the 0-width
+   glyph and the label sit on one centred line. */
+#facetToggle,
+#foldabilityToggle,
+#cpZoomReset {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0;
+}
+#facetToggle::after {
+  content: "DIAG";
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+#foldabilityToggle::after {
+  content: "FLAT";
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+#cpZoomReset::after {
+  content: "FIT";
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+/* The crease-pattern pane carried a bg-2 → bg vertical gradient (also a §9-2
+   gradient-background violation) — its top read lighter/bluer than the flat 3D
+   view beside it. Peers share one stage (§6): flatten to the same --m7-bg so the
+   two views sit on identical ground, split only by the 1px splitter seam. The
+   crease canvas itself also had its own bg-3 → bg gradient (a second §9-2 hit
+   and the real source of the lighter top) — flatten it to the same stage. */
+.cp-panel,
+canvas#creasePattern {
+  background: var(--m7-bg);
+}
+/* CP metadata (v / e / f / warnings) as a top-right corner overlay — mirrors the
+   3D view's model badges. No longer a bottom grid row: drop the border/min-height. */
+.cp-status {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 6;
+  min-height: 0;
+  padding: 0;
+  border-top: 0;
+  pointer-events: none;
+  text-align: right;
+  color: var(--m7-txt-3);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+}
+
+/* Splitter = specimen §14 / §5: a 1px seam that divides the two peer views
+   equally, not a 12px grid column with a line floating in it (the playground's
+   was 12px wide → a visible gap between the panes). Collapse to a 1px seam
+   coloured like the divider; move the drag hit-area into a transparent 16px
+   ::before overlay so the target stays easy without widening the gap; light the
+   seam txt-3 on hover. The ">" collapse button is not in the specimen (collapse
+   is drag-to-edge / double-click, §5) — retire it so the seam is pure. */
+.cp-splitter,
+.aside-splitter {
+  flex: 0 0 1px;
+  width: 1px;
+  min-width: 0;
+  display: block;
+  background: var(--m7-divider);
+  transition: background var(--m7-fast) var(--m7-ease);
+}
+/* Generous transparent hit area (±11px = 22px) so the 1px seam stays easy to grab
+   even though it is a hairline. cursor + pointer-events on the overlay itself. */
+.cp-splitter::before,
+.aside-splitter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -11px;
+  right: -11px;
+  width: auto;
+  height: auto;
+  background: transparent;
+  cursor: col-resize;
+  pointer-events: auto;
+}
+/* Keep the seam above the canvases so the hit overlay wins the pointer in the
+   ±11px zone that overlaps the adjacent panes. */
+.cp-splitter,
+.aside-splitter {
+  position: relative;
+  z-index: 9;
+}
+.cp-splitter:hover,
+.aside-splitter:hover,
+.cp-splitter.dragging,
+.aside-splitter.dragging {
+  background: var(--m7-txt-3);
+}
+.cp-splitter:hover::before,
+.aside-splitter:hover::before,
+.cp-splitter.dragging::before,
+.aside-splitter.dragging::before {
+  background: transparent;
+}
+.cp-collapse,
+.aside-collapse {
+  display: none;
+}
+
+/* ==========================================================================
+   Stage hierarchy — the control panel is grouped into the design-loop stages
+   (DESIGN §召喚階層 / line 109). The panel was a flat wall of 14 equal-weight
+   section titles with no hierarchy (Shuto: "まったく階層化できてない"). Now:
+   STAGE header (divider rule, loud caps) → section title → rows, three legible
+   levels. setupPanelManager() injects .pm-stage-head and orders them via grid
+   `order` so each stage's sections sit beneath their header.
+   ========================================================================== */
+/* STAGE header = the top-level accordion toggle. It is the loudest, brightest
+   rung of the ladder (Shuto: 一番上の階層なのに見にくい): caret + prominent caps
+   label + a rule that fills to a visible drag grip. Click to collapse the whole
+   stage; drag the grip to reorder the stage block. */
+.pm-stage-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 14px 0 4px;
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--m7-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--m7-txt);
+}
+.pm-stage-head:first-child { margin-top: 2px; }
+.pm-stage-head:hover .pm-stage-rule { background: var(--m7-txt-3); }
+.pm-stage-head:focus-visible {
+  outline: 1px solid var(--m7-txt-3);
+  outline-offset: 2px;
+}
+/* Caret points down when open, right when collapsed (matches the section caret). */
+.pm-stage-caret {
+  flex: 0 0 auto;
+  font-size: 0.95rem; line-height: 1; color: var(--m7-txt-3);
+  transform: rotate(90deg); transition: transform 0.18s ease;
+}
+.pm-stage-head.pm-collapsed .pm-stage-caret { transform: rotate(0deg); }
+.pm-stage-label { flex: 0 0 auto; }
+.pm-stage-rule {
+  flex: 1 1 auto; height: 1px; background: var(--m7-divider);
+  transition: background 0.16s ease;
+}
+/* A collapsed stage hides every one of its sections (top-level accordion). */
+section[data-section].pm-stage-hidden { display: none !important; }
+/* Drag grip — faintly visible so it is discoverable and grabbable (the old
+   opacity:0 grip is why reorder felt broken); brightens on hover. */
+.pm-stage-grip {
+  flex: 0 0 auto;
+  cursor: grab;
+  color: var(--m7-txt-4);
+  font-size: 0.8rem;
+  line-height: 1;
+  opacity: 0.4;
+  transition: opacity 0.16s ease, color 0.16s ease;
+}
+.pm-stage-head:hover .pm-stage-grip { opacity: 0.7; }
+.pm-stage-grip:hover { opacity: 1 !important; color: var(--m7-txt-2); }
+.pm-stage-grip:active { cursor: grabbing; }
+.pm-stage-head.pm-dragging { opacity: 0.4; }
+.pm-stage-head.pm-drop-before { box-shadow: inset 0 2px 0 0 var(--m7-txt-3); }
+.pm-stage-head.pm-drop-after { box-shadow: inset 0 -2px 0 0 var(--m7-txt-3); }
+/* The section title is the middle level: below the STAGE header, above its rows.
+   Keep it caps but quieter than the stage label so the three levels separate. */
+aside > section[data-section] > .group-title {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--m7-txt-2);
+}
+/* Strays that carry no data-section (the #dragHint status/hint line) have no
+   grid `order` from the panel manager, so they default to 0 and would float
+   above the first stage. Pin them past every ordered section. */
+aside > section:not([data-section]) {
+  order: 900;
+}
+
+/* Collapsed density (Shuto: 収納状態で全要素が俯瞰できるように). The panel wasted
+   ~50px of vertical pitch per collapsed section — 22px aside gap + 14px section
+   padding-top + border — so only a handful fit on screen. Kill the aside gap
+   (each section keeps its own 1px top divider for separation) and tighten the
+   section padding so a fully-collapsed panel shows every stage + section at once.
+   Expanded sections still breathe: .section-body carries its own row gap. */
+aside {
+  gap: 0;
+}
+aside > section[data-section] {
+  padding-top: 7px;
+  padding-bottom: 1px;
+}
+aside > section[data-section] > .group-title {
+  padding: 2px 0;
+}
+/* The first section directly under a stage head doesn't need its own top divider
+   — the stage header already separates the group. Removes the double rule. */
+aside > section[data-section] {
+  border-top-color: var(--m7-divider);
+}
+
+/* Within-section hierarchy (Shuto: "それぞれの項目も階層化する — font と位置").
+   The advanced-disclosure <summary> is the sub-group level: below the section
+   title, above its rows. Drop it to a small caps sub-label (txt-3), and indent
+   the rows it reveals so the nesting reads by POSITION, not only by weight —
+   giving every section its own STAGE→section→subgroup→row→value ladder. */
+details.advanced > summary {
+  font-size: 8.5px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--m7-txt-3);
+  padding: 4px 0 2px;
+  margin-top: 6px;
+}
+details.advanced[open] > summary {
+  color: var(--m7-txt-2);
+}
+details.advanced > summary::after {
+  font-size: 11px;
+  color: var(--m7-txt-4);
+}
+details.advanced > .row {
+  padding-left: 12px;
+}
+
+/* ==========================================================================
+   RubyTuring (Opus) audit fixes — 2026-07-14 demo. Canon: DESIGN_playground_ui.
+   ========================================================================== */
+
+/* P0 — Model-library card NAMES render at 0px height (the demo entry point:
+   Browse models shows only tags, no model names). The global button{min-height:
+   28px} pins each card-button to 28px, collapsing the CSS-grid name row to 0px,
+   and overflow:hidden clips it. Release the height so the name row can size. */
+.gallery-card {
+  min-height: auto;
+}
+
+/* P1 — the two surviving neon gradients (§9-2 no gradient fills · §9-8 no neon ·
+   §9-11 no invented colours): energy bar was #48d2b6 teal → #ff70bd pink; the
+   analyze progress bar #ffd166 gold → #48d2b6 teal. Flatten to the panel voice —
+   a measured fill is txt-2, a running-progress bar is accent (§2 permits accent
+   for an in-progress indicator). */
+.bar i {
+  background: var(--m7-txt-2);
+}
+.analyze-progress-bar i {
+  background: var(--m7-accent);
+}
+
+/* P1-7 — the .fw-toggle button-groups (displacement axis X/Y/Z, fold-weld stage
+   view) were width:100% buttons stacked into 3 tall rows and rendered as
+   toggle-switches, so the off state read as a broken grey checkbox. Make each
+   group one horizontal segmented control of caps-letter buttons; active = silver
+   fill (matching the CP tool toggles — §2 reserves gold for confirmed physics,
+   an axis pick is neither). No new component (§9-14): these are the existing
+   ghost buttons, laid out as segments. */
+.fw-toggle {
+  display: flex;
+  gap: 4px;
+}
+/* span the control column so the segments read as a full segmented control
+   (overrides the generic .row > .fw-toggle {width:auto} shrink). */
+.row.wide > .fw-toggle {
+  width: 100%;
+}
+.fw-toggle > button {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-transform: uppercase;
+}
+.fw-toggle > button::before,
+.fw-toggle > button::after {
+  display: none !important;
+}
+.fw-toggle > button[aria-pressed="true"] {
+  color: var(--m7-txt);
+  border-color: var(--m7-txt-3);
+  background: var(--m7-bg-3);
+}
+
+/* P1-8 — the A/B "E(h)" scrubber is a dead control before an analysis exists
+   (disabled, min=max=0). Hide its row until analysis enables it, like the plot. */
+.row:has(> #analyzeScrub:disabled) {
+  display: none;
+}
+
+/* P2-11 — Theme toggle: dark is locked (DESIGN Q1, light is not built), so the
+   control is a decided non-feature taking panel space. Hide the row (kept in DOM
+   so #themeToggle stays for any code that references it). */
+.row:has(> #themeToggle) {
+  display: none;
+}
+
+/* P1-7 (node empty state) — #ndSel "select 1+ vertices" was drawn at value
+   weight/brightness; it is a prompt, not a measured value. Recede it to a hint. */
+.fw-sel {
+  color: var(--m7-txt-2);
+  font-size: 10px;
+}
+
+/* ==========================================================================
+   Full-width topbar + aligned pane labels + 1px splitters (Shuto 2026-07-14)
+   The app title occupies the top row alone — nothing else shares its height —
+   so the three panes below (3D view / crease pattern / control panel) all start
+   at the same line, each named by a small pane-label (specimen §14). Splitter
+   columns collapse to a 1px seam with a transparent ±8px hit area (specimen).
+   ========================================================================== */
+body {
+  grid-template-columns: minmax(0, 1fr) 1px var(--aside-width);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+/* No 250px track floor: the pane must be able to shrink into the snap zone during
+   a drag (specimen §14 — release below the threshold collapses it to full-screen
+   the neighbour). The working min is enforced in JS (setCpWidth) on release. */
+.workbench {
+  grid-template-columns: minmax(0, 1fr) 1px var(--cp-width);
+}
+/* Animated snap-collapse / double-click reset only (never during a 1:1 drag). */
+body.split-animating,
+body.split-animating .workbench {
+  transition: grid-template-columns 240ms var(--m7-ease);
+}
+
+.topbar {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  padding: 7px 18px;
+  border-bottom: 1px solid var(--m7-divider);
+  background: var(--m7-bg);
+  z-index: 20;
+}
+.topbar-brand { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.topbar-titleline { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.topbar h1 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--m7-txt);
+  white-space: nowrap;
+}
+.topbar-credit {
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  color: var(--m7-txt-3);
+  opacity: 0.9;
+  white-space: nowrap;
+}
+/* Quiet metadata subtitle — recede it so it doesn't compete with the title. */
+.topbar-model {
+  font-size: 9px;
+  letter-spacing: 0.02em;
+  color: var(--m7-txt-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topbar-meta { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.topbar-meta .status { font-size: 9px; color: var(--m7-txt-3); white-space: nowrap; }
+/* The HUD gave .mode-row position:absolute; in the topbar that dropped it out of
+   flow (meta collapsed to 0) and the chip overflowed down onto the control panel.
+   Keep it in flow so the chip stays vertically centred inside the topbar. */
+.topbar-meta .mode-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: static;
+  margin: 0;
+  min-height: 0;
+}
+
+/* Bigger 3D axis gizmo (Shuto 2026-07-14) — the renderer re-sizes from the canvas
+   CSS box on the next resize tick, so it stays crisp. */
+canvas#axisGizmo {
+  width: 120px;
+  height: 120px;
+}
+
+/* Import prompt (empty state) — minimal + mono, replacing the old verbose 3-line
+   sans-serif block (Shuto 2026-07-14: "too much text, essentials only"). */
+.import-prompt {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  pointer-events: none;
+  text-align: center;
+  font-family: var(--m7-mono);
+}
+.import-prompt-title {
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--m7-txt-2);
+}
+.import-prompt-hint {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--m7-txt-3);
+}
+
+/* Shared pane label — small caps in the top-left of each pane (specimen §14). */
+.pane-label {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  z-index: 7;
+  pointer-events: none;
+  font-size: 7.5px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--m7-txt-3);
+}
+/* HUD now carries only the model-metadata badges, anchored top-right of the 3D
+   pane (title/status/mode moved to the topbar; 3D-view label is its own overlay). */
+.hud {
+  top: 12px;
+  justify-content: flex-end;
+}
+/* Control-panel label — same top-left overlay as the other panes (it already
+   carries the .pane-label class → position:absolute top:12 left:16). The aside is
+   made a positioning context and its content padded down to clear the label. The
+   earlier sticky + negative-margin version overflowed the right edge (horizontal
+   scrollbar) and sat 4px low. */
+aside {
+  position: relative;
+  padding-top: 34px;
+}
+.aside-pane-label {
+  z-index: 8;
+  background: transparent;
+}
+
+/* ===========================================================================
+   Model ledger — table view (DESIGN_model_ledger v0 stage 2)
+
+   §9 anti-pattern 14 forbids inventing parts, and requires a needed part to
+   land in the shared stylesheet before use. The specimen has no table, so this
+   block does two things, in this order:
+
+   1. Extracts the specimen parts the ledger needs into shared CSS, verbatim
+      from mockups/specimen.html §06/§12 with the --m7-* names: the truth-ladder
+      .chip family and the .cand candidate card. These are the FIRST specimen
+      classes to enter the product (the M7 chrome above projects existing DOM
+      onto the tokens; it does not carry specimen class names), so they are
+      written generic and unscoped — the next surface that needs a chip reuses
+      them rather than growing a second dialect.
+   2. Composes the table from those parts: a row IS a .cand, and its columns are
+      aligned by the scoreboard grid vocabulary (specimen §11 .hud-row). Nothing
+      new is drawn; only the arrangement is new. Recorded as specimen §15 and
+      approved by AgileNoether (msg 5410) pending Shuto's live review.
+   ========================================================================== */
+
+:root {
+  /* The locked gold-confirm token (DESIGN_playground_ui frontmatter), added by
+     its first legitimate user: the ledger's Confirmed chip. §2 spends this
+     colour only where physics has been verified — which is why the M7 chrome
+     above deliberately stripped gold from toggles and progress bars. */
+  --m7-gold-confirm: #c9a227;
+  --m7-gold-confirm-lo: rgba(201, 162, 39, 0.08);
+  --m7-gold-confirm-line: rgba(201, 162, 39, 0.5);
+}
+
+/* --- specimen §06: truth-ladder chips ------------------------------------ */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border: 1px solid var(--m7-divider);
+  color: var(--m7-txt-2);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.chip.ghost { color: var(--m7-txt-3); border-style: dashed; }
+.chip.pending {
+  color: var(--m7-seam);
+  border-color: var(--m7-seam-lo);
+  background: rgba(200, 216, 232, 0.06);
+}
+.chip.uncal {
+  color: var(--m7-accent);
+  border-color: rgba(216, 198, 144, 0.4);
+  background: var(--m7-accent-lo);
+}
+.chip.confirm {
+  color: var(--m7-gold-confirm);
+  border-color: var(--m7-gold-confirm-line);
+  background: var(--m7-gold-confirm-lo);
+}
+.chip.reject { color: var(--m7-danger); border-color: rgba(196, 122, 106, 0.35); }
+
+/* --- specimen §06/§12: candidate card ------------------------------------ */
+.cand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--m7-divider);
+  background: var(--m7-bg-2);
+}
+.cand .cid { font-size: 10px; color: var(--m7-txt); }
+.cand.ghosted { opacity: 0.55; border-style: dashed; }
+
+/* --- ledger overlay ------------------------------------------------------ */
+/* Layer 4 of the summoning hierarchy (§5): a stage change, like Browse models,
+   which this is functionally a twin of (a gallery whose rows load a model). It
+   reuses .gallery-overlay/.gallery-panel rather than growing a parallel one. */
+.ledger-panel {
+  width: min(1360px, 96vw);
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+}
+/* base.css sizes every input/select/button to width:100% for the narrow control
+   rail; inside a wide overlay they are content-sized (the gallery does the same). */
+.ledger-panel button,
+.ledger-panel input { width: auto; }
+#ledgerLabel {
+  flex: 0 1 220px;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--m7-divider);
+  background: var(--m7-bg-3);
+  color: var(--m7-txt);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+#ledgerLabel::placeholder { color: var(--m7-txt-3); }
+#ledgerLabel:focus { outline: none; border-color: var(--m7-txt-3); }
+.ledger-table {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 4px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+/* --- the table: .cand rows on a .hud-row grid ---------------------------- */
+/* ONE column definition, shared by the header and every row — two lists would
+   drift and silently misalign the numbers against their labels. */
+.ledger-table {
+  --ledger-cols:
+    96px minmax(150px, 1.4fr) minmax(104px, 1fr) minmax(84px, 0.9fr) minmax(78px, 0.8fr)
+    76px 80px 80px 112px minmax(104px, 1fr);
+}
+/* Preview: the design's saved geometry, drawn once per content hash and reused.
+   Sized in the row rather than floated over it — §9 #7, a label must not cover
+   the subject, and here the thumbnail IS the subject. */
+/* A 44px image has its baseline at its bottom edge, so joining the row's old
+   baseline group stacked each row to image-height + text-height (~127px,
+   measured). The row centres instead. */
+.ledger-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 44px;
+}
+.ledger-thumb-img {
+  display: block;
+  width: 96px;
+  height: 44px;
+  /* The raster is the picture; no border, no radius, no shadow (§4). */
+  object-fit: contain;
+}
+/* An unrenderable preview stays an honest empty slot with its reason in the
+   title — never a broken image, never a fake shape. */
+.ledger-thumb.is-empty::after {
+  content: "";
+  width: 96px;
+  height: 44px;
+  border: 1px dashed var(--m7-divider);
+}
+.ledger-cell-model .ledger-val {
+  color: var(--m7-txt-2);
+  font-size: 10px;
+}
+.ledger-row {
+  display: grid;
+  grid-template-columns: var(--ledger-cols);
+  gap: 12px;
+  /* Centre, not baseline: the 44px preview now anchors the row, and a baseline
+     group would hang the text at the top of it. The label is a two-line block
+     (name + short id) whose centre lines up with the single-line columns. */
+  align-items: center;
+  width: 100%;
+  text-align: left;
+}
+/* Rows are <button> for free keyboard/focus semantics (the gallery card does the
+   same), so the global ghost-button voice has to be undone: a design's name is
+   a name, not a caps action label. */
+.ledger-row {
+  min-height: 0;
+  font-size: 10px;
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+}
+.ledger-head-row {
+  border: none;
+  background: transparent;
+  padding: 8px 12px 4px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  /* the header must not let rows scroll through it */
+  background: var(--m7-bg);
+}
+.ledger-hcell {
+  font-size: 7.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--m7-txt-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ledger-cell {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+  color: var(--m7-txt-2);
+}
+.ledger-cell-num { justify-content: flex-end; text-align: right; }
+.ledger-hcell.ledger-cell-num { text-align: right; }
+.ledger-cell-dim { color: var(--m7-txt-3); }
+.ledger-val {
+  font-feature-settings: "tnum" 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* A measured number carries the specimen's readout voice: value in --txt, unit one
+   step dimmer (§11 .hud-val/.hud-unit, §3). This table borrowed the scoreboard's
+   grid, so it borrows its value colour too — at txt-2 the numerals measured
+   6.78:1 over the glass backdrop, under the §2 guardrail of 7:1 for numerals;
+   at --txt they measure 13.5:1. The guardrail also permits dropping the panel's
+   translucency, but that would trade away the glass to fix a colour that was
+   simply the wrong tier. Absent values keep the dim tier: "—" means there is no
+   number here, and it must not shout louder than the numbers that exist. */
+.ledger-cell-num:not(.ledger-cell-dim) .ledger-val { color: var(--m7-txt); }
+/* Units sit on the value's line, one step dimmer (§3). */
+.ledger-unit { font-size: 8px; color: var(--m7-txt-3); flex: none; }
+.ledger-cell-label { flex-direction: column; align-items: flex-start; gap: 1px; }
+.ledger-label-text {
+  font-size: 11px;
+  color: var(--m7-txt);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.ledger-label-id { font-size: 8px; color: var(--m7-txt-3); font-feature-settings: "tnum" 1; }
+.ledger-reason {
+  font-size: 8px;
+  color: var(--m7-txt-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* A confirmed row earns one hairline of gold on its leading edge — the badge
+   language of §5 (left rule carries status), not a fill. */
+.ledger-row[data-eval-kind="confirmed"] { border-left: 2px solid var(--m7-gold-confirm); }
+.ledger-row[data-eval-kind="failed"] { border-left: 2px solid var(--m7-danger); }
+
+/* Rows enter as the candidate stream does: 180ms fade + 2px rise, 40ms stagger
+   (§8). fill-mode is `backwards`, not `forwards`, on purpose: a filled forwards
+   animation outranks :active in the cascade and would silently kill the press
+   feedback on every row. `backwards` holds the from-state through the delay and
+   then lets the element return to its own styles. */
+@keyframes ledger-row-in {
+  from { opacity: 0; transform: translateY(2px); }
+}
+.ledger-row:not(.ledger-head-row) {
+  animation: ledger-row-in var(--m7-base) var(--m7-ease) var(--ledger-stagger, 0ms) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* fewer and gentler, not zero: keep the fade, drop the movement */
+  @keyframes ledger-row-in {
+    from { opacity: 0; }
+  }
+}
+
+/* --- empty / error / confirm --------------------------------------------- */
+/* An empty table never just sits there silently: it says what is true and what
+   to do next (§7). */
+.ledger-empty { padding: 28px 12px; display: flex; flex-direction: column; gap: 6px; }
+.ledger-empty-head { font-size: 11px; color: var(--m7-txt-2); }
+.ledger-empty.is-error .ledger-empty-head { color: var(--m7-danger); }
+.ledger-empty-next { font-size: 10px; color: var(--m7-txt-3); }
+/* Inline confirm — never a modal (§9 #13) and never window.confirm(). */
+.ledger-confirm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--m7-divider);
+  border-left: 2px solid var(--m7-danger);
+  background: var(--m7-bg-3);
+}
+.ledger-confirm-msg { font-size: 10px; color: var(--m7-txt-2); margin-right: auto; }
+.ledger-panel .btn.danger {
+  color: var(--m7-danger);
+  border-color: rgba(196, 122, 106, 0.4);
+}
+.ledger-panel .btn.danger:hover { border-color: var(--m7-danger); background: var(--m7-danger-lo); }
+.ledger-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--m7-divider);
+  font-size: 9px;
+  color: var(--m7-txt-3);
+  letter-spacing: 0.06em;
+  min-height: 32px;
+}
+.ledger-foot-count { text-transform: uppercase; letter-spacing: 0.12em; }
+.ledger-foot-note { margin-left: auto; }
+/* Status voice: silver while working, danger on failure. Never gold — a save
+   that succeeded is bookkeeping, not verified physics (§2). */
+.ledger-foot-note.is-ok,
+.ledger-foot-note.is-dedup { color: var(--m7-seam); }
+.ledger-foot-note.is-busy { color: var(--m7-txt-2); }
+.ledger-foot-note.is-error,
+.ledger-foot-note.is-unreachable { color: var(--m7-danger); }
+
+/* ===========================================================================
+   Material choice — inline (2026-07-17, replacing a window.confirm())
+   §9 #13: confirmation is inline, never a modal. The native dialog also halted
+   every timer/rAF/message pump on the page, freezing headless and twin drivers
+   until a human clicked it — the same hazard CLAUDE.md flags for alert().
+   Nothing here blocks: the design is already loaded and running under the safe
+   fallback; this is an open question, drawn in the specimen's own voice
+   (§07 toast's left rule + §02 ghost buttons).
+   ========================================================================== */
+.material-choice {
+  border: 1px solid var(--m7-divider);
+  border-left: 2px solid var(--m7-seam); /* silver: pending, never gold (§2) */
+  background: var(--m7-bg-3);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.material-choice[hidden] { display: none; }
+.material-choice-head {
+  font-size: 10px;
+  color: var(--m7-txt-2);
+  line-height: 1.4;
+}
+.material-choice-diff { display: flex; flex-direction: column; gap: 2px; }
+.material-choice-row {
+  display: grid;
+  grid-template-columns: 64px 1fr 1fr;
+  gap: 8px;
+  align-items: baseline;
+}
+.material-choice-key {
+  font-size: 7.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--m7-txt-3);
+}
+.material-choice-col {
+  font-size: 10px;
+  color: var(--m7-txt);
+  text-align: right;
+  font-feature-settings: "tnum" 1;
+}
+.material-choice-row:first-child .material-choice-col {
+  font-size: 7.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--m7-txt-3);
+}
+.material-choice-actions { display: flex; gap: 8px; }
+.material-choice-actions button { width: auto; flex: 1 1 0; }
+
+/* Restore view — a contextual offer beside the load result, not a permanent
+   per-row control (§5 summoning hierarchy, §9 #16). Ghost, so it reads as
+   available rather than urgent: the design is already loaded and correct
+   without it. */
+.ledger-foot-action {
+  width: auto;
+  min-height: 22px;
+  padding: 0 10px;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+
+/* Restore view on import (2026-07-17). Shares the material choice's shell but a
+   quieter left rule: a material mismatch is a live divergence the header keeps
+   flagging, whereas an unrestored view is not a problem at all — the design is
+   correct either way. Both buttons stay ghost: neither answer is the "right" one. */
+.view-offer {
+  border-left-color: var(--m7-txt-3);
+}
+.view-offer .material-choice-head {
+  color: var(--m7-txt-2);
+}

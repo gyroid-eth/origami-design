@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "claim": "browser-only state recipes and UI defaults; paired with 3D/CP/page pixel goldens",
+  "recipeCoverage": {
+    "0.4-cp-apply-revert": "cpApplyRevert + cp_apply_cp.png",
+    "3-manual-weld-request": "manualWeld (12 selected boundary edges, request observable)",
+    "3-stageB-post-weld": "postWeld + weld_after.png",
+    "5.6-strain-view": "strain + strain_axial.png",
+    "5.9-ui-defaults": "uiDefaults + importedUiDefaults + default_camera_scene.png"
+  },
+  "recipeExclusions": {
+    "3-manual-all-boundaries-completion": "request is accepted but does not promote within 180 s on current HEAD; one-shot stageB outcome is characterized separately",
+    "pixel-3d-per-edge": "3D per-edge colour is sampled subset only because occlusion prevents exhaustive semantic pixels; CP colours are exhaustively swept"
+  },
+  "defaultCamera": {
+    "position": [
+      2.9,
+      -4.2,
+      2.5
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "distance": 5.683308895353129,
+    "azimuthDeg": 40.763605200941164,
+    "elevationDeg": -47.646820098140815,
+    "autoFit": true
+  },
+  "uiDefaults": {
+    "theme": "dark",
+    "nodes": "true",
+    "strainView": "off",
+    "autoFit": true
+  },
+  "fold095": {
+    "branchId": "+--++--+--+-++---+-++-+--++--+--+-+++--+-++-++-++--++-+-+-+-",
+    "semantic3dEdge": "canonical-edge:7,8",
+    "cpSemanticSweep": {
+      "edgeCount": 120,
+      "classes": {
+        "boundary": 24,
+        "M": 27,
+        "V": 33,
+        "smoothing": 36
+      }
+    }
+  },
+  "strain": {
+    "view": "axial",
+    "clip": 0.1
+  },
+  "cpApplyRevert": {
+    "initialCount": 5,
+    "deletedCount": 4,
+    "revertedCount": 5,
+    "revertedOps": 1,
+    "appliedOps": 1,
+    "beforeTriangles": 2,
+    "afterFaces": 2,
+    "afterMountainEdges": 0,
+    "hasCpEditMeta": true
+  },
+  "importedUiDefaults": {
+    "axialStiffness": 1000,
+    "creaseStiffness": 0.9,
+    "facetStiffness": 0.3
+  },
+  "postWeld": {
+    "modelName": "seam_cylinder_2x6_welded",
+    "weldedClosed": true,
+    "nodeCount": 18,
+    "triangleCount": 20,
+    "weldRecordCount": 1
+  },
+  "manualWeld": {
+    "selectedBoundaryEdges": 12,
+    "requestAccepted": true,
+    "stageAReadyImmediately": false
+  }
+}

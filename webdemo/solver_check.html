@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solver Check</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172026;
+      background: #f7f9f7;
+    }
+
+    pre {
+      padding: 16px;
+      border: 1px solid #d6ddd9;
+      background: white;
+      overflow: auto;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <h1>Solver check</h1>
+  <pre id="out">running...</pre>
+  <script type="module">
+    import { makeMiuraSheet } from "./sheetgen.js";
+    import { modelFromFold, solve, integrity } from "./solver.js";
+
+    const fold = makeMiuraSheet({ rows: 3, cols: 3, a: 1.0, b: 1.2, angleDeg: 60.0, restAngleDeg: 0.0 });
+    const model = modelFromFold(fold, { axialStiffness: 30.0, creaseStiffness: 0.8, facetStiffness: 0.8 });
+    const initial = model.positions0.slice();
+    for (let node = 0; node < model.nodeCount; node += 1) {
+      initial[3 * node + 2] += 0.0001 * Math.sin(node + 1);
+    }
+    const result = solve(model, { initialPositions: initial, fixedNodes: [0, 1, 2, 3], maxIterations: 160, tolerance: 1.0e-8 });
+    const report = {
+      nodes: model.nodeCount,
+      bars: model.bars.length,
+      hinges: model.hinges.length,
+      success: result.success,
+      iterations: result.iterations,
+      energy: result.energy,
+      components: result.components,
+      max_bar_strain: result.maxBarStrain,
+      rest_integrity: integrity(model, model.positions0),
+    };
+    document.getElementById("out").textContent = JSON.stringify(report, null, 2);
+  </script>
+</body>
+</html>

@@ -1,0 +1,815 @@
+{
+  "schema": "origami_design_playground_v1",
+  "schema_version": 1,
+  "name": "m1_bistable",
+  "description": "M1 kawasaki-defect snap vertex one-ring (developable, NOT flat-foldable - the Kawasaki violation is what makes robust snap possible) with the verified bistable rest habit (positive-control full target with default_progress 0.25): tristable in full DOF (near-flat global well + branch wells A/B with a snap barrier); loads at the relaxed branch well A so dragging v_rim_2 along the reference path snaps A <-> B",
+  "generator": "scripts/export_playground_json.py",
+  "default_progress": 0.25,
+  "provenance": {
+    "geometry": "scripts/make_m1_single_vertex_print_kit.py (crease dirs and 70 mm length)",
+    "vertex_class": "developable, NOT flat-foldable (Kawasaki violation: opposite sector sums 120/240).  By design: the flat-foldable Miura vertex has no usable bistable cell (see playground_miura_vertex), so robust snap requires the Kawasaki defect",
+    "bistability": {
+      "source_run": "runs/20260611-165118_m1_domain_map (domain map cell ix=0, iy=1)",
+      "rest_template": "positive-control full target; browser default_progress 0.25 reproduces the domain-map cell",
+      "default_progress": 0.25,
+      "reference_snap_path_progress": 0.25,
+      "rest_rho_deg": [
+        -67.0,
+        114.00000000000001,
+        112.0,
+        -64.0
+      ],
+      "default_progress_rho_deg": [
+        -16.75,
+        28.500000000000004,
+        28.0,
+        -16.0
+      ],
+      "branch_wells_rho_deg": {
+        "A": [
+          -151.42459268572685,
+          -53.982811266146086,
+          151.42459268572685,
+          53.982811266146086
+        ],
+        "B": [
+          51.38037621588827,
+          152.95129858741387,
+          -51.38037621588999,
+          -152.95129858740285
+        ]
+      },
+      "branch_well_energies_kc1": {
+        "A": 6.864840507820767,
+        "B": 6.882339586707979
+      },
+      "branch_barriers_kc1": {
+        "snap_A_to_B": 3.2905280954120224,
+        "reverse_B_to_A": 3.27302901652481
+      },
+      "well_window_note": "domain-map cells classify wells with find_wells(window=1) while the single-run pipeline uses window=3; this cell keeps 2 wells under both windows (the asym=0.25 cell does not, which is why that run's representative re-run lost a well)"
+    },
+    "load_state": "full-DOF relaxed branch well A (fixed v_center+v_rim_0+v_rim_1, all shared by every stable state): the browser starts inside a well instead of on the flat singular saddle",
+    "axial_note": "axial 800 keeps the one-ring near-isometric; at axial 20 bar stretching bypasses the rigid-branch frustration and the wells merge"
+  },
+  "units": {
+    "length": "mm",
+    "model_hinge_rest_angle": "radians",
+    "edges_target_fold_angle": "degrees"
+  },
+  "stiffness": {
+    "axial": 800.0,
+    "crease": 1.0,
+    "facet": 3.0,
+    "fold_angle_scale": 1.0,
+    "hinge_rest": "branch_well_habit"
+  },
+  "topology": {
+    "euler_characteristic": 1,
+    "original_nodes": 5,
+    "canonical_nodes": 5,
+    "weld_pair_count": 0,
+    "max_preweld_gap": 0.0
+  },
+  "model": {
+    "node_count": 5,
+    "positions0": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        70.0,
+        0.0,
+        0.0
+      ],
+      [
+        35.000000000000014,
+        60.6217782649107,
+        -3.552713678800501e-15
+      ],
+      [
+        -47.998180331593545,
+        -13.51730261862992,
+        -48.96681702150679
+      ],
+      [
+        -35.45988797009826,
+        52.471348686445445,
+        -29.687944885797158
+      ]
+    ],
+    "original_positions": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        70.0,
+        0.0,
+        0.0
+      ],
+      [
+        35.000000000000014,
+        60.6217782649107,
+        -3.552713678800501e-15
+      ],
+      [
+        -47.998180331593545,
+        -13.51730261862992,
+        -48.96681702150679
+      ],
+      [
+        -35.45988797009826,
+        52.471348686445445,
+        -29.687944885797158
+      ]
+    ],
+    "original_to_canonical": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "bars": [
+      {
+        "i": 0,
+        "j": 1,
+        "length0": 70.0,
+        "stiffness": 11.428571428571429,
+        "source": "fold_edge:0"
+      },
+      {
+        "i": 0,
+        "j": 2,
+        "length0": 70.00000000000026,
+        "stiffness": 11.428571428571386,
+        "source": "fold_edge:1"
+      },
+      {
+        "i": 0,
+        "j": 3,
+        "length0": 70.0,
+        "stiffness": 11.428571428571429,
+        "source": "fold_edge:2"
+      },
+      {
+        "i": 0,
+        "j": 4,
+        "length0": 70.00000000000026,
+        "stiffness": 11.428571428571386,
+        "source": "fold_edge:3"
+      },
+      {
+        "i": 1,
+        "j": 2,
+        "length0": 70.00000000000026,
+        "stiffness": 11.428571428571386,
+        "source": "fold_edge:4"
+      },
+      {
+        "i": 2,
+        "j": 3,
+        "length0": 121.24355652982156,
+        "stiffness": 6.598288790738572,
+        "source": "fold_edge:5"
+      },
+      {
+        "i": 3,
+        "j": 4,
+        "length0": 70.00000000000026,
+        "stiffness": 11.428571428571386,
+        "source": "fold_edge:6"
+      },
+      {
+        "i": 4,
+        "j": 1,
+        "length0": 121.24355652982156,
+        "stiffness": 6.598288790738572,
+        "source": "fold_edge:7"
+      }
+    ],
+    "hinges": [
+      {
+        "edge": [
+          0,
+          1
+        ],
+        "face_a": [
+          0,
+          1,
+          2
+        ],
+        "face_b": [
+          0,
+          4,
+          1
+        ],
+        "rest_angle": -1.1693705988362009,
+        "stiffness": 70.0,
+        "kind": "crease",
+        "assignment": "V",
+        "source": "fold_edge:0"
+      },
+      {
+        "edge": [
+          0,
+          2
+        ],
+        "face_a": [
+          0,
+          1,
+          2
+        ],
+        "face_b": [
+          0,
+          2,
+          3
+        ],
+        "rest_angle": -1.989675347273536,
+        "stiffness": 70.00000000000026,
+        "kind": "crease",
+        "assignment": "M",
+        "source": "fold_edge:1"
+      },
+      {
+        "edge": [
+          0,
+          3
+        ],
+        "face_a": [
+          0,
+          2,
+          3
+        ],
+        "face_b": [
+          0,
+          3,
+          4
+        ],
+        "rest_angle": -1.9547687622336491,
+        "stiffness": 70.0,
+        "kind": "crease",
+        "assignment": "M",
+        "source": "fold_edge:2"
+      },
+      {
+        "edge": [
+          0,
+          4
+        ],
+        "face_a": [
+          0,
+          3,
+          4
+        ],
+        "face_b": [
+          0,
+          4,
+          1
+        ],
+        "rest_angle": 1.117010721276371,
+        "stiffness": 70.00000000000026,
+        "kind": "crease",
+        "assignment": "V",
+        "source": "fold_edge:3"
+      }
+    ],
+    "triangles": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        3
+      ],
+      [
+        0,
+        3,
+        4
+      ],
+      [
+        0,
+        4,
+        1
+      ]
+    ],
+    "weld_pairs": [],
+    "preweld_gaps": [],
+    "metadata": {
+      "source": "FOLD",
+      "axial_stiffness": 800.0,
+      "crease_stiffness": 1.0,
+      "facet_stiffness": 3.0,
+      "fold_angle_scale": 1.0,
+      "weld_strategy": "average",
+      "hinge_rest_source": "branch_well_habit_default_progress",
+      "default_progress": 0.25
+    }
+  },
+  "hinge_roles": [
+    "crease",
+    "crease",
+    "crease",
+    "crease"
+  ],
+  "nodes": [
+    {
+      "id": "v_center",
+      "original_index": 0,
+      "canonical_index": 0,
+      "dev": [
+        0.0,
+        0.0
+      ],
+      "rest3d": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "v_rim_0",
+      "original_index": 1,
+      "canonical_index": 1,
+      "dev": [
+        70.0,
+        0.0
+      ],
+      "rest3d": [
+        70.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "v_rim_1",
+      "original_index": 2,
+      "canonical_index": 2,
+      "dev": [
+        35.0,
+        60.621778264911
+      ],
+      "rest3d": [
+        35.000000000000014,
+        60.6217782649107,
+        -3.552713678800501e-15
+      ]
+    },
+    {
+      "id": "v_rim_2",
+      "original_index": 3,
+      "canonical_index": 3,
+      "dev": [
+        -70.0,
+        0.0
+      ],
+      "rest3d": [
+        -47.998180331593545,
+        -13.51730261862992,
+        -48.96681702150679
+      ]
+    },
+    {
+      "id": "v_rim_3",
+      "original_index": 4,
+      "canonical_index": 4,
+      "dev": [
+        -35.0,
+        -60.621778264911
+      ],
+      "rest3d": [
+        -35.45988797009826,
+        52.471348686445445,
+        -29.687944885797158
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_spoke_0",
+      "vertices": [
+        "v_center",
+        "v_rim_0"
+      ],
+      "canonical": [
+        0,
+        1
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": 67.0,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_spoke_1",
+      "vertices": [
+        "v_center",
+        "v_rim_1"
+      ],
+      "canonical": [
+        0,
+        2
+      ],
+      "assignment": "M",
+      "role": "crease",
+      "target_fold_angle_deg": -114.00000000000001,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_spoke_2",
+      "vertices": [
+        "v_center",
+        "v_rim_2"
+      ],
+      "canonical": [
+        0,
+        3
+      ],
+      "assignment": "M",
+      "role": "crease",
+      "target_fold_angle_deg": -112.0,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_spoke_3",
+      "vertices": [
+        "v_center",
+        "v_rim_3"
+      ],
+      "canonical": [
+        0,
+        4
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": 64.0,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_rim_0",
+      "vertices": [
+        "v_rim_0",
+        "v_rim_1"
+      ],
+      "canonical": [
+        1,
+        2
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_rim_1",
+      "vertices": [
+        "v_rim_1",
+        "v_rim_2"
+      ],
+      "canonical": [
+        2,
+        3
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_rim_2",
+      "vertices": [
+        "v_rim_2",
+        "v_rim_3"
+      ],
+      "canonical": [
+        3,
+        4
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_rim_3",
+      "vertices": [
+        "v_rim_3",
+        "v_rim_0"
+      ],
+      "canonical": [
+        1,
+        4
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    }
+  ],
+  "weld_records": [],
+  "anchors": [
+    {
+      "id": "spine",
+      "label": "pin center + rim 0 + rim 1 (shared by all stable states; snap default)",
+      "vertex_ids": [
+        "v_center",
+        "v_rim_0",
+        "v_rim_1"
+      ],
+      "nodes": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "rim_all",
+      "label": "pin all four rim vertices",
+      "vertex_ids": [
+        "v_rim_0",
+        "v_rim_1",
+        "v_rim_2",
+        "v_rim_3"
+      ],
+      "nodes": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "push_candidates": [
+    {
+      "vertex_id": "v_rim_2",
+      "node": 3
+    },
+    {
+      "vertex_id": "v_rim_3",
+      "node": 4
+    }
+  ],
+  "interaction_hints": {
+    "flat_singular_rest": false,
+    "rest_energy": 544.2358117332149,
+    "suggested_nudge_amplitude": 0.0,
+    "note": "flat_singular_rest=true means positions0 is a perfectly flat sheet with non-zero hinge rest angles: the dihedral gradient is singular at z=0, so seed interactive solves with a small out-of-plane nudge",
+    "stable_states": {
+      "count": 3,
+      "note": "tristable in full DOF: a near-flat GLOBAL well (the habit is shallow) plus the two elevated branch wells A (= positions0) and B; the browser snap is A <-> B along the branch path"
+    },
+    "reference_snap_path": {
+      "fold_progress": 0.25,
+      "vertex_id": "v_rim_2",
+      "node": 3,
+      "pins": [
+        [
+          -48.37146637418246,
+          -12.487239711042628,
+          -49.03335686255118
+        ],
+        [
+          -51.60699960906878,
+          -10.619203726909035,
+          -46.08633315372333
+        ],
+        [
+          -54.6323856286031,
+          -8.872496294128368,
+          -42.85535264162789
+        ],
+        [
+          -57.42898378849957,
+          -7.2578795936969245,
+          -39.36032272255466
+        ],
+        [
+          -59.979563100324825,
+          -5.785301941425115,
+          -35.62277770950344
+        ],
+        [
+          -62.26840839868592,
+          -4.463836492282932,
+          -31.665746150448204
+        ],
+        [
+          -64.28141716881065,
+          -3.3016253369703468,
+          -27.51360894000665
+        ],
+        [
+          -66.00618643792593,
+          -2.305829335156625,
+          -23.19194909874742
+        ],
+        [
+          -67.43208919506101,
+          -1.4825839944864758,
+          -18.727394145706196
+        ],
+        [
+          -68.55033986842086,
+          -0.8369616672006859,
+          -14.147452035318182
+        ],
+        [
+          -69.35404845689825,
+          -0.3729402972932467,
+          -9.480341669626966
+        ],
+        [
+          -69.83826298219667,
+          -0.09337891076666671,
+          -4.754819030053776
+        ],
+        [
+          -69.83826298219667,
+          -0.09337891076666671,
+          4.754819030053777
+        ],
+        [
+          -69.35404845689827,
+          -0.37294029729324674,
+          9.480341669626963
+        ],
+        [
+          -68.55033986842088,
+          -0.836961667200686,
+          14.147452035318178
+        ],
+        [
+          -67.43208919506101,
+          -1.4825839944864756,
+          18.727394145706192
+        ],
+        [
+          -66.00618643792595,
+          -2.305829335156625,
+          23.191949098747422
+        ],
+        [
+          -64.28141716881065,
+          -3.301625336970346,
+          27.51360894000665
+        ],
+        [
+          -62.268408398685914,
+          -4.4638364922829314,
+          31.6657461504482
+        ],
+        [
+          -59.979563100324825,
+          -5.785301941425117,
+          35.62277770950343
+        ],
+        [
+          -57.42898378849957,
+          -7.2578795936969245,
+          39.36032272255466
+        ],
+        [
+          -54.6323856286031,
+          -8.87249629412837,
+          42.85535264162788
+        ],
+        [
+          -51.6069996090688,
+          -10.619203726909026,
+          46.0863331537233
+        ],
+        [
+          -48.37146637418247,
+          -12.487239711042628,
+          49.033356862551194
+        ],
+        [
+          -44.94572137142661,
+          -14.465094510558734,
+          51.67826594616628
+        ],
+        [
+          -41.3508720210107,
+          -16.540581750717507,
+          54.00476403475738
+        ],
+        [
+          -37.609067664397244,
+          -18.70091350326321,
+          55.99851661926644
+        ],
+        [
+          -33.74336309312302,
+          -20.93277907809594,
+          57.647239372178916
+        ],
+        [
+          -29.777576498771484,
+          -23.222427035893414,
+          58.94077383630471
+        ],
+        [
+          -25.73614271932423,
+          -25.555749916369333,
+          59.871150015199845
+        ],
+        [
+          -21.643962686100725,
+          -27.91837116012335,
+          60.43263547958402
+        ],
+        [
+          -17.526249998906273,
+          -30.295733688520595,
+          60.621770687188615
+        ],
+        [
+          -13.408375574700706,
+          -32.67318959582475,
+          60.437390298415934
+        ],
+        [
+          -9.31571132697211,
+          -35.03609040095361,
+          59.880630356474455
+        ],
+        [
+          -5.273473838969833,
+          -37.36987730278013,
+          58.954921287750516
+        ],
+        [
+          -1.3065689939915737,
+          -39.660170882877956,
+          57.66596676554429
+        ],
+        [
+          2.560561479980366,
+          -41.892859703017066,
+          56.02170856739886
+        ],
+        [
+          6.304090605791125,
+          -44.054187251523125,
+          54.032277642551
+        ],
+        [
+          9.900952964893252,
+          -46.13083670278876,
+          51.70993169099733
+        ],
+        [
+          13.328986812852127,
+          -48.11001296769895,
+          49.0689796387764
+        ],
+        [
+          16.567070626943973,
+          -49.979521529423444,
+          46.12569347480586
+        ],
+        [
+          19.59525324452168,
+          -51.72784357883729,
+          42.898207992483854
+        ],
+        [
+          22.394876790311617,
+          -53.34420698662872,
+          39.40640905378813
+        ],
+        [
+          24.94869163523696,
+          -54.81865267480684,
+          35.671811064322924
+        ],
+        [
+          27.24096267845805,
+          -56.14209597866613,
+          31.71742441424111
+        ],
+        [
+          29.257566297783384,
+          -57.306382621132386,
+          27.567613701791227
+        ]
+      ],
+      "note": "hard-pin v_rim_2 at these positions in order (warm-started relaxation between steps, anchors=spine) and release: the structure snaps from well A into well B.  A straight-line drag between the well positions does NOT snap - the free rim cannot follow the coordinated branch motion and the release falls into the near-flat global well."
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "kresling_chain_stations_manifest_v1",
+  "note": "Kresling A->S1->C1->C2->B chain-of-states path from LOG_2026-07-09T1703 (job-mrd74g6r-de79893a source model). S1/C1/C2 contain non-adjacent-panel self-intersections; A/B are clean. See PLAN_self_intersection_contact.md P1.",
+  "source": {
+    "chain_states_dir": "/tmp/kresling_chain_check10/states/",
+    "model_source": "/tmp/origami-analyze/jobs/job-mrd74g6r-de79893a/model.json"
+  },
+  "triangles_file": "triangles.json",
+  "stations": [
+    {
+      "label": "A",
+      "file": "state_A.json",
+      "expected_self_intersection_pairs": 0
+    },
+    {
+      "label": "S1",
+      "file": "state_S1.json",
+      "expected_self_intersection_pairs": 3
+    },
+    {
+      "label": "C1",
+      "file": "state_C1.json",
+      "expected_self_intersection_pairs": 5
+    },
+    {
+      "label": "C2",
+      "file": "state_C2.json",
+      "expected_self_intersection_pairs": 5
+    },
+    {
+      "label": "B",
+      "file": "state_B.json",
+      "expected_self_intersection_pairs": 0
+    }
+  ]
+}

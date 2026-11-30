@@ -1,0 +1,743 @@
+/* numeric/data readouts in mono for instrument feel (Phase2 Step1) */
+.value,
+.badge,
+.fold-meta,
+.cp-status {
+  font-family: var(--font-mono);
+}
+
+.cp-title,
+.label,
+.pin-menu-title,
+.move-menu-title {
+  letter-spacing: 0.04em;
+}
+
+/* sidebar group headings (Phase2 Step2) — vocabulary matched to .cp-title */
+.group-title {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Phase2 Step3: distinguish toggles (switch pill) from actions (ghost) — sidebar only */
+aside button[aria-pressed] {
+  position: relative;
+  padding-left: 28px;
+}
+
+aside button[aria-pressed]::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--muted) 55%, transparent);
+  transition: background 140ms ease, box-shadow 140ms ease;
+}
+
+aside button[aria-pressed="true"]::before {
+  background: var(--accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* ⑬ セッションレコーダ: same toggle-pill affordance as every other aside
+   button, but the dot recolors to --mountain (the existing M-crease red,
+   already the "hot/active" color in this palette) and pulses while live —
+   a tally-light convention, not a new color introduced for its own sake. */
+#recToggle[aria-pressed="true"] {
+  color: var(--mountain);
+  border-color: color-mix(in srgb, var(--mountain) 48%, var(--line));
+}
+#recToggle[aria-pressed="true"]::before {
+  background: var(--mountain);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--mountain) 55%, transparent);
+  animation: rec-pulse 1.4s ease-in-out infinite;
+}
+@keyframes rec-pulse {
+  50% { opacity: 0.32; }
+}
+#recElapsed {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--mountain);
+}
+
+.rec-row {
+  grid-template-columns: minmax(96px, 0.9fr) minmax(156px, 1.25fr);
+}
+
+.rec-main {
+  display: grid;
+  grid-template-columns: minmax(58px, 0.8fr) 30px minmax(74px, 1fr);
+  gap: 6px;
+  align-items: center;
+}
+
+#recOptionsToggle {
+  padding: 0;
+  min-width: 30px;
+  font-size: 0.84rem;
+}
+
+#recOptionsToggle[aria-expanded="true"] {
+  border-color: color-mix(in srgb, var(--active) 45%, var(--line));
+  background: color-mix(in srgb, var(--active) 12%, var(--control));
+}
+
+.rec-settings-chip {
+  min-height: 26px;
+  padding: 5px 7px;
+  border: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
+  border-radius: 4px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#recStatus.copyable {
+  cursor: copy;
+  color: var(--active);
+}
+
+.rec-details {
+  display: grid;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.rec-details[hidden] {
+  display: none;
+}
+
+.rec-source {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.rec-source button {
+  padding-left: 10px;
+}
+
+.edge-edit-panel {
+  display: grid;
+  gap: 8px;
+  padding-top: 9px;
+  border-top: 1px dashed color-mix(in srgb, var(--line) 85%, transparent);
+}
+
+.edge-edit-panel[hidden] {
+  display: none;
+}
+
+.edge-edit-head,
+.edge-edit-target {
+  display: grid;
+  grid-template-columns: minmax(74px, 0.85fr) minmax(112px, 1.15fr);
+  gap: 8px;
+  align-items: center;
+}
+
+.edge-menu-title {
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.edge-edit-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.edge-edit-target-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: 6px;
+}
+
+aside button:not([aria-pressed]) {
+  background: transparent;
+}
+
+aside button:not([aria-pressed]):hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+aside button:not([aria-pressed]):active {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+/* Phase2 Step4: MODEL > Data subgroup — consolidate import/export/print/drop */
+.data-group {
+  display: grid;
+  gap: 10px;
+  margin-top: 2px;
+  padding-top: 12px;
+  border-top: 1px dashed color-mix(in srgb, var(--line) 85%, transparent);
+}
+
+.data-group-title {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: color-mix(in srgb, var(--muted) 78%, transparent);
+}
+
+/* Phase2 Step4 / ⑰: progressive disclosure — show a color scale (and its clip
+   input row) only when its view is selected. Visibility is now driven by JS
+   toggling [hidden] (setStrainView()/setEnergyMode() call syncStrainScaleVisibility()),
+   since a 3-way <select> can't be targeted with the old :has([aria-pressed]) trick. */
+.strain-scale[hidden] {
+  display: none;
+}
+
+/* === W2-3 drive edge UI (RainyTuring) BEGIN === */
+#driveSection select,
+#driveSection input[type="number"] {
+  min-width: 0;
+}
+#driveSection .row.wide input[type="range"] {
+  flex: 1 1 auto;
+}
+#driveReadout {
+  margin-top: var(--space-1);
+}
+#driveReadout .value.stall {
+  color: var(--mountain);
+  font-weight: 700;
+}
+#driveReadout .value.offtarget {
+  color: var(--guide);
+}
+#driveReadout .value.ok {
+  color: var(--active);
+}
+.drive-status {
+  margin-top: var(--space-1);
+  min-height: 1.25em;
+  font: 12px/1.4 var(--font-mono);
+  color: var(--muted);
+}
+.drive-status.error {
+  color: var(--mountain);
+  font-weight: 600;
+}
+.drive-status.busy {
+  color: var(--guide);
+}
+/* === W2-3 drive edge UI (RainyTuring) END === */
+
+/* === W2-3→MVP fold→weld→close UI (RainyTuring) BEGIN === */
+#foldWeldSection .fw-toggle {
+  display: flex;
+  gap: var(--space-1);
+  flex: 1 1 auto;
+}
+#foldWeldSection .fw-toggle button {
+  flex: 1 1 0;
+}
+#foldWeldSection .fw-toggle button[aria-pressed="true"] {
+  border-color: var(--active);
+  color: var(--active);
+  font-weight: 600;
+}
+/* Faces mode (area weld — RainyTuring/AgileTuring/FreshPlanck): two whole-polygon
+   pickers + a preview mapping line + the same ledger-row list the Explicit weld
+   pairs already use (.fw-pair-list/.fw-pair-row), so this reuses existing atoms
+   rather than inventing new chrome. */
+#foldWeldSection select {
+  min-width: 0;
+}
+#foldWeldSection #areaWeldMapping.ok {
+  color: var(--active);
+}
+#foldWeldSection #areaWeldMapping.bad {
+  color: var(--mountain);
+}
+#foldWeldSection .fw-pair-row.selected {
+  background: color-mix(in srgb, var(--active) 16%, transparent);
+}
+.fw-hint {
+  margin: var(--space-1) 0;
+  font-size: 11px;
+  line-height: 1.4;
+  font-family: var(--font-ui);
+  color: var(--muted);
+  opacity: 0.82;
+}
+/* Hint copy must never outrank the controls it explains — no bold emphasis
+   even if the text itself uses <b> for a key term. */
+.fw-hint b {
+  font-weight: inherit;
+}
+.fw-sel {
+  font: 12px/1.4 var(--font-mono);
+  color: var(--muted);
+}
+.fw-sel.ready {
+  color: var(--active);
+  font-weight: 600;
+}
+.fw-sel.invalid {
+  color: var(--mountain);
+  font-weight: 600;
+}
+.fw-sel.weldable {
+  color: var(--active);
+  font-weight: 700;
+}
+#foldWeldButton.weldable {
+  border-color: var(--active);
+  color: var(--active);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--active) 42%, transparent);
+  font-weight: 700;
+}
+#foldWeldSection .fw-pair-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+#foldWeldSection .fw-pair-tools button {
+  width: auto;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   Shared control-row button system. Every row that pairs a primary action
+   with a secondary one (Declare/clear, weld/exit, drive/release, snap/reset,
+   ...) was previously 2-3 sibling <button>s dropped straight into the row's
+   2-column grid — the global button width:100% rule then stacked the 2nd/3rd
+   button onto its own full-width line instead of sitting beside the first
+   (visible as inconsistent button sizes/positions across the panel). Wrap
+   such buttons in .btn-group and mark exactly one as .primary: primary grows
+   to carry the accent-tinted "main operator" look (already this file's
+   stated convention — was previously hardcoded to 2 button IDs only), the
+   rest size to their own label so short actions (clear/exit/reset) don't
+   stretch into the primary's space. ========================================================================== */
+.btn-group {
+  display: flex;
+  gap: 6px;
+}
+.btn-group button {
+  width: auto;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.btn-group button.primary {
+  flex: 1 1 auto;
+}
+#foldWeldSection .fw-pair-list {
+  margin-top: 6px;
+  max-height: 120px;
+  overflow: auto;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 6px;
+  background: color-mix(in srgb, var(--panel) 92%, #000);
+}
+/* msg 4382: row-DOM pair list — one row per declared pair, ✕ removes just that one,
+   hover links to the CP overlay (drawCreasePatternBody reads world.foldWeldHoverPairIndex). */
+#foldWeldSection .fw-pair-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 4px;
+  border-radius: 4px;
+  cursor: default;
+}
+#foldWeldSection .fw-pair-row:hover,
+#foldWeldSection .fw-pair-row.hovered {
+  background: color-mix(in srgb, var(--active) 16%, transparent);
+}
+#foldWeldSection .fw-pair-row.invalid .fw-pair-row-label {
+  color: var(--mountain);
+}
+#foldWeldSection .fw-pair-row-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#foldWeldSection .fw-pair-action {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 28px;
+  height: 20px;
+  min-height: 0;
+  padding: 0 6px;
+  line-height: 1;
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+#foldWeldSection .fw-pair-action[aria-pressed="true"] {
+  color: var(--active);
+  border-color: color-mix(in srgb, var(--active) 55%, var(--line));
+}
+#foldWeldSection .fw-pair-remove {
+  min-width: 20px;
+  padding: 0;
+}
+#foldWeldSection .fw-pair-remove:hover:not(:disabled) {
+  color: var(--mountain);
+  border-color: var(--mountain);
+}
+/* Soft-spring rows are an instrument ledger, not another generic control: the first
+   row is always the furthest remaining thread and hover maps directly into 3D. */
+#softSpringSection .ss-pair-list {
+  margin-top: 6px;
+  max-height: 132px;
+  overflow: auto;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 6px;
+  background: color-mix(in srgb, var(--panel) 92%, #000);
+}
+#softSpringSection .ss-pair-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 4px;
+  border-radius: 4px;
+  cursor: default;
+  font-variant-numeric: tabular-nums;
+}
+#softSpringSection .ss-pair-row:hover,
+#softSpringSection .ss-pair-row.hovered {
+  background: color-mix(in srgb, var(--active) 16%, transparent);
+  color: var(--text);
+}
+#softSpringSection .ss-pair-row-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#softSpringSection .ss-attach-preview {
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+#softSpringSection .ss-warning:not(:empty) {
+  margin-top: 6px;
+  color: var(--mountain);
+  border-color: color-mix(in srgb, var(--mountain) 58%, var(--line));
+  background: color-mix(in srgb, var(--mountain) 10%, var(--panel));
+}
+#foldWeldSection .fw-pair-hint {
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--muted);
+  padding-bottom: 4px;
+}
+.fw-stage-title {
+  margin-top: var(--space-1);
+  font: 11px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+#foldWeldReadout .value.bad,
+#foldWeldReadoutB .value.bad {
+  color: var(--mountain);
+  font-weight: 700;
+}
+#foldWeldReadout .value.warn,
+#foldWeldReadoutB .value.warn {
+  color: var(--guide);
+}
+#foldWeldReadout .value.ok,
+#foldWeldReadoutB .value.ok {
+  color: var(--active);
+}
+/* msg 4319: same ok/warn/bad value coloring convention as the weld readouts above,
+   scoped to the soft-spring panel (its status line lives outside #softSpringReadout,
+   in its own .row, so it needs its own selector rather than reusing foldWeldReadout's). */
+#softSpringSection .value.ok {
+  color: var(--active);
+  font-weight: 700;
+}
+#softSpringSection .value.bad {
+  color: var(--mountain);
+  font-weight: 700;
+}
+#softSpringSection .value.warn {
+  color: var(--guide);
+}
+#foldWeldLiveReadout {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#foldWeldLiveReadout .value {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+.foldweld-status {
+  margin-top: var(--space-1);
+  min-height: 1.25em;
+  font: 12px/1.4 var(--font-mono);
+  color: var(--muted);
+}
+.foldweld-status.error {
+  color: var(--mountain);
+  font-weight: 600;
+}
+.foldweld-status.busy {
+  color: var(--guide);
+}
+/* === W2-3→MVP fold→weld→close UI (RainyTuring) END === */
+
+/* === Snap test (push) UI (RainyTuring) === */
+#snapSection .row.wide input[type="range"] { flex: 1 1 auto; }
+#snapReadout .value.snapped { color: var(--mountain); font-weight: 700; }
+
+/* === A/B analyzer UI (SagePascal) === */
+#analyzeSection .row.wide input[type="range"] {
+  flex: 1 1 auto;
+}
+#analyzeMarkReadout,
+#analyzeReadout {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#analyzeProgress {
+  display: grid;
+  gap: 6px;
+  margin-top: var(--space-2);
+  padding: 8px;
+  border: 1px solid color-mix(in srgb, var(--guide) 32%, var(--line));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--guide) 8%, var(--panel));
+}
+#analyzeProgress[hidden] {
+  display: none;
+}
+.analyze-progress-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+#analyzeProgressText {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 11px/1.35 var(--font-mono);
+  color: var(--text);
+}
+#analyzeCancel {
+  flex: 0 0 auto;
+  width: auto;
+  min-height: 28px;
+  padding-inline: 10px;
+  color: var(--mountain);
+  border-color: color-mix(in srgb, var(--mountain) 52%, var(--line));
+}
+.analyze-progress-bar {
+  position: relative;
+  height: 8px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--guide) 42%, var(--line));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--panel) 78%, #000);
+}
+.analyze-progress-bar i {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--guide), var(--active));
+  transition: width 180ms ease;
+}
+.analyze-progress-bar.indeterminate i {
+  width: 36%;
+  animation: analyze-progress-scan 1.3s ease-in-out infinite;
+}
+@keyframes analyze-progress-scan {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(310%); }
+}
+/* saddle-method advanced disclosure (⚙, ProudEinstein 2026-07-10): same pattern as
+   #recOptionsToggle/.rec-details — a small gear opens a quiet collapsible row so the
+   method picker doesn't compete with the primary Analyze action. */
+.analyze-action-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30px;
+  gap: 6px;
+  align-items: center;
+}
+#analyzeAdvancedToggle {
+  padding: 0;
+  min-width: 30px;
+  font-size: 0.84rem;
+}
+#analyzeAdvancedToggle[aria-expanded="true"] {
+  border-color: color-mix(in srgb, var(--active) 45%, var(--line));
+  background: color-mix(in srgb, var(--active) 12%, var(--control));
+}
+.analyze-advanced {
+  display: grid;
+  gap: 8px;
+  padding-top: 2px;
+}
+.analyze-advanced[hidden] {
+  display: none;
+}
+.analyze-curve-wrap {
+  position: relative;
+  margin-top: var(--space-2);
+}
+.analyze-path-warning {
+  margin-bottom: 6px;
+  padding: 7px 8px;
+  border: 1px solid color-mix(in srgb, var(--mountain) 58%, var(--line));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--mountain) 12%, var(--panel));
+  color: var(--mountain);
+  font: 10px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 650;
+}
+.analyze-path-warning[hidden] {
+  display: none;
+}
+#analyzeCurve {
+  display: block;
+  width: 100%;
+  height: 150px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--panel) 92%, #000);
+  cursor: crosshair;
+}
+#analyzeCurveTooltip {
+  position: absolute;
+  z-index: 3;
+  max-width: calc(100% - 12px);
+  padding: 4px 6px;
+  border: 1px solid color-mix(in srgb, var(--active) 38%, var(--line));
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--panel) 92%, #000);
+  color: var(--text);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34);
+  font: 9px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#analyzeCurveTooltip[hidden] {
+  display: none;
+}
+#analyzeSection .value.ok {
+  color: var(--active);
+  font-weight: 700;
+}
+#analyzeSection .value.bad {
+  color: var(--mountain);
+  font-weight: 700;
+}
+#analyzeSection .value.warn {
+  color: var(--guide);
+  font-weight: 600;
+}
+#analyzeSection .analyze-method-metric {
+  grid-column: 1 / -1;
+}
+#analyzeSection .analyze-point-metric {
+  grid-column: 1 / -1;
+}
+#analyzePoint {
+  white-space: normal;
+}
+#analyzeMethodUsed {
+  white-space: normal;
+}
+
+/* === Crease Drive locator UI (SagePascal) === */
+#driveEdgeSelect.drive-edge-select-compat {
+  display: none;
+}
+.drive-edge-focus {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.drive-edge-current {
+  padding: 7px 9px;
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--line));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent) 13%, var(--panel));
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.drive-edge-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px;
+  align-items: center;
+}
+.drive-edge-search input {
+  min-width: 0;
+}
+.drive-edge-history {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-height: 25px;
+}
+.drive-edge-item {
+  min-width: 0;
+  justify-content: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  border-radius: 5px;
+  padding: 5px 7px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.drive-edge-item.is-active {
+  border-color: color-mix(in srgb, var(--accent) 72%, var(--line));
+  background: color-mix(in srgb, var(--accent) 20%, var(--control));
+  color: var(--ink);
+}
+.drive-edge-item.is-hovered,
+.drive-edge-item:focus-visible {
+  border-color: color-mix(in srgb, var(--guide) 72%, var(--line));
+  background: color-mix(in srgb, var(--guide) 18%, var(--control));
+  outline: none;
+}

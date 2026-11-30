@@ -1,0 +1,1054 @@
+:root {
+  color-scheme: dark;
+  --ink: #eef2f4;
+  --muted: #aeb8be;
+  --line: #383f46;
+  --panel: #22262c;
+  --stage: #191b20;
+  --stage-hi: #272c33;
+  --mountain: #ff5a54;
+  --valley: #66a0ff;
+  --smooth: #ff70bd;
+  --active: #48d2b6;
+  --control: #2c3239;
+  --control-pressed: #123d39;
+  --energy-a: #48d2b6;
+  --energy-b: #ff70bd;
+  --seam: #e67e22;
+  --guide: #ffd166;
+  --cp-width: 28vw;
+  --aside-width: 340px;
+  /* --- design tokens (Phase2 Step1) --- */
+  --accent: var(--active);
+  --space-1: 6px;
+  --space-2: 10px;
+  --space-3: 16px;
+  --space-4: 22px;
+  --font-ui: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+  /* Settings > UI text size multiplier. Every panel size uses rem, which is
+     always relative to THIS root font-size — so scaling it once here scales
+     the whole control rail's text consistently (paddings/gaps stay fixed px,
+     so layout doesn't reflow oddly). Persisted via #uiScaleSlider. */
+  --ui-scale: 1;
+}
+
+html {
+  font-size: calc(16px * var(--ui-scale));
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ink: #172026;
+  --muted: #617078;
+  --line: #d8dfdc;
+  --panel: #f7f9f7;
+  --stage: #edf2ef;
+  --stage-hi: #ffffff;
+  --mountain: #d62929;
+  --valley: #2468d8;
+  --smooth: #e64b9b;
+  --active: #0f766e;
+  --control: #ffffff;
+  --control-pressed: #e8f5f2;
+  --energy-a: #0f766e;
+  --energy-b: #e64b9b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--stage);
+  font-family: var(--font-ui);
+  letter-spacing: 0;
+}
+
+body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 12px var(--aside-width);
+}
+
+body.aside-collapsed {
+  grid-template-columns: minmax(0, 1fr) 18px 0;
+}
+
+/* Control panel splitter/collapse — same instrument as .cp-splitter/.cp-collapse
+   (see below), mirrored for the right-hand aside so it can be resized/collapsed
+   the same way the crease-pattern panel already can.
+   Refined (Shuto: "二重の線となると太くて存在感ある"): the splitter's own
+   border-left+border-right sitting right next to aside's own border-left was
+   2-3 parallel hairlines bunched into ~13px — read as one thick bar rather
+   than a clean divider. aside's existing border-left is now the ONLY seam;
+   the splitter itself is invisible at rest (transparent, no border) and only
+   reveals a thin accent grip + tint on hover/drag — the resize affordance is
+   discoverable without visually competing with the layout at all times. */
+.aside-splitter {
+  position: relative;
+  z-index: 3;
+  min-width: 12px;
+  border: 0;
+  background: transparent;
+  cursor: col-resize;
+  display: grid;
+  place-items: center;
+  transition: background 0.15s ease;
+}
+
+.aside-splitter::before {
+  content: "";
+  width: 2px;
+  height: 32px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--muted) 32%, transparent);
+  opacity: 0.7;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.aside-splitter:hover,
+.aside-splitter.dragging {
+  background: color-mix(in srgb, var(--active) 8%, transparent);
+}
+
+.aside-splitter:hover::before,
+.aside-splitter.dragging::before {
+  opacity: 1;
+  background: var(--active);
+}
+
+.aside-collapse {
+  position: absolute;
+  width: 18px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  line-height: 1;
+  background: transparent;
+  color: var(--muted);
+  opacity: 0.75;
+  transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.aside-collapse:hover,
+.aside-collapse:focus-visible {
+  opacity: 1;
+  background: var(--control);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+body.aside-collapsed aside {
+  display: none;
+}
+
+main {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--stage-hi) 72%, transparent), color-mix(in srgb, var(--stage) 92%, transparent)),
+    radial-gradient(circle at 48% 42%, color-mix(in srgb, var(--stage-hi) 70%, transparent), color-mix(in srgb, var(--stage) 28%, transparent) 54%, color-mix(in srgb, var(--stage) 85%, #000 15%));
+}
+
+.workbench {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 12px minmax(250px, var(--cp-width));
+  gap: 0;
+  pointer-events: none;
+}
+
+.workbench.cp-collapsed {
+  grid-template-columns: minmax(0, 1fr) 18px 0;
+}
+
+.viewport3d {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  pointer-events: auto;
+}
+
+/* Shuto要望 (2026-07-09): propose seam M/V is a sequential per-edge batch — show a
+   progress bar + k/N count so it's clear it's working and when it's done. */
+.seam-progress { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
+.seam-progress-bar {
+  flex: 1 1 auto; height: 5px; border-radius: 3px; overflow: hidden;
+  background: color-mix(in srgb, var(--line, #263038) 60%, transparent);
+}
+.seam-progress-bar > i {
+  display: block; height: 100%; width: 0%;
+  background: var(--accent, #2cd4c7); transition: width 0.15s ease;
+}
+.seam-progress-label {
+  font-size: 0.68rem; color: var(--muted, #8a969e);
+  font-variant-numeric: tabular-nums; min-width: 34px; text-align: right;
+}
+
+/* Shuto要望 (2026-07-09): fold progress mirror, pinned to the bottom of the 3D view. */
+.viewport-fold {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(560px, 72%);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--panel, #0e1517) 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line, #263038) 72%, transparent);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  pointer-events: auto;
+  z-index: 6;
+}
+.viewport-fold-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--muted, #8a969e);
+  white-space: nowrap;
+}
+.viewport-fold input[type="range"] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.viewport-fold-val {
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent, #2cd4c7);
+  min-width: 34px;
+  text-align: right;
+}
+
+canvas#scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+canvas#scene.dragging {
+  cursor: grabbing;
+}
+
+canvas#axisGizmo {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  width: 92px;
+  height: 92px;
+  pointer-events: none;
+}
+
+/* Refined (Shuto: "二重の線となると太くて存在感ある"): border-left+border-right
+   sitting right next to .cp-panel's own border-left was 2-3 parallel
+   hairlines bunched into ~13px — read as one thick bar, not a clean divider.
+   .cp-panel's existing border-left is now the ONLY seam; the splitter is
+   invisible at rest and only reveals a thin accent grip + tint on hover/drag
+   (same treatment as .aside-splitter below, kept in lockstep). */
+.cp-splitter {
+  pointer-events: auto;
+  position: relative;
+  z-index: 3;
+  min-width: 12px;
+  border: 0;
+  background: transparent;
+  cursor: col-resize;
+  display: grid;
+  place-items: center;
+  transition: background 0.15s ease;
+}
+
+.cp-splitter::before {
+  content: "";
+  width: 2px;
+  height: 32px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--muted) 32%, transparent);
+  opacity: 0.7;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.cp-splitter:hover,
+.cp-splitter.dragging {
+  background: color-mix(in srgb, var(--active) 8%, transparent);
+}
+
+.cp-splitter:hover::before,
+.cp-splitter.dragging::before {
+  opacity: 1;
+  background: var(--active);
+}
+
+.cp-collapse {
+  position: absolute;
+  width: 18px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  line-height: 1;
+  background: transparent;
+  color: var(--muted);
+  opacity: 0.75;
+  transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.cp-collapse:hover,
+.cp-collapse:focus-visible {
+  opacity: 1;
+  background: var(--control);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+/* Peer-pane parity (Shuto 2026-07-14): the CP pane mirrors the 3D .viewport3d —
+   a relative stage the canvas fills, with title / status / tools floating over it
+   in the corners and at the base (see .cp-tools). No longer a 3-row grid. */
+.cp-panel {
+  pointer-events: auto;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  align-self: stretch;
+  overflow: hidden;
+  border-left: 1px solid var(--line);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--panel) 96%, transparent), color-mix(in srgb, var(--stage) 88%, transparent));
+}
+
+.workbench.cp-collapsed .cp-panel {
+  display: none;
+}
+
+.cp-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto repeat(4, 30px);
+  gap: 6px;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cp-title {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  color: var(--muted);
+  letter-spacing: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cp-head button {
+  width: 30px;
+  min-width: 30px;
+  min-height: 26px;
+  height: 26px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1;
+  font-weight: 650;
+}
+
+.cp-head button[aria-pressed="true"] {
+  color: var(--active);
+}
+
+.cp-head button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.cp-head .cp-edit-toggle {
+  width: auto;
+  min-width: 54px;
+  padding: 0 8px;
+  font-size: 0.68rem;
+  letter-spacing: -0.01em;
+}
+
+.cp-edit-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 7px 10px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--control) 72%, transparent);
+}
+
+.cp-edit-toolbar[hidden] { display: none; }
+
+.cp-edit-toolbar button {
+  min-width: 30px;
+  min-height: 25px;
+  padding: 3px 7px;
+  white-space: nowrap;
+  font: 650 0.68rem var(--font-mono);
+}
+
+.cp-edit-toolbar button[aria-pressed="true"] {
+  color: var(--active);
+  border-color: color-mix(in srgb, var(--active) 70%, var(--line));
+  background: color-mix(in srgb, var(--active) 12%, var(--control));
+}
+
+.cp-edit-toolbar .cp-edit-spacer { flex: 1 0 4px; }
+.cp-edit-toolbar .cp-edit-apply { color: var(--active); }
+.cp-panel.cp-editing canvas#creasePattern { cursor: crosshair; }
+
+canvas#creasePattern {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--stage-hi) 48%, transparent), color-mix(in srgb, var(--stage) 90%, transparent));
+  cursor: crosshair;
+}
+
+.cp-status {
+  min-height: 28px;
+  padding: 7px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Phase2 Step6: layer-unavailable (and other CP warnings) surface here instead of a floating chip */
+.cp-status.cp-warn {
+  color: var(--mountain);
+}
+
+.hud {
+  position: absolute;
+  left: 18px;
+  right: calc(var(--cp-width) + 36px);
+  top: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.workbench.cp-collapsed ~ .hud {
+  right: 42px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.1rem, 2vw, 1.55rem);
+  line-height: 1.1;
+  font-weight: 740;
+}
+
+.status {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  max-width: 680px;
+}
+
+.legend {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-content: flex-start;
+  max-width: 270px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.key {
+  width: 22px;
+  height: 3px;
+  display: inline-block;
+  background: #111;
+}
+
+.key.m {
+  background: var(--mountain);
+}
+
+.key.v {
+  background: repeating-linear-gradient(90deg, var(--valley) 0 6px, transparent 6px 10px);
+}
+
+.key.f {
+  height: 5px;
+  background: var(--smooth);
+}
+
+.hud-side {
+  display: grid;
+  gap: 8px;
+  justify-items: end;
+  align-content: start;
+}
+
+.model-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+  max-width: 310px;
+}
+
+.badge {
+  min-height: 24px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ㉓: twin tab id chip is clickable (ping) — cursor + a brief highlight flash
+   on click so the human gets confirmation the ping was sent.
+   pointer-events:auto is REQUIRED: .hud/.hud-side/.model-badges are
+   pointer-events:none (so the decorative HUD overlay doesn't block canvas
+   drag/rotate) and that none is inherited all the way down to this badge —
+   without this override, real mouse clicks hit-test straight through to the
+   #scene canvas underneath and the chip never receives them at all (only a
+   synthetic el.click() would "work", which is exactly why this was missed —
+   see feedback_synthetic_click_not_ui_bug). */
+#twinTabBadge {
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+#twinTabBadge.twin-tab-pinged {
+  background: color-mix(in srgb, var(--accent) 35%, var(--panel));
+  color: var(--ink);
+}
+/* msg 4361: loud past a plausible design-settle residual — this chip exists
+   specifically to catch a seam-overfold spike, so it should read as an alarm. */
+#hingeResidualBadge.warn {
+  color: var(--guide);
+  border-color: var(--guide);
+}
+#hingeResidualBadge.bad {
+  color: var(--mountain);
+  border-color: var(--mountain);
+  font-weight: 700;
+}
+
+/* Hidden tabs starve the rAF-driven relax loop. Yellow distinguishes a paused
+   driver from red geometry/integrity failures while remaining unmistakable. */
+#relaxStallBadge {
+  color: var(--guide);
+  border-color: var(--guide);
+  font-weight: 700;
+  background: color-mix(in srgb, var(--guide) 12%, var(--panel));
+}
+
+/* PLAN_self_intersection_contact P3: alarm-red like the hinge-residual "bad" state
+   (same --mountain convention, [[feedback]]: reuse the existing alarm color rather
+   than introduce a new one). Clickable like #twinTabBadge (pointer-events:auto — the
+   .model-badges ancestor is pointer-events:none). Pulses ONCE (self-intersect-pulse,
+   2 iterations) when it newly appears, then holds steady — a continuous blink would
+   be unreadable noise for a state the user may leave folded/snapped for a while. */
+#selfIntersectBadge {
+  color: var(--mountain);
+  border-color: var(--mountain);
+  font-weight: 700;
+  cursor: pointer;
+  pointer-events: auto;
+}
+#selfIntersectBadge.pulse {
+  animation: self-intersect-pulse 0.55s ease-out 2;
+}
+@keyframes self-intersect-pulse {
+  0% { background: color-mix(in srgb, var(--mountain) 10%, var(--panel)); }
+  50% { background: color-mix(in srgb, var(--mountain) 55%, var(--panel)); }
+  100% { background: color-mix(in srgb, var(--mountain) 10%, var(--panel)); }
+}
+
+aside {
+  min-width: 0;
+  overflow: auto;
+  border-left: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 98%, transparent);
+  padding: 18px;
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+section {
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+section:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.readout {
+  display: grid;
+  /* Phase2 §7: give the crease·facet metric ("X.X / Y.Y deg") room so it never clips */
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr) minmax(0, 0.72fr);
+  gap: 8px;
+}
+
+.metric {
+  min-width: 0;
+}
+
+/* Phase2 §7: readout values are the widest data — size them to fit full digits */
+.readout .value {
+  font-size: 0.8rem;
+}
+
+.label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.value {
+  display: block;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bar {
+  position: relative;
+  height: 8px;
+  border: 1px solid rgba(23, 32, 38, 0.16);
+  background: var(--control);
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--energy-a), var(--energy-b));
+}
+
+.bar.snap-kink::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: var(--snap-kink-x, 50%);
+  width: 2px;
+  background: var(--guide);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--guide) 72%, transparent);
+}
+
+body.snap-flash canvas#scene,
+body.snap-flash canvas#creasePattern {
+  filter: brightness(1.2) saturate(1.18);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(96px, 1fr) minmax(110px, 1.1fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.row.wide {
+  grid-template-columns: 1fr;
+  gap: 7px;
+}
+
+/* Row labels ("Declare", "Action", "Edges", ...) had no font-size rule anywhere
+   in the file, so they fell back to the browser's 16px default — bigger than
+   the buttons they sit next to (0.88rem/14px) AND bigger than the section
+   .group-title header above them (0.64rem/10px), inverting the intended
+   hierarchy (header < label < control). details.advanced's <summary> (used as
+   a row-label-equivalent for the collapsible Explicit block) had the same gap. */
+.row label,
+details.advanced > summary {
+  font-size: 0.8rem;
+}
+
+/* .row's own `display` would otherwise win the cascade tie against the UA
+   [hidden] rule (equal specificity, author wins) — same fix as
+   .pin-menu[hidden] etc. below. Needed for JS-toggled rows like
+   #creaseRow / #foldWeldExplicitRow to actually hide. */
+.row[hidden] {
+  display: none;
+}
+
+.fold-meta {
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.1;
+}
+
+.drop-target {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  border: 1px dashed color-mix(in srgb, var(--muted) 54%, transparent);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  background: color-mix(in srgb, var(--control) 72%, transparent);
+}
+
+.drop-target.dragging {
+  border-color: var(--active);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--active) 14%, var(--control));
+}
+
+/* Controls at 34px/6px-radius read as touch-friendly consumer-web, not a
+   dense pro instrument panel (Adobe/Blender-style panels sit ~24-28px).
+   Tightened height + radius + explicit button padding (previously button
+   had none — text sat flush at the box edge on the new content-sized
+   .btn-group secondary buttons). */
+input,
+select,
+button {
+  width: 100%;
+  min-height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--control);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+input[type="number"] {
+  padding: 0 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  accent-color: var(--active);
+}
+
+select {
+  padding: 0 8px;
+}
+
+button {
+  cursor: pointer;
+  padding: 0 10px;
+  font-weight: 500;
+}
+
+button[aria-pressed="true"] {
+  border-color: var(--active);
+  background: var(--control-pressed);
+  color: var(--ink);
+}
+
+/* (BraveGuericke) Auto-fit toggle — a tactile pill switch that fits the
+   instrument-panel aesthetic (teal accent, mono state readout) instead of
+   the raw browser checkbox the global input rule was stretching to 34px. */
+.toggle-field { gap: var(--space-1); }
+.toggle-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.toggle-label {
+  color: var(--ink);
+  font-size: 0.88rem;
+  letter-spacing: 0.01em;
+}
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  min-height: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.switch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.switch-track {
+  position: relative;
+  flex: none;
+  width: 42px;
+  height: 22px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--control) 80%, #000 12%);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.32);
+  transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.switch-knob {
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--muted) 78%, var(--control));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  transform: translateY(-50%);
+  transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.22s ease, box-shadow 0.22s ease;
+}
+.switch:hover .switch-track {
+  border-color: color-mix(in srgb, var(--active) 38%, var(--line));
+}
+.switch input:checked + .switch-track {
+  background: color-mix(in srgb, var(--active) 24%, var(--control));
+  border-color: color-mix(in srgb, var(--active) 62%, var(--line));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--active) 26%, transparent);
+}
+.switch input:checked + .switch-track .switch-knob {
+  transform: translate(20px, -50%);
+  background: var(--active);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--active) 62%, transparent), 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+.switch input:focus-visible + .switch-track {
+  outline: 2px solid color-mix(in srgb, var(--active) 60%, transparent);
+  outline-offset: 2px;
+}
+.switch-state {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  min-width: 22px;
+  transition: color 0.22s ease;
+}
+.switch-state::after { content: "off"; }
+.switch input:checked ~ .switch-state { color: var(--active); }
+.switch input:checked ~ .switch-state::after { content: "on"; }
+.toggle-hint {
+  color: color-mix(in srgb, var(--muted) 86%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+}
+
+.pin-menu,
+.move-menu {
+  position: absolute;
+  z-index: 8;
+  min-width: 138px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--panel) 96%, #000 4%);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.24);
+  pointer-events: auto;
+}
+
+.pin-menu[hidden],
+.move-menu[hidden] {
+  display: none;
+}
+
+.pin-menu-title,
+.move-menu-title {
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.pin-menu label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 26px;
+  color: var(--ink);
+  font-size: 0.82rem;
+}
+
+.pin-menu input {
+  width: auto;
+  min-height: 0;
+  accent-color: var(--active);
+}
+
+/* Phase2 Step6: anchor selection menus to the 3D viewport corner (left, above the axis gizmo)
+   instead of floating over the crease-pattern panel on the right. */
+.move-menu {
+  left: 14px;
+  bottom: 120px;
+  width: 190px;
+}
+
+.move-menu-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.move-menu-row button,
+.move-menu-row input {
+  min-height: 30px;
+}
+
+.move-menu-row input {
+  min-width: 0;
+}
+
+.strain-scale {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.strain-ticks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.strain-ticks span:nth-child(2) {
+  text-align: center;
+}
+
+.strain-ticks span:nth-child(3) {
+  text-align: right;
+}
+
+.strain-scale i {
+  height: 10px;
+  border: 1px solid rgba(23, 32, 38, 0.14);
+  /* ⑰ unified OS colormap (dynamicSolver.js L213-216: hue=(1-v/clip)*0.7, HSL(hue,1,.5))
+     — a fixed-S/L hue sweep from 252° (blue, v=0) to 0° (red, v=clip). Reused for
+     axial/residual/energy so all three strain-family bars read the same way. */
+  background: linear-gradient(90deg, hsl(252, 100%, 50%), hsl(189, 100%, 50%) 25%, hsl(126, 100%, 50%) 50%, hsl(63, 100%, 50%) 75%, hsl(0, 100%, 50%));
+}
+
+.energy-scale i {
+  background: linear-gradient(90deg, #2b3340, #2cd4c7 42%, #ffd166 72%, #ff4d4d);
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 900px) {
+  body {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(58vh, 1fr) auto;
+    overflow: auto;
+  }
+
+  /* Aside stacks full-width below main on narrow screens (see `aside` rule
+     further down) — a column splitter/collapse makes no sense there, and
+     with body down to a single grid-template-columns track it would render
+     as a stray extra row between main and aside. */
+  .aside-splitter {
+    display: none;
+  }
+
+  body.aside-collapsed {
+    grid-template-columns: 1fr;
+  }
+
+  .workbench {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) 18px minmax(190px, var(--cp-height, 32vh));
+  }
+
+  .workbench.cp-collapsed {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(58vh, 1fr) 18px 0;
+  }
+
+  .cp-splitter {
+    min-height: 18px;
+    min-width: 0;
+    cursor: row-resize;
+  }
+
+  .cp-splitter::before {
+    width: 48px;
+    height: 2px;
+  }
+
+  .cp-collapse {
+    width: 48px;
+    min-height: 18px;
+  }
+
+  .cp-panel {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  aside {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hud {
+    flex-direction: column;
+    right: 18px;
+  }
+}
+
+@media (max-width: 620px) {
+  aside {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "method": "protocol_a",
+  "d": 60,
+  "panelStiffness": 0.7,
+  "faceStiffness": 0.2,
+  "s0": -1.0,
+  "E0": 0.0,
+  "curve": [
+    {"s": -1.4, "E": 0.30},
+    {"s": -1.0, "E": 0.00},
+    {"s": -0.4, "E": 0.50},
+    {"s": 0.0, "E": 1.20},
+    {"s": 0.4, "E": 0.48},
+    {"s": 1.0, "E": 0.12},
+    {"s": 1.4, "E": 0.35}
+  ],
+  "forward_barrier": 1.2,
+  "reverse_barrier": 0.25,
+  "verdict": "bistable",
+  "well_depth_popped": 1.08
+}

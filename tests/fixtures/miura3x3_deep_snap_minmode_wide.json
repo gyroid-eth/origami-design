@@ -1,0 +1,40 @@
+{
+  "source_job": "runs/20260710-1642_miura3x3_tilted_bistable_analyze_job/job-mreq2ymz-21fde291",
+  "comparison_job": "runs/20260710-1642_miura3x3_tilted_bistable_analyze_job/job-mreq9zay-f9e9349f",
+  "source_paths": {
+    "model": "model.json",
+    "state_a": "state_a.json",
+    "state_b": "state_b.json",
+    "chain_summary": "out/summary.json",
+    "chain_states": [
+      "out/states/state_0000.json",
+      "out/states/state_0001.json"
+    ],
+    "wide_summary": "out/summary.json"
+  },
+  "model_ref": {
+    "schema": "origami_design_playground_v1",
+    "schema_version": 1,
+    "name": "parametric_miura_live",
+    "node_count": 16,
+    "model_hash": "636dd6c0ac83173b0f55c45d1c78018a393debbb7d378a83d8e2a62bd2fe6a8a",
+    "rest_angle_scale": 0.38
+  },
+  "request": {
+    "reaction": "top_ring_z",
+    "default_alphas": [0.075, 0.1, 0.125, 0.15],
+    "wide_alphas": [0.2, 0.35, 0.5, 0.65, 0.8],
+    "validated_maxiter": 80
+  },
+  "expected": {
+    "chain_success": false,
+    "chain_state_count": 2,
+    "wide_fallback": true,
+    "confirmed_index1": true,
+    "confirmed_connected": true,
+    "landed_pair": ["A", "B"],
+    "saddle_E_rel": 0.3706757049313847,
+    "negative_mode_count": 1,
+    "self_intersections_clean": true
+  }
+}

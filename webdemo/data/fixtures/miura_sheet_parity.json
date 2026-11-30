@@ -1,0 +1,452 @@
+{
+  "generator": "scripts/export_playground_json.py",
+  "authority": "origami_design.operators.make_miura_sheet",
+  "params": {
+    "rows": 3,
+    "cols": 3,
+    "a": 1.0,
+    "b": 1.2,
+    "angle_deg": 60.0
+  },
+  "design": {
+    "vertices": [
+      {
+        "id": "v_r0_c0",
+        "dev": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "v_r0_c1",
+        "dev": [
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "id": "v_r0_c2",
+        "dev": [
+          2.0,
+          0.0
+        ]
+      },
+      {
+        "id": "v_r0_c3",
+        "dev": [
+          3.0,
+          0.0
+        ]
+      },
+      {
+        "id": "v_r1_c0",
+        "dev": [
+          0.6,
+          1.039230485
+        ]
+      },
+      {
+        "id": "v_r1_c1",
+        "dev": [
+          1.6,
+          1.039230485
+        ]
+      },
+      {
+        "id": "v_r1_c2",
+        "dev": [
+          2.6,
+          1.039230485
+        ]
+      },
+      {
+        "id": "v_r1_c3",
+        "dev": [
+          3.6,
+          1.039230485
+        ]
+      },
+      {
+        "id": "v_r2_c0",
+        "dev": [
+          0.0,
+          2.078460969
+        ]
+      },
+      {
+        "id": "v_r2_c1",
+        "dev": [
+          1.0,
+          2.078460969
+        ]
+      },
+      {
+        "id": "v_r2_c2",
+        "dev": [
+          2.0,
+          2.078460969
+        ]
+      },
+      {
+        "id": "v_r2_c3",
+        "dev": [
+          3.0,
+          2.078460969
+        ]
+      },
+      {
+        "id": "v_r3_c0",
+        "dev": [
+          0.6,
+          3.117691454
+        ]
+      },
+      {
+        "id": "v_r3_c1",
+        "dev": [
+          1.6,
+          3.117691454
+        ]
+      },
+      {
+        "id": "v_r3_c2",
+        "dev": [
+          2.6,
+          3.117691454
+        ]
+      },
+      {
+        "id": "v_r3_c3",
+        "dev": [
+          3.6,
+          3.117691454
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "e_000",
+        "vertices": [
+          "v_r0_c0",
+          "v_r0_c1"
+        ],
+        "assignment": "B",
+        "target_fold_angle_deg": 0.0,
+        "family": "boundary"
+      },
+      {
+        "id": "e_001",
+        "vertices": [
+          "v_r0_c1",
+          "v_r0_c2"
+        ],
+        "assignment": "B",
+        "target_fold_angle_deg": 0.0,
+        "family": "boundary"
+      },
+      {
+        "id": "e_002",
+        "vertices": [
+          "v_r0_c2",
+          "v_r0_c3"
+        ],
+        "assignment": "B",
+        "target_fold_angle_deg": 0.0,
+        "family": "boundary"
+      },
+      {
+        "id": "e_003",
+        "vertices": [
+          "v_r1_c0",
+          "v_r1_c1"
+        ],
+        "assignment": "M",
+        "target_fold_angle_deg": -180.0,
+        "family": "axial"
+      },
+      {
+        "id": "e_004",
+        "vertices": [
+          "v_r1_c1",
+          "v_r1_c2"
+        ],
+        "assignment": "V",
+        "target_fold_angle_deg": 180.0,
+        "family": "axial"
+      },
+      {
+        "id": "e_005",
+        "vertices": [
+          "v_r1_c2",
+          "v_r1_c3"
+        ],
+        "assignment": "M",
+        "target_fold_angle_deg": -180.0,
+        "family": "axial"
+      },
+      {
+        "id": "e_006",
+        "vertices": [
+          "v_r2_c0",
+          "v_r2_c1"
+        ],
+        "assignment": "V",
+        "target_fold_angle_deg": 180.0,
+        "family": "axial"
+      },
+      {
+        "id": "e_007",
+        "vertices": [
+          "v_r2_c1",
+          "v_r2_c2"
+        ],
+        "assignment": "M",
+        "target_fold_angle_deg": -180.0,
+        "family": "axial"
+      },
+      {
+        "id": "e_008",
+        "vertices": [
+          "v_r2_c2",
+          "v_r2_c3"
+        ],
+        "assignment": "V",
+        "target_fold_angle_deg": 180.0,
+        "family": "axial"
+      },
+      {
+        "id": "e_009",
+        "vertices": [
+          "v_r3_c0",
+          "v_r3_c1"
+        ],
+        "assignment": "B",
+        "target_fold_angle_deg": 0.0,
+        "family": "boundary"
+      },
+      {
+        "id": "e_010",
+        "vertices": [
+          "v_r3_c1",
+          "v_r3_c2"
+        ],
+        "assignment": "B",
+        "target_fold_angle_deg": 0.0,
+        "family": "boundary"
+      },
+      {
+        "id": "e_011",
+        "vertices": [
+          "v_r3_c2",
+          "v_r3_c3"
+        ],
+        "assignment": "B",
+        "target_fold_angle_deg": 0.0,
+        "family": "boundary"
+      },
+      {
+        "id": "e_012",
+        "vertices": [
+          "v_r0_c0",
+          "v_r1_c0"
+        ],
+        "assignment": "B",
+        "target_fold_angle_deg": 0.0,
+        "family": "boundary"
+      },
+      {
+        "id": "e_013",
+        "vertices": [
+          "v_r0_c1",
+          "v_r1_c1"
+        ],
+        "assignment": "V",
+        "target_fold_angle_deg": 180.0,
+        "family": "zigzag"
+      },
+      {
+        "id": "e_014",
+        "vertices": [
+          "v_r0_c2",
+          "v_r1_c2"
+        ],
+        "assignment": "M",
+        "target_fold_angle_deg": -180.0,
+        "family": "zigzag"
+      },
+      {
+        "id": "e_015",
+        "vertices": [
+          "v_r0_c3",
+          "v_r1_c3"
+        ],
+        "assignment": "B",
+        "target_fold_angle_deg": 0.0,
+        "family": "boundary"
+      },
+      {
+        "id": "e_016",
+        "vertices": [
+          "v_r1_c0",
+          "v_r2_c0"
+        ],
+        "assignment": "B",
+        "target_fold_angle_deg": 0.0,
+        "family": "boundary"
+      },
+      {
+        "id": "e_017",
+        "vertices": [
+          "v_r1_c1",
+          "v_r2_c1"
+        ],
+        "assignment": "V",
+        "target_fold_angle_deg": 180.0,
+        "family": "zigzag"
+      },
+      {
+        "id": "e_018",
+        "vertices": [
+          "v_r1_c2",
+          "v_r2_c2"
+        ],
+        "assignment": "M",
+        "target_fold_angle_deg": -180.0,
+        "family": "zigzag"
+      },
+      {
+        "id": "e_019",
+        "vertices": [
+          "v_r1_c3",
+          "v_r2_c3"
+        ],
+        "assignment": "B",
+        "target_fold_angle_deg": 0.0,
+        "family": "boundary"
+      },
+      {
+        "id": "e_020",
+        "vertices": [
+          "v_r2_c0",
+          "v_r3_c0"
+        ],
+        "assignment": "B",
+        "target_fold_angle_deg": 0.0,
+        "family": "boundary"
+      },
+      {
+        "id": "e_021",
+        "vertices": [
+          "v_r2_c1",
+          "v_r3_c1"
+        ],
+        "assignment": "V",
+        "target_fold_angle_deg": 180.0,
+        "family": "zigzag"
+      },
+      {
+        "id": "e_022",
+        "vertices": [
+          "v_r2_c2",
+          "v_r3_c2"
+        ],
+        "assignment": "M",
+        "target_fold_angle_deg": -180.0,
+        "family": "zigzag"
+      },
+      {
+        "id": "e_023",
+        "vertices": [
+          "v_r2_c3",
+          "v_r3_c3"
+        ],
+        "assignment": "B",
+        "target_fold_angle_deg": 0.0,
+        "family": "boundary"
+      }
+    ],
+    "faces": [
+      {
+        "id": "f_r0_c0",
+        "vertices": [
+          "v_r0_c1",
+          "v_r1_c1",
+          "v_r1_c0",
+          "v_r0_c0"
+        ]
+      },
+      {
+        "id": "f_r0_c1",
+        "vertices": [
+          "v_r0_c2",
+          "v_r1_c2",
+          "v_r1_c1",
+          "v_r0_c1"
+        ]
+      },
+      {
+        "id": "f_r0_c2",
+        "vertices": [
+          "v_r0_c3",
+          "v_r1_c3",
+          "v_r1_c2",
+          "v_r0_c2"
+        ]
+      },
+      {
+        "id": "f_r1_c0",
+        "vertices": [
+          "v_r1_c0",
+          "v_r1_c1",
+          "v_r2_c1",
+          "v_r2_c0"
+        ]
+      },
+      {
+        "id": "f_r1_c1",
+        "vertices": [
+          "v_r1_c1",
+          "v_r1_c2",
+          "v_r2_c2",
+          "v_r2_c1"
+        ]
+      },
+      {
+        "id": "f_r1_c2",
+        "vertices": [
+          "v_r1_c2",
+          "v_r1_c3",
+          "v_r2_c3",
+          "v_r2_c2"
+        ]
+      },
+      {
+        "id": "f_r2_c0",
+        "vertices": [
+          "v_r2_c1",
+          "v_r3_c1",
+          "v_r3_c0",
+          "v_r2_c0"
+        ]
+      },
+      {
+        "id": "f_r2_c1",
+        "vertices": [
+          "v_r2_c2",
+          "v_r3_c2",
+          "v_r3_c1",
+          "v_r2_c1"
+        ]
+      },
+      {
+        "id": "f_r2_c2",
+        "vertices": [
+          "v_r2_c3",
+          "v_r3_c3",
+          "v_r3_c2",
+          "v_r2_c2"
+        ]
+      }
+    ]
+  }
+}

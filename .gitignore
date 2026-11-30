@@ -1,0 +1,36 @@
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Local runtime outputs & recordings
+runs/
+test-results/
+*.webm
+*.log
+*.plist
+/tmp/
+
+# Local-only / private model overlays (see docs/LOCAL_MODELS.md)
+webdemo/data/local_models.json
+webdemo/data/converted/*.source.*
+webdemo/data/converted/_local_*
+webdemo/data/converted/dragonfly_wing*
+webdemo/data/_tmp_*

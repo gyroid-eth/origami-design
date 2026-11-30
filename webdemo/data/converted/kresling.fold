@@ -1,0 +1,803 @@
+{
+  "file_spec": 1.1,
+  "file_creator": "scripts/playground_to_fold.py",
+  "file_title": "kresling",
+  "file_classes": [
+    "singleModel"
+  ],
+  "frame_classes": [
+    "creasePattern"
+  ],
+  "vertices_coords": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      19.999999999999996,
+      0.0
+    ],
+    [
+      39.99999999999999,
+      0.0
+    ],
+    [
+      59.999999999999986,
+      0.0
+    ],
+    [
+      79.99999999999999,
+      0.0
+    ],
+    [
+      99.99999999999999,
+      0.0
+    ],
+    [
+      119.99999999999997,
+      0.0
+    ],
+    [
+      25.32088886237957,
+      35.28362290192828
+    ],
+    [
+      45.32088886237956,
+      35.28362290192828
+    ],
+    [
+      65.32088886237956,
+      35.28362290192828
+    ],
+    [
+      85.32088886237955,
+      35.28362290192828
+    ],
+    [
+      105.32088886237955,
+      35.28362290192828
+    ],
+    [
+      125.32088886237955,
+      35.28362290192828
+    ],
+    [
+      145.32088886237955,
+      35.28362290192828
+    ]
+  ],
+  "edges_vertices": [
+    [
+      0,
+      1
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      2,
+      8
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      3,
+      9
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      4,
+      10
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      5,
+      11
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      12,
+      13
+    ],
+    [
+      6,
+      12
+    ],
+    [
+      0,
+      7
+    ],
+    [
+      1,
+      8
+    ],
+    [
+      2,
+      9
+    ],
+    [
+      3,
+      10
+    ],
+    [
+      4,
+      11
+    ],
+    [
+      5,
+      12
+    ],
+    [
+      6,
+      13
+    ]
+  ],
+  "edges_assignment": [
+    "B",
+    "B",
+    "M",
+    "B",
+    "B",
+    "M",
+    "B",
+    "B",
+    "M",
+    "B",
+    "B",
+    "M",
+    "B",
+    "B",
+    "M",
+    "B",
+    "B",
+    "M",
+    "M",
+    "V",
+    "V",
+    "V",
+    "V",
+    "V",
+    "M"
+  ],
+  "edges_foldAngle": [
+    null,
+    null,
+    -81.09158004954311,
+    null,
+    null,
+    -81.09158004954313,
+    null,
+    null,
+    -81.09158004954314,
+    null,
+    null,
+    -81.09158004954314,
+    null,
+    null,
+    -81.09158004954314,
+    null,
+    null,
+    -81.09158004954314,
+    -24.68274064885001,
+    24.68274064884999,
+    24.68274064884999,
+    24.68274064885001,
+    24.682740648849993,
+    24.682740648849993,
+    -24.68274064885001
+  ],
+  "faces_vertices": [
+    [
+      0,
+      1,
+      7
+    ],
+    [
+      1,
+      2,
+      8
+    ],
+    [
+      1,
+      8,
+      7
+    ],
+    [
+      2,
+      3,
+      9
+    ],
+    [
+      2,
+      9,
+      8
+    ],
+    [
+      3,
+      4,
+      10
+    ],
+    [
+      3,
+      10,
+      9
+    ],
+    [
+      4,
+      5,
+      11
+    ],
+    [
+      4,
+      11,
+      10
+    ],
+    [
+      5,
+      6,
+      12
+    ],
+    [
+      5,
+      12,
+      11
+    ],
+    [
+      6,
+      13,
+      12
+    ]
+  ],
+  "x_origami_design_vertex_ids": [
+    "v_b_0",
+    "v_b_1",
+    "v_b_2",
+    "v_b_3",
+    "v_b_4",
+    "v_b_5",
+    "v_b_6",
+    "v_t_0",
+    "v_t_1",
+    "v_t_2",
+    "v_t_3",
+    "v_t_4",
+    "v_t_5",
+    "v_t_6"
+  ],
+  "x_origami_design_edge_ids": [
+    "e_bottom_0",
+    "e_top_0",
+    "e_diag_0",
+    "e_bottom_1",
+    "e_top_1",
+    "e_diag_1",
+    "e_bottom_2",
+    "e_top_2",
+    "e_diag_2",
+    "e_bottom_3",
+    "e_top_3",
+    "e_diag_3",
+    "e_bottom_4",
+    "e_top_4",
+    "e_diag_4",
+    "e_bottom_5",
+    "e_top_5",
+    "e_diag_5",
+    "e_column_0",
+    "e_column_1",
+    "e_column_2",
+    "e_column_3",
+    "e_column_4",
+    "e_column_5",
+    "e_column_6"
+  ],
+  "x_origami_design_weld_pairs": [],
+  "x_origami_design_declared_weld_pairs": [],
+  "x_origami_design_playground": {
+    "schema": "origami_design_playground_fold_metadata_v1",
+    "stiffness": {
+      "axial": 30,
+      "crease": 0.8,
+      "facet": 0.8,
+      "fold_angle_scale": 1,
+      "hinge_rest": "embedding"
+    },
+    "units": {
+      "length": "mm",
+      "model_hinge_rest_angle": "radians",
+      "edges_target_fold_angle": "degrees"
+    },
+    "default_progress": 0.0,
+    "provenance": {
+      "source_model": "webdemo/data/playground_kresling.json",
+      "source_run": "runs/tmp_ff_kresling_20260612-1507",
+      "geometry": {
+        "n": 6,
+        "radius_mm": 20,
+        "alpha_deg": 60,
+        "phi0_deg": 80,
+        "h0_mm": 35,
+        "phi1_deg": 160,
+        "h1_analytic_mm": 18.284620894011695,
+        "h1_relaxed_mm": 18.290067428638203,
+        "phi1_rule": "phi1 = 240 - phi0 for this n=6 parameterization"
+      },
+      "fold_isometry": "max rel edge-length delta dev<->rest3d = 0.000% (rigid triangle fold)",
+      "canonical_source": "webdemo/data/playground_kresling.json",
+      "fold_weld_source": "webdemo/data/playground_kresling_foldweld.json",
+      "canonical_source_stiffness": {
+        "axial": 1000000.0,
+        "crease": 1.0,
+        "facet": 1.0,
+        "fold_angle_scale": 1.0,
+        "hinge_rest": "embedding"
+      },
+      "canonical_source_hinge_rest": "embedding",
+      "runtime_stiffness": {
+        "axial": 30,
+        "crease": 0.8,
+        "facet": 0.8,
+        "fold_angle_scale": 1,
+        "hinge_rest": "embedding"
+      },
+      "roundtrip_note": "Library Kresling loads as an unwelded flat strip.  Closed preset stiffness is preserved here for provenance; runtime stiffness is the validated open-strip fold-weld calibration used by webdemo/data/playground_kresling_foldweld.json."
+    },
+    "topology": {
+      "euler_characteristic": 1,
+      "original_nodes": 14,
+      "canonical_nodes": 14,
+      "weld_pair_count": 0,
+      "max_preweld_gap": 0.0
+    },
+    "weld_records": [
+      {
+        "id": "kresling_seam_001",
+        "type": "seam",
+        "join_label": "K1",
+        "weld_edges": [
+          "e_column_0",
+          "e_column_6"
+        ],
+        "edge_pairs": [
+          [
+            "e_column_0",
+            "e_column_6"
+          ]
+        ],
+        "fabrication_instruction": "Roll the flat strip into a cylinder and weld the column seam: join e_column_0 to e_column_6 edge-to-edge."
+      }
+    ],
+    "anchors": [
+      {
+        "id": "bottom_ring",
+        "label": "pin one bottom vertex",
+        "vertex_ids": [
+          "v_b_0"
+        ],
+        "nodes": [
+          0
+        ]
+      }
+    ],
+    "push_candidates": [],
+    "interaction_hints": {
+      "fold_weld_close": {
+        "default_weld_edges": [
+          "e_column_0",
+          "e_column_6"
+        ],
+        "expected_weld_pairs": [
+          [
+            0,
+            6
+          ],
+          [
+            6,
+            13
+          ]
+        ],
+        "result": "bistable_kresling_cylinder_n6"
+      }
+    },
+    "edge_meta": [
+      {
+        "id": "e_bottom_0",
+        "role": "boundary",
+        "is_manufacturing_crease": false,
+        "is_simulation_hinge": false
+      },
+      {
+        "id": "e_top_0",
+        "role": "boundary",
+        "is_manufacturing_crease": false,
+        "is_simulation_hinge": false
+      },
+      {
+        "id": "e_diag_0",
+        "role": "crease",
+        "is_manufacturing_crease": true,
+        "is_simulation_hinge": true
+      },
+      {
+        "id": "e_bottom_1",
+        "role": "boundary",
+        "is_manufacturing_crease": false,
+        "is_simulation_hinge": false
+      },
+      {
+        "id": "e_top_1",
+        "role": "boundary",
+        "is_manufacturing_crease": false,
+        "is_simulation_hinge": false
+      },
+      {
+        "id": "e_diag_1",
+        "role": "crease",
+        "is_manufacturing_crease": true,
+        "is_simulation_hinge": true
+      },
+      {
+        "id": "e_bottom_2",
+        "role": "boundary",
+        "is_manufacturing_crease": false,
+        "is_simulation_hinge": false
+      },
+      {
+        "id": "e_top_2",
+        "role": "boundary",
+        "is_manufacturing_crease": false,
+        "is_simulation_hinge": false
+      },
+      {
+        "id": "e_diag_2",
+        "role": "crease",
+        "is_manufacturing_crease": true,
+        "is_simulation_hinge": true
+      },
+      {
+        "id": "e_bottom_3",
+        "role": "boundary",
+        "is_manufacturing_crease": false,
+        "is_simulation_hinge": false
+      },
+      {
+        "id": "e_top_3",
+        "role": "boundary",
+        "is_manufacturing_crease": false,
+        "is_simulation_hinge": false
+      },
+      {
+        "id": "e_diag_3",
+        "role": "crease",
+        "is_manufacturing_crease": true,
+        "is_simulation_hinge": true
+      },
+      {
+        "id": "e_bottom_4",
+        "role": "boundary",
+        "is_manufacturing_crease": false,
+        "is_simulation_hinge": false
+      },
+      {
+        "id": "e_top_4",
+        "role": "boundary",
+        "is_manufacturing_crease": false,
+        "is_simulation_hinge": false
+      },
+      {
+        "id": "e_diag_4",
+        "role": "crease",
+        "is_manufacturing_crease": true,
+        "is_simulation_hinge": true
+      },
+      {
+        "id": "e_bottom_5",
+        "role": "boundary",
+        "is_manufacturing_crease": false,
+        "is_simulation_hinge": false
+      },
+      {
+        "id": "e_top_5",
+        "role": "boundary",
+        "is_manufacturing_crease": false,
+        "is_simulation_hinge": false
+      },
+      {
+        "id": "e_diag_5",
+        "role": "crease",
+        "is_manufacturing_crease": true,
+        "is_simulation_hinge": true
+      },
+      {
+        "id": "e_column_0",
+        "role": "boundary",
+        "is_manufacturing_crease": false,
+        "is_simulation_hinge": false
+      },
+      {
+        "id": "e_column_1",
+        "role": "crease",
+        "is_manufacturing_crease": true,
+        "is_simulation_hinge": true
+      },
+      {
+        "id": "e_column_2",
+        "role": "crease",
+        "is_manufacturing_crease": true,
+        "is_simulation_hinge": true
+      },
+      {
+        "id": "e_column_3",
+        "role": "crease",
+        "is_manufacturing_crease": true,
+        "is_simulation_hinge": true
+      },
+      {
+        "id": "e_column_4",
+        "role": "crease",
+        "is_manufacturing_crease": true,
+        "is_simulation_hinge": true
+      },
+      {
+        "id": "e_column_5",
+        "role": "crease",
+        "is_manufacturing_crease": true,
+        "is_simulation_hinge": true
+      },
+      {
+        "id": "e_column_6",
+        "role": "boundary",
+        "is_manufacturing_crease": false,
+        "is_simulation_hinge": false
+      }
+    ],
+    "faces_vertices": [
+      [
+        0,
+        1,
+        7
+      ],
+      [
+        1,
+        8,
+        7
+      ],
+      [
+        1,
+        2,
+        8
+      ],
+      [
+        2,
+        9,
+        8
+      ],
+      [
+        2,
+        3,
+        9
+      ],
+      [
+        3,
+        10,
+        9
+      ],
+      [
+        3,
+        4,
+        10
+      ],
+      [
+        4,
+        11,
+        10
+      ],
+      [
+        4,
+        5,
+        11
+      ],
+      [
+        5,
+        12,
+        11
+      ],
+      [
+        5,
+        6,
+        12
+      ],
+      [
+        6,
+        13,
+        12
+      ]
+    ],
+    "x_flat_development": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        19.999999999999996,
+        0.0,
+        0.0
+      ],
+      [
+        39.99999999999999,
+        0.0,
+        0.0
+      ],
+      [
+        59.999999999999986,
+        0.0,
+        0.0
+      ],
+      [
+        79.99999999999999,
+        0.0,
+        0.0
+      ],
+      [
+        99.99999999999999,
+        0.0,
+        0.0
+      ],
+      [
+        119.99999999999997,
+        0.0,
+        0.0
+      ],
+      [
+        25.32088886237957,
+        35.28362290192828,
+        0.0
+      ],
+      [
+        45.32088886237956,
+        35.28362290192828,
+        0.0
+      ],
+      [
+        65.32088886237956,
+        35.28362290192828,
+        0.0
+      ],
+      [
+        85.32088886237955,
+        35.28362290192828,
+        0.0
+      ],
+      [
+        105.32088886237955,
+        35.28362290192828,
+        0.0
+      ],
+      [
+        125.32088886237955,
+        35.28362290192828,
+        0.0
+      ],
+      [
+        145.32088886237955,
+        35.28362290192828,
+        0.0
+      ]
+    ],
+    "x_folded_embedding": [
+      [
+        20.0,
+        0.0,
+        0.0
+      ],
+      [
+        10.000000000000002,
+        17.32050807568877,
+        0.0
+      ],
+      [
+        -9.999999999999996,
+        17.320508075688775,
+        0.0
+      ],
+      [
+        -20.0,
+        2.4492935982947065e-15,
+        0.0
+      ],
+      [
+        -10.000000000000009,
+        -17.320508075688767,
+        0.0
+      ],
+      [
+        10.000000000000002,
+        -17.32050807568877,
+        0.0
+      ],
+      [
+        20.0,
+        0.0,
+        0.0
+      ],
+      [
+        3.4729635533386083,
+        19.69615506024416,
+        35.0
+      ],
+      [
+        -15.320888862379558,
+        12.85575219373079,
+        35.0
+      ],
+      [
+        -18.79385241571817,
+        -6.840402866513364,
+        35.0
+      ],
+      [
+        -3.4729635533386065,
+        -19.69615506024416,
+        35.0
+      ],
+      [
+        15.320888862379556,
+        -12.855752193730792,
+        35.0
+      ],
+      [
+        18.793852415718167,
+        6.8404028665133785,
+        35.0
+      ],
+      [
+        3.4729635533386083,
+        19.69615506024416,
+        35.0
+      ]
+    ]
+  },
+  "x_origami_design_source": {
+    "schema": "origami_design_playground_v1",
+    "schema_version": 1,
+    "name": "kresling",
+    "coord_source": "dev"
+  }
+}

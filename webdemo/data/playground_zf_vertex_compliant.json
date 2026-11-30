@@ -1,0 +1,3940 @@
+{
+  "schema": "origami_design_playground_v1",
+  "schema_version": 1,
+  "name": "zf_vertex_compliant",
+  "description": "Zhu-Filipov OrigamiSimulator Example01 Bistable4Vertex: finite-width compliant crease positive control with release retention. The canonical model block is a zero-width fallback; compliant_model carries the material-aware strip bars and rotational springs for Phase 2.",
+  "generator": "scripts/export_playground_json.py",
+  "default_progress": 1.0,
+  "provenance": {
+    "source": "github.com/zzhuyii/OrigamiSimulator",
+    "source_file": "01_Example_Mechanical_Loading/Example01_Bistable4Vertex.m",
+    "source_commit": "83b4b56",
+    "ported_run": "runs/tmp_bl_zf_step2_20260612-1933",
+    "vertex_factcheck": {
+      "central_vertex_old_node": 1,
+      "crease_angles_xy_deg": [
+        0.0,
+        90.0,
+        180.0,
+        270.0
+      ],
+      "sector_angles_xy_deg": [
+        90.0,
+        90.0,
+        90.0,
+        90.0
+      ],
+      "kawasaki_opposite_sums_deg": [
+        180.0,
+        180.0
+      ],
+      "geometric_flat_foldability": "Kawasaki satisfied in the xy development (90/90/90/90)",
+      "miura_classification": "flat-foldable square degree-4 vertex; not the usual acute/obtuse Miura-ori vertex such as 60/120/120/60",
+      "mv_assignment_note": "Z&F compliant strips do not encode a manufacturing M/V assignment in the source mesh."
+    },
+    "positive_control": {
+      "verdict": "positive",
+      "source_run": "runs/tmp_bl_zf_step2_20260612-1933",
+      "source_commit": "83b4b56",
+      "counts": {
+        "old_nodes": 9,
+        "old_panels": 4,
+        "new_nodes": 32,
+        "bars": 72,
+        "rot_springs": 48
+      },
+      "release_retention": {
+        "retained_fraction": 0.781494195005439,
+        "released_mean_delta_z_m": 0.014066895510097903,
+        "released_max_bar_strain": 0.003036351788942778,
+        "reverse_barrier_from_released_state_J": 0.2494880717969157
+      },
+      "displacement_snap_signature": {
+        "local_max": {
+          "target_delta_z_m": 0.006,
+          "energy_J": 0.25941055904704996
+        },
+        "local_min": {
+          "target_delta_z_m": 0.015,
+          "energy_J": 0.01203716882332371
+        },
+        "max_reaction_drop_N_per_load_node": -16.696069280859057
+      },
+      "compliant_protocol": {
+        "index_base": 0,
+        "support_nodes": [
+          1,
+          4,
+          10,
+          15
+        ],
+        "load_nodes": [
+          28,
+          29,
+          30,
+          31
+        ],
+        "push_targets_delta_z_m": [
+          0.0,
+          0.003,
+          0.006,
+          0.009,
+          0.012,
+          0.015,
+          0.018
+        ]
+      }
+    }
+  },
+  "units": {
+    "length": "m",
+    "model_hinge_rest_angle": "radians",
+    "edges_target_fold_angle": "degrees"
+  },
+  "stiffness": {
+    "axial": 1000000.0,
+    "crease": 1.0,
+    "facet": 1.0,
+    "fold_angle_scale": 1.0,
+    "hinge_rest": "embedding"
+  },
+  "topology": {
+    "euler_characteristic": 1,
+    "original_nodes": 9,
+    "canonical_nodes": 9,
+    "weld_pair_count": 0,
+    "max_preweld_gap": 0.0
+  },
+  "model": {
+    "node_count": 9,
+    "positions0": [
+      [
+        0.0,
+        0.0,
+        0.0074668
+      ],
+      [
+        -0.05,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -0.05,
+        0.0
+      ],
+      [
+        0.05,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.05,
+        0.0
+      ],
+      [
+        -0.05,
+        -0.05,
+        -0.0074668
+      ],
+      [
+        0.05,
+        -0.05,
+        -0.0074668
+      ],
+      [
+        0.05,
+        0.05,
+        -0.0074668
+      ],
+      [
+        -0.05,
+        0.05,
+        -0.0074668
+      ]
+    ],
+    "original_positions": [
+      [
+        0.0,
+        0.0,
+        0.0074668
+      ],
+      [
+        -0.05,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -0.05,
+        0.0
+      ],
+      [
+        0.05,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.05,
+        0.0
+      ],
+      [
+        -0.05,
+        -0.05,
+        -0.0074668
+      ],
+      [
+        0.05,
+        -0.05,
+        -0.0074668
+      ],
+      [
+        0.05,
+        0.05,
+        -0.0074668
+      ],
+      [
+        -0.05,
+        0.05,
+        -0.0074668
+      ]
+    ],
+    "original_to_canonical": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "bars": [
+      {
+        "i": 1,
+        "j": 8,
+        "length0": 0.05055445679898064,
+        "stiffness": 19780649.68586832,
+        "source": "fold_edge:0"
+      },
+      {
+        "i": 0,
+        "j": 1,
+        "length0": 0.05055445679898064,
+        "stiffness": 19780649.68586832,
+        "source": "fold_edge:1"
+      },
+      {
+        "i": 0,
+        "j": 4,
+        "length0": 0.05055445679898064,
+        "stiffness": 19780649.68586832,
+        "source": "fold_edge:2"
+      },
+      {
+        "i": 4,
+        "j": 8,
+        "length0": 0.05055445679898064,
+        "stiffness": 19780649.68586832,
+        "source": "fold_edge:3"
+      },
+      {
+        "i": 0,
+        "j": 3,
+        "length0": 0.05055445679898064,
+        "stiffness": 19780649.68586832,
+        "source": "fold_edge:4"
+      },
+      {
+        "i": 3,
+        "j": 7,
+        "length0": 0.05055445679898064,
+        "stiffness": 19780649.68586832,
+        "source": "fold_edge:5"
+      },
+      {
+        "i": 4,
+        "j": 7,
+        "length0": 0.05055445679898064,
+        "stiffness": 19780649.68586832,
+        "source": "fold_edge:6"
+      },
+      {
+        "i": 1,
+        "j": 5,
+        "length0": 0.05055445679898064,
+        "stiffness": 19780649.68586832,
+        "source": "fold_edge:7"
+      },
+      {
+        "i": 2,
+        "j": 5,
+        "length0": 0.05055445679898064,
+        "stiffness": 19780649.68586832,
+        "source": "fold_edge:8"
+      },
+      {
+        "i": 0,
+        "j": 2,
+        "length0": 0.05055445679898064,
+        "stiffness": 19780649.68586832,
+        "source": "fold_edge:9"
+      },
+      {
+        "i": 2,
+        "j": 6,
+        "length0": 0.05055445679898064,
+        "stiffness": 19780649.68586832,
+        "source": "fold_edge:10"
+      },
+      {
+        "i": 3,
+        "j": 6,
+        "length0": 0.05055445679898064,
+        "stiffness": 19780649.68586832,
+        "source": "fold_edge:11"
+      },
+      {
+        "i": 2,
+        "j": 3,
+        "length0": 0.07071067811865477,
+        "stiffness": 14142135.623730948,
+        "source": "virtual_panel_diagonal"
+      },
+      {
+        "i": 1,
+        "j": 2,
+        "length0": 0.07071067811865477,
+        "stiffness": 14142135.623730948,
+        "source": "virtual_panel_diagonal"
+      },
+      {
+        "i": 3,
+        "j": 4,
+        "length0": 0.07071067811865477,
+        "stiffness": 14142135.623730948,
+        "source": "virtual_panel_diagonal"
+      },
+      {
+        "i": 1,
+        "j": 4,
+        "length0": 0.07071067811865477,
+        "stiffness": 14142135.623730948,
+        "source": "virtual_panel_diagonal"
+      }
+    ],
+    "hinges": [
+      {
+        "edge": [
+          0,
+          1
+        ],
+        "face_a": [
+          1,
+          0,
+          4
+        ],
+        "face_b": [
+          2,
+          0,
+          1
+        ],
+        "rest_angle": 0.2932759957954023,
+        "stiffness": 0.05055445679898064,
+        "kind": "crease",
+        "assignment": "V",
+        "source": "fold_edge:1"
+      },
+      {
+        "edge": [
+          0,
+          4
+        ],
+        "face_a": [
+          1,
+          0,
+          4
+        ],
+        "face_b": [
+          3,
+          4,
+          0
+        ],
+        "rest_angle": -0.2932759957954023,
+        "stiffness": 0.05055445679898064,
+        "kind": "crease",
+        "assignment": "V",
+        "source": "fold_edge:2"
+      },
+      {
+        "edge": [
+          1,
+          4
+        ],
+        "face_a": [
+          1,
+          0,
+          4
+        ],
+        "face_b": [
+          1,
+          4,
+          8
+        ],
+        "rest_angle": 0.0,
+        "stiffness": 0.07071067811865477,
+        "kind": "facet_bend",
+        "assignment": "F",
+        "source": "virtual_panel_diagonal"
+      },
+      {
+        "edge": [
+          3,
+          4
+        ],
+        "face_a": [
+          3,
+          7,
+          4
+        ],
+        "face_b": [
+          3,
+          4,
+          0
+        ],
+        "rest_angle": 0.0,
+        "stiffness": 0.07071067811865477,
+        "kind": "facet_bend",
+        "assignment": "F",
+        "source": "virtual_panel_diagonal"
+      },
+      {
+        "edge": [
+          0,
+          3
+        ],
+        "face_a": [
+          3,
+          4,
+          0
+        ],
+        "face_b": [
+          2,
+          3,
+          0
+        ],
+        "rest_angle": -0.2932759957954023,
+        "stiffness": 0.05055445679898064,
+        "kind": "crease",
+        "assignment": "V",
+        "source": "fold_edge:4"
+      },
+      {
+        "edge": [
+          0,
+          2
+        ],
+        "face_a": [
+          2,
+          0,
+          1
+        ],
+        "face_b": [
+          2,
+          3,
+          0
+        ],
+        "rest_angle": 0.2932759957954023,
+        "stiffness": 0.05055445679898064,
+        "kind": "crease",
+        "assignment": "V",
+        "source": "fold_edge:9"
+      },
+      {
+        "edge": [
+          1,
+          2
+        ],
+        "face_a": [
+          2,
+          0,
+          1
+        ],
+        "face_b": [
+          2,
+          1,
+          5
+        ],
+        "rest_angle": 0.0,
+        "stiffness": 0.07071067811865477,
+        "kind": "facet_bend",
+        "assignment": "F",
+        "source": "virtual_panel_diagonal"
+      },
+      {
+        "edge": [
+          2,
+          3
+        ],
+        "face_a": [
+          2,
+          6,
+          3
+        ],
+        "face_b": [
+          2,
+          3,
+          0
+        ],
+        "rest_angle": 0.0,
+        "stiffness": 0.07071067811865477,
+        "kind": "facet_bend",
+        "assignment": "F",
+        "source": "virtual_panel_diagonal"
+      }
+    ],
+    "triangles": [
+      [
+        1,
+        0,
+        4
+      ],
+      [
+        1,
+        4,
+        8
+      ],
+      [
+        3,
+        7,
+        4
+      ],
+      [
+        3,
+        4,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        5
+      ],
+      [
+        2,
+        6,
+        3
+      ],
+      [
+        2,
+        3,
+        0
+      ]
+    ],
+    "weld_pairs": [],
+    "preweld_gaps": [],
+    "metadata": {
+      "source": "FOLD",
+      "axial_stiffness": 1000000.0,
+      "crease_stiffness": 1.0,
+      "facet_stiffness": 1.0,
+      "fold_angle_scale": 1.0,
+      "weld_strategy": "average",
+      "hinge_rest_source": "positions"
+    }
+  },
+  "hinge_roles": [
+    "crease",
+    "crease",
+    "facet",
+    "facet",
+    "crease",
+    "crease",
+    "facet",
+    "facet"
+  ],
+  "nodes": [
+    {
+      "id": "v_zf_01",
+      "original_index": 0,
+      "canonical_index": 0,
+      "dev": [
+        0.0,
+        0.0
+      ],
+      "rest3d": [
+        0.0,
+        0.0,
+        0.0074668
+      ]
+    },
+    {
+      "id": "v_zf_02",
+      "original_index": 1,
+      "canonical_index": 1,
+      "dev": [
+        -0.05,
+        0.0
+      ],
+      "rest3d": [
+        -0.05,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "v_zf_03",
+      "original_index": 2,
+      "canonical_index": 2,
+      "dev": [
+        0.0,
+        -0.05
+      ],
+      "rest3d": [
+        0.0,
+        -0.05,
+        0.0
+      ]
+    },
+    {
+      "id": "v_zf_04",
+      "original_index": 3,
+      "canonical_index": 3,
+      "dev": [
+        0.05,
+        0.0
+      ],
+      "rest3d": [
+        0.05,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "v_zf_05",
+      "original_index": 4,
+      "canonical_index": 4,
+      "dev": [
+        0.0,
+        0.05
+      ],
+      "rest3d": [
+        0.0,
+        0.05,
+        0.0
+      ]
+    },
+    {
+      "id": "v_zf_06",
+      "original_index": 5,
+      "canonical_index": 5,
+      "dev": [
+        -0.05,
+        -0.05
+      ],
+      "rest3d": [
+        -0.05,
+        -0.05,
+        -0.0074668
+      ]
+    },
+    {
+      "id": "v_zf_07",
+      "original_index": 6,
+      "canonical_index": 6,
+      "dev": [
+        0.05,
+        -0.05
+      ],
+      "rest3d": [
+        0.05,
+        -0.05,
+        -0.0074668
+      ]
+    },
+    {
+      "id": "v_zf_08",
+      "original_index": 7,
+      "canonical_index": 7,
+      "dev": [
+        0.05,
+        0.05
+      ],
+      "rest3d": [
+        0.05,
+        0.05,
+        -0.0074668
+      ]
+    },
+    {
+      "id": "v_zf_09",
+      "original_index": 8,
+      "canonical_index": 8,
+      "dev": [
+        -0.05,
+        0.05
+      ],
+      "rest3d": [
+        -0.05,
+        0.05,
+        -0.0074668
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_zf_01",
+      "vertices": [
+        "v_zf_02",
+        "v_zf_09"
+      ],
+      "canonical": [
+        1,
+        8
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_zf_02",
+      "vertices": [
+        "v_zf_01",
+        "v_zf_02"
+      ],
+      "canonical": [
+        0,
+        1
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_zf_03",
+      "vertices": [
+        "v_zf_01",
+        "v_zf_05"
+      ],
+      "canonical": [
+        0,
+        4
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_zf_04",
+      "vertices": [
+        "v_zf_05",
+        "v_zf_09"
+      ],
+      "canonical": [
+        4,
+        8
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_zf_05",
+      "vertices": [
+        "v_zf_01",
+        "v_zf_04"
+      ],
+      "canonical": [
+        0,
+        3
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_zf_06",
+      "vertices": [
+        "v_zf_04",
+        "v_zf_08"
+      ],
+      "canonical": [
+        3,
+        7
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_zf_07",
+      "vertices": [
+        "v_zf_05",
+        "v_zf_08"
+      ],
+      "canonical": [
+        4,
+        7
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_zf_08",
+      "vertices": [
+        "v_zf_02",
+        "v_zf_06"
+      ],
+      "canonical": [
+        1,
+        5
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_zf_09",
+      "vertices": [
+        "v_zf_03",
+        "v_zf_06"
+      ],
+      "canonical": [
+        2,
+        5
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_zf_10",
+      "vertices": [
+        "v_zf_01",
+        "v_zf_03"
+      ],
+      "canonical": [
+        0,
+        2
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_zf_11",
+      "vertices": [
+        "v_zf_03",
+        "v_zf_07"
+      ],
+      "canonical": [
+        2,
+        6
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_zf_12",
+      "vertices": [
+        "v_zf_04",
+        "v_zf_07"
+      ],
+      "canonical": [
+        3,
+        6
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    }
+  ],
+  "weld_records": [],
+  "anchors": [
+    {
+      "id": "zf_source_support_hint",
+      "label": "source support vertices nearest the compliant protocol",
+      "vertex_ids": [
+        "v_zf_02",
+        "v_zf_05"
+      ],
+      "nodes": [
+        1,
+        4
+      ]
+    }
+  ],
+  "push_candidates": [
+    {
+      "vertex_id": "v_zf_01",
+      "node": 0
+    }
+  ],
+  "interaction_hints": {
+    "flat_singular_rest": false,
+    "rest_energy": 0.0,
+    "suggested_nudge_amplitude": 0.0,
+    "note": "flat_singular_rest=true means positions0 is a perfectly flat sheet with non-zero hinge rest angles: the dihedral gradient is singular at z=0, so seed interactive solves with a small out-of-plane nudge",
+    "stable_states": {
+      "count": 2,
+      "note": "release retention positive in the compliant strip model"
+    },
+    "compliant_protocol": {
+      "index_base": 0,
+      "support_nodes": [
+        1,
+        4,
+        10,
+        15
+      ],
+      "load_nodes": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "push_targets_delta_z_m": [
+        0.0,
+        0.003,
+        0.006,
+        0.009,
+        0.012,
+        0.015,
+        0.018
+      ]
+    },
+    "crease_representation": {
+      "selected": "compliant",
+      "default": "compliant",
+      "allowed": [
+        "compliant",
+        "zero_width"
+      ],
+      "compiler_arg": "crease_representation",
+      "scope": "model",
+      "compliant": {
+        "model_ref": "compliant_model",
+        "preset": {
+          "name": "zhu_filipov_example01",
+          "width": 0.006,
+          "crease_thickness": 0.001,
+          "panel_thickness": 0.0022,
+          "creaseE": 25000000.0,
+          "panelE": 2852000000.0,
+          "creasePoisson": 0.4,
+          "panelPoisson": 0.4,
+          "panelW": 0.006,
+          "diagonalRate": 4.0,
+          "zeroStrianDistributionFactor": 0.5,
+          "units": "m"
+        },
+        "active_edge_ids": [
+          "e_zf_02",
+          "e_zf_03",
+          "e_zf_05",
+          "e_zf_10"
+        ]
+      },
+      "zero_width": {
+        "model_ref": "model",
+        "compile_route": "scripts.compile_to_bar_hinge.compile_design",
+        "source": "same typed Design; no duplicate model definition"
+      }
+    },
+    "compliant_validation": {
+      "verdict": "positive",
+      "source_run": "runs/tmp_bl_zf_step2_20260612-1933",
+      "source_commit": "83b4b56",
+      "counts": {
+        "old_nodes": 9,
+        "old_panels": 4,
+        "new_nodes": 32,
+        "bars": 72,
+        "rot_springs": 48
+      },
+      "release_retention": {
+        "retained_fraction": 0.781494195005439,
+        "released_mean_delta_z_m": 0.014066895510097903,
+        "released_max_bar_strain": 0.003036351788942778,
+        "reverse_barrier_from_released_state_J": 0.2494880717969157
+      },
+      "displacement_snap_signature": {
+        "local_max": {
+          "target_delta_z_m": 0.006,
+          "energy_J": 0.25941055904704996
+        },
+        "local_min": {
+          "target_delta_z_m": 0.015,
+          "energy_J": 0.01203716882332371
+        },
+        "max_reaction_drop_N_per_load_node": -16.696069280859057
+      },
+      "compliant_protocol": {
+        "index_base": 0,
+        "support_nodes": [
+          1,
+          4,
+          10,
+          15
+        ],
+        "load_nodes": [
+          28,
+          29,
+          30,
+          31
+        ],
+        "push_targets_delta_z_m": [
+          0.0,
+          0.003,
+          0.006,
+          0.009,
+          0.012,
+          0.015,
+          0.018
+        ]
+      }
+    }
+  },
+  "crease_representation": {
+    "selected": "compliant",
+    "default": "compliant",
+    "allowed": [
+      "compliant",
+      "zero_width"
+    ],
+    "compiler_arg": "crease_representation",
+    "scope": "model",
+    "compliant": {
+      "model_ref": "compliant_model",
+      "preset": {
+        "name": "zhu_filipov_example01",
+        "width": 0.006,
+        "crease_thickness": 0.001,
+        "panel_thickness": 0.0022,
+        "creaseE": 25000000.0,
+        "panelE": 2852000000.0,
+        "creasePoisson": 0.4,
+        "panelPoisson": 0.4,
+        "panelW": 0.006,
+        "diagonalRate": 4.0,
+        "zeroStrianDistributionFactor": 0.5,
+        "units": "m"
+      },
+      "active_edge_ids": [
+        "e_zf_02",
+        "e_zf_03",
+        "e_zf_05",
+        "e_zf_10"
+      ]
+    },
+    "zero_width": {
+      "model_ref": "model",
+      "compile_route": "scripts.compile_to_bar_hinge.compile_design",
+      "source": "same typed Design; no duplicate model definition"
+    }
+  },
+  "compliant_model": {
+    "schema": "origami_design_compliant_crease_v1",
+    "representation": "compliant",
+    "units": {
+      "length": "m",
+      "youngs_modulus": "Pa",
+      "energy": "J",
+      "angle": "radians"
+    },
+    "source": {
+      "design_id": "zf_example01_compliant_vertex_001",
+      "title": "Zhu-Filipov Example01 Bistable4Vertex compliant crease preset",
+      "representation": "compliant",
+      "source_units": "m",
+      "unit_scale_to_m": 1.0
+    },
+    "preset": {
+      "name": "zhu_filipov_example01",
+      "width": 0.006,
+      "crease_thickness": 0.001,
+      "panel_thickness": 0.0022,
+      "creaseE": 25000000.0,
+      "panelE": 2852000000.0,
+      "creasePoisson": 0.4,
+      "panelPoisson": 0.4,
+      "panelW": 0.006,
+      "diagonalRate": 4.0,
+      "zeroStrianDistributionFactor": 0.5,
+      "units": "m"
+    },
+    "parameters": {
+      "panelE": 2852000000.0,
+      "creaseE": 25000000.0,
+      "panelPoisson": 0.4,
+      "creasePoisson": 0.4,
+      "panelThickVec": [
+        0.0022,
+        0.0022,
+        0.0022,
+        0.0022
+      ],
+      "panelW": 0.006,
+      "diagonalRate": 4.0,
+      "zeroStrianDistributionFactor": 0.5
+    },
+    "node_count": 32,
+    "positions0": [
+      [
+        -0.05,
+        0.002967803700725681,
+        -0.00044319993345157024
+      ],
+      [
+        -0.002967097452880248,
+        0.002967097452880248,
+        0.00658061106955335
+      ],
+      [
+        -0.002967803700725681,
+        0.05,
+        -0.00044319993345157024
+      ],
+      [
+        -0.05,
+        0.05,
+        -0.0074668
+      ],
+      [
+        0.002967097452880248,
+        0.002967097452880248,
+        0.00658061106955335
+      ],
+      [
+        0.05,
+        0.002967803700725681,
+        -0.00044319993345157024
+      ],
+      [
+        0.05,
+        0.05,
+        -0.0074668
+      ],
+      [
+        0.002967803700725681,
+        0.05,
+        -0.00044319993345157024
+      ],
+      [
+        -0.05,
+        -0.05,
+        -0.0074668
+      ],
+      [
+        -0.002967803700725681,
+        -0.05,
+        -0.00044319993345157024
+      ],
+      [
+        -0.002967097452880248,
+        -0.002967097452880248,
+        0.00658061106955335
+      ],
+      [
+        -0.05,
+        -0.002967803700725681,
+        -0.00044319993345157024
+      ],
+      [
+        0.002967803700725681,
+        -0.05,
+        -0.00044319993345157024
+      ],
+      [
+        0.05,
+        -0.05,
+        -0.0074668
+      ],
+      [
+        0.05,
+        -0.002967803700725681,
+        -0.00044319993345157024
+      ],
+      [
+        0.002967097452880248,
+        -0.002967097452880248,
+        0.00658061106955335
+      ],
+      [
+        -0.05,
+        0.0,
+        -0.00044319993345157024
+      ],
+      [
+        -0.002967097452880248,
+        0.0,
+        0.00658061106955335
+      ],
+      [
+        -0.026483548726440126,
+        0.0,
+        0.0030687055680508903
+      ],
+      [
+        0.0,
+        0.002967097452880248,
+        0.00658061106955335
+      ],
+      [
+        0.0,
+        0.05,
+        -0.00044319993345157024
+      ],
+      [
+        0.0,
+        0.026483548726440126,
+        0.00306870556805089
+      ],
+      [
+        0.002967097452880248,
+        0.0,
+        0.00658061106955335
+      ],
+      [
+        0.05,
+        0.0,
+        -0.00044319993345157024
+      ],
+      [
+        0.026483548726440126,
+        0.0,
+        0.00306870556805089
+      ],
+      [
+        0.0,
+        -0.05,
+        -0.00044319993345157024
+      ],
+      [
+        0.0,
+        -0.002967097452880248,
+        0.00658061106955335
+      ],
+      [
+        0.0,
+        -0.026483548726440126,
+        0.0030687055680508903
+      ],
+      [
+        -0.026483725288401483,
+        0.026483725288401483,
+        -0.00044314719933744766
+      ],
+      [
+        0.026483725288401483,
+        0.026483725288401483,
+        -0.0004431471993374476
+      ],
+      [
+        -0.026483725288401483,
+        -0.026483725288401483,
+        -0.0004431471993374476
+      ],
+      [
+        0.026483725288401486,
+        -0.026483725288401483,
+        -0.00044314719933744745
+      ]
+    ],
+    "old_to_new_nodes": [
+      {
+        "new_node": 0,
+        "old_node": 1,
+        "old_node_id": "v_zf_02"
+      },
+      {
+        "new_node": 1,
+        "old_node": 0,
+        "old_node_id": "v_zf_01"
+      },
+      {
+        "new_node": 2,
+        "old_node": 4,
+        "old_node_id": "v_zf_05"
+      },
+      {
+        "new_node": 3,
+        "old_node": 8,
+        "old_node_id": "v_zf_09"
+      },
+      {
+        "new_node": 4,
+        "old_node": 0,
+        "old_node_id": "v_zf_01"
+      },
+      {
+        "new_node": 5,
+        "old_node": 3,
+        "old_node_id": "v_zf_04"
+      },
+      {
+        "new_node": 6,
+        "old_node": 7,
+        "old_node_id": "v_zf_08"
+      },
+      {
+        "new_node": 7,
+        "old_node": 4,
+        "old_node_id": "v_zf_05"
+      },
+      {
+        "new_node": 8,
+        "old_node": 5,
+        "old_node_id": "v_zf_06"
+      },
+      {
+        "new_node": 9,
+        "old_node": 2,
+        "old_node_id": "v_zf_03"
+      },
+      {
+        "new_node": 10,
+        "old_node": 0,
+        "old_node_id": "v_zf_01"
+      },
+      {
+        "new_node": 11,
+        "old_node": 1,
+        "old_node_id": "v_zf_02"
+      },
+      {
+        "new_node": 12,
+        "old_node": 2,
+        "old_node_id": "v_zf_03"
+      },
+      {
+        "new_node": 13,
+        "old_node": 6,
+        "old_node_id": "v_zf_07"
+      },
+      {
+        "new_node": 14,
+        "old_node": 3,
+        "old_node_id": "v_zf_04"
+      },
+      {
+        "new_node": 15,
+        "old_node": 0,
+        "old_node_id": "v_zf_01"
+      },
+      {
+        "new_node": 16,
+        "old_node": 0,
+        "old_node_id": null
+      },
+      {
+        "new_node": 17,
+        "old_node": 0,
+        "old_node_id": null
+      },
+      {
+        "new_node": 18,
+        "old_node": 0,
+        "old_node_id": null
+      },
+      {
+        "new_node": 19,
+        "old_node": 0,
+        "old_node_id": null
+      },
+      {
+        "new_node": 20,
+        "old_node": 0,
+        "old_node_id": null
+      },
+      {
+        "new_node": 21,
+        "old_node": 0,
+        "old_node_id": null
+      },
+      {
+        "new_node": 22,
+        "old_node": 0,
+        "old_node_id": null
+      },
+      {
+        "new_node": 23,
+        "old_node": 0,
+        "old_node_id": null
+      },
+      {
+        "new_node": 24,
+        "old_node": 0,
+        "old_node_id": null
+      },
+      {
+        "new_node": 25,
+        "old_node": 0,
+        "old_node_id": null
+      },
+      {
+        "new_node": 26,
+        "old_node": 0,
+        "old_node_id": null
+      },
+      {
+        "new_node": 27,
+        "old_node": 0,
+        "old_node_id": null
+      },
+      {
+        "new_node": 28,
+        "old_node": -1,
+        "old_node_id": null
+      },
+      {
+        "new_node": 29,
+        "old_node": -1,
+        "old_node_id": null
+      },
+      {
+        "new_node": 30,
+        "old_node": -1,
+        "old_node_id": null
+      },
+      {
+        "new_node": 31,
+        "old_node": -1,
+        "old_node_id": null
+      }
+    ],
+    "bars": [
+      {
+        "i": 0,
+        "j": 3,
+        "length0": 0.04755374271945682,
+        "area": 5.10594340401853e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 3062251.203689732,
+        "bar_type": 1,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 1,
+          "old_crease_id": "e_zf_01"
+        }
+      },
+      {
+        "i": 0,
+        "j": 1,
+        "length0": 0.04755447238180214,
+        "area": 5.10594340401853e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 3062204.2173752314,
+        "bar_type": 1,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 2,
+          "old_crease_id": "e_zf_02"
+        }
+      },
+      {
+        "i": 1,
+        "j": 2,
+        "length0": 0.04755447238180214,
+        "area": 5.10594340401853e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 3062204.2173752314,
+        "bar_type": 1,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 3,
+          "old_crease_id": "e_zf_03"
+        }
+      },
+      {
+        "i": 2,
+        "j": 3,
+        "length0": 0.04755374271945682,
+        "area": 5.10594340401853e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 3062251.203689732,
+        "bar_type": 1,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 4,
+          "old_crease_id": "e_zf_04"
+        }
+      },
+      {
+        "i": 4,
+        "j": 7,
+        "length0": 0.04755447238180214,
+        "area": 5.10594340401853e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 3062204.2173752314,
+        "bar_type": 1,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 3,
+          "old_crease_id": "e_zf_03"
+        }
+      },
+      {
+        "i": 4,
+        "j": 5,
+        "length0": 0.04755447238180214,
+        "area": 5.10594340401853e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 3062204.2173752314,
+        "bar_type": 1,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 5,
+          "old_crease_id": "e_zf_05"
+        }
+      },
+      {
+        "i": 5,
+        "j": 6,
+        "length0": 0.04755374271945682,
+        "area": 5.10594340401853e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 3062251.203689732,
+        "bar_type": 1,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 6,
+          "old_crease_id": "e_zf_06"
+        }
+      },
+      {
+        "i": 6,
+        "j": 7,
+        "length0": 0.04755374271945682,
+        "area": 5.10594340401853e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 3062251.203689732,
+        "bar_type": 1,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 7,
+          "old_crease_id": "e_zf_07"
+        }
+      },
+      {
+        "i": 8,
+        "j": 11,
+        "length0": 0.04755374271945682,
+        "area": 5.10594340401853e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 3062251.203689732,
+        "bar_type": 1,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 8,
+          "old_crease_id": "e_zf_08"
+        }
+      },
+      {
+        "i": 8,
+        "j": 9,
+        "length0": 0.04755374271945682,
+        "area": 5.10594340401853e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 3062251.203689732,
+        "bar_type": 1,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 9,
+          "old_crease_id": "e_zf_09"
+        }
+      },
+      {
+        "i": 9,
+        "j": 10,
+        "length0": 0.04755447238180214,
+        "area": 5.10594340401853e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 3062204.2173752314,
+        "bar_type": 1,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 10,
+          "old_crease_id": "e_zf_10"
+        }
+      },
+      {
+        "i": 10,
+        "j": 11,
+        "length0": 0.04755447238180214,
+        "area": 5.10594340401853e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 3062204.2173752314,
+        "bar_type": 1,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 2,
+          "old_crease_id": "e_zf_02"
+        }
+      },
+      {
+        "i": 12,
+        "j": 15,
+        "length0": 0.04755447238180214,
+        "area": 5.1059434040185304e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 3062204.217375232,
+        "bar_type": 1,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 10,
+          "old_crease_id": "e_zf_10"
+        }
+      },
+      {
+        "i": 12,
+        "j": 13,
+        "length0": 0.04755374271945682,
+        "area": 5.1059434040185304e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 3062251.2036897326,
+        "bar_type": 1,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 11,
+          "old_crease_id": "e_zf_11"
+        }
+      },
+      {
+        "i": 13,
+        "j": 14,
+        "length0": 0.04755374271945682,
+        "area": 5.1059434040185304e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 3062251.2036897326,
+        "bar_type": 1,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 12,
+          "old_crease_id": "e_zf_12"
+        }
+      },
+      {
+        "i": 14,
+        "j": 15,
+        "length0": 0.04755447238180214,
+        "area": 5.1059434040185304e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 3062204.217375232,
+        "bar_type": 1,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 5,
+          "old_crease_id": "e_zf_05"
+        }
+      },
+      {
+        "i": 0,
+        "j": 16,
+        "length0": 0.002967803700725681,
+        "area": 2.8306233560596512e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 238444.28755240055,
+        "bar_type": 2,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 0,
+        "j": 18,
+        "length0": 0.0239617365722779,
+        "area": 6.891792217756943e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 71904.13972051465,
+        "bar_type": 3,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 2,
+          "old_crease_id": "e_zf_02"
+        }
+      },
+      {
+        "i": 1,
+        "j": 18,
+        "length0": 0.023961649109526823,
+        "area": 6.891792217756943e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 71904.4021788223,
+        "bar_type": 3,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 2,
+          "old_crease_id": "e_zf_02"
+        }
+      },
+      {
+        "i": 1,
+        "j": 17,
+        "length0": 0.002967097452880248,
+        "area": 2.8306233560596512e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 238501.04361350538,
+        "bar_type": 2,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 16,
+        "j": 18,
+        "length0": 0.02377723618827889,
+        "area": 6.891792217756943e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 72462.08267420802,
+        "bar_type": 4,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 2,
+          "old_crease_id": "e_zf_02"
+        }
+      },
+      {
+        "i": 17,
+        "j": 18,
+        "length0": 0.02377723618827889,
+        "area": 6.891792217756943e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 72462.08267420802,
+        "bar_type": 4,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 2,
+          "old_crease_id": "e_zf_02"
+        }
+      },
+      {
+        "i": 11,
+        "j": 16,
+        "length0": 0.002967803700725681,
+        "area": 2.8306233560596512e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 238444.28755240055,
+        "bar_type": 2,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 11,
+        "j": 18,
+        "length0": 0.0239617365722779,
+        "area": 6.891792217756943e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 71904.13972051465,
+        "bar_type": 3,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 2,
+          "old_crease_id": "e_zf_02"
+        }
+      },
+      {
+        "i": 10,
+        "j": 18,
+        "length0": 0.023961649109526823,
+        "area": 6.891792217756943e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 71904.4021788223,
+        "bar_type": 3,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 2,
+          "old_crease_id": "e_zf_02"
+        }
+      },
+      {
+        "i": 10,
+        "j": 17,
+        "length0": 0.002967097452880248,
+        "area": 2.8306233560596512e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 238501.04361350538,
+        "bar_type": 2,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 1,
+        "j": 19,
+        "length0": 0.002967097452880248,
+        "area": 2.8306233560596512e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 238501.04361350538,
+        "bar_type": 2,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 1,
+        "j": 21,
+        "length0": 0.023961649109526823,
+        "area": 6.891792217756943e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 71904.4021788223,
+        "bar_type": 3,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 3,
+          "old_crease_id": "e_zf_03"
+        }
+      },
+      {
+        "i": 2,
+        "j": 21,
+        "length0": 0.0239617365722779,
+        "area": 6.891792217756943e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 71904.13972051465,
+        "bar_type": 3,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 3,
+          "old_crease_id": "e_zf_03"
+        }
+      },
+      {
+        "i": 2,
+        "j": 20,
+        "length0": 0.002967803700725681,
+        "area": 2.8306233560596512e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 238444.28755240055,
+        "bar_type": 2,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 19,
+        "j": 21,
+        "length0": 0.02377723618827889,
+        "area": 6.891792217756943e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 72462.08267420802,
+        "bar_type": 4,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 3,
+          "old_crease_id": "e_zf_03"
+        }
+      },
+      {
+        "i": 20,
+        "j": 21,
+        "length0": 0.02377723618827889,
+        "area": 6.891792217756943e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 72462.08267420802,
+        "bar_type": 4,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 3,
+          "old_crease_id": "e_zf_03"
+        }
+      },
+      {
+        "i": 4,
+        "j": 19,
+        "length0": 0.002967097452880248,
+        "area": 2.8306233560596512e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 238501.04361350538,
+        "bar_type": 2,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 4,
+        "j": 21,
+        "length0": 0.023961649109526823,
+        "area": 6.891792217756943e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 71904.4021788223,
+        "bar_type": 3,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 3,
+          "old_crease_id": "e_zf_03"
+        }
+      },
+      {
+        "i": 7,
+        "j": 21,
+        "length0": 0.0239617365722779,
+        "area": 6.891792217756943e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 71904.13972051465,
+        "bar_type": 3,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 3,
+          "old_crease_id": "e_zf_03"
+        }
+      },
+      {
+        "i": 7,
+        "j": 20,
+        "length0": 0.002967803700725681,
+        "area": 2.8306233560596512e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 238444.28755240055,
+        "bar_type": 2,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 4,
+        "j": 22,
+        "length0": 0.002967097452880248,
+        "area": 2.8306233560596512e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 238501.04361350538,
+        "bar_type": 2,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 4,
+        "j": 24,
+        "length0": 0.023961649109526823,
+        "area": 6.891792217756943e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 71904.4021788223,
+        "bar_type": 3,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 5,
+          "old_crease_id": "e_zf_05"
+        }
+      },
+      {
+        "i": 5,
+        "j": 24,
+        "length0": 0.0239617365722779,
+        "area": 6.891792217756943e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 71904.13972051465,
+        "bar_type": 3,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 5,
+          "old_crease_id": "e_zf_05"
+        }
+      },
+      {
+        "i": 5,
+        "j": 23,
+        "length0": 0.002967803700725681,
+        "area": 2.8306233560596512e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 238444.28755240055,
+        "bar_type": 2,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 22,
+        "j": 24,
+        "length0": 0.02377723618827889,
+        "area": 6.891792217756943e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 72462.08267420802,
+        "bar_type": 4,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 5,
+          "old_crease_id": "e_zf_05"
+        }
+      },
+      {
+        "i": 23,
+        "j": 24,
+        "length0": 0.02377723618827889,
+        "area": 6.891792217756943e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 72462.08267420802,
+        "bar_type": 4,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 5,
+          "old_crease_id": "e_zf_05"
+        }
+      },
+      {
+        "i": 15,
+        "j": 22,
+        "length0": 0.002967097452880248,
+        "area": 2.8306233560596512e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 238501.04361350538,
+        "bar_type": 2,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 15,
+        "j": 24,
+        "length0": 0.023961649109526823,
+        "area": 6.891792217756943e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 71904.4021788223,
+        "bar_type": 3,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 5,
+          "old_crease_id": "e_zf_05"
+        }
+      },
+      {
+        "i": 14,
+        "j": 24,
+        "length0": 0.0239617365722779,
+        "area": 6.891792217756943e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 71904.13972051465,
+        "bar_type": 3,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 5,
+          "old_crease_id": "e_zf_05"
+        }
+      },
+      {
+        "i": 14,
+        "j": 23,
+        "length0": 0.002967803700725681,
+        "area": 2.8306233560596512e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 238444.28755240055,
+        "bar_type": 2,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 9,
+        "j": 25,
+        "length0": 0.002967803700725681,
+        "area": 2.8306233560596512e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 238444.28755240055,
+        "bar_type": 2,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 9,
+        "j": 27,
+        "length0": 0.0239617365722779,
+        "area": 6.891792217756943e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 71904.13972051465,
+        "bar_type": 3,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 10,
+          "old_crease_id": "e_zf_10"
+        }
+      },
+      {
+        "i": 10,
+        "j": 27,
+        "length0": 0.023961649109526823,
+        "area": 6.891792217756943e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 71904.4021788223,
+        "bar_type": 3,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 10,
+          "old_crease_id": "e_zf_10"
+        }
+      },
+      {
+        "i": 10,
+        "j": 26,
+        "length0": 0.002967097452880248,
+        "area": 2.8306233560596512e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 238501.04361350538,
+        "bar_type": 2,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 25,
+        "j": 27,
+        "length0": 0.02377723618827889,
+        "area": 6.891792217756943e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 72462.08267420802,
+        "bar_type": 4,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 10,
+          "old_crease_id": "e_zf_10"
+        }
+      },
+      {
+        "i": 26,
+        "j": 27,
+        "length0": 0.02377723618827889,
+        "area": 6.891792217756943e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 72462.08267420802,
+        "bar_type": 4,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 10,
+          "old_crease_id": "e_zf_10"
+        }
+      },
+      {
+        "i": 12,
+        "j": 25,
+        "length0": 0.002967803700725681,
+        "area": 2.8306233560596512e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 238444.28755240055,
+        "bar_type": 2,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 12,
+        "j": 27,
+        "length0": 0.0239617365722779,
+        "area": 6.891792217756943e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 71904.13972051465,
+        "bar_type": 3,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 10,
+          "old_crease_id": "e_zf_10"
+        }
+      },
+      {
+        "i": 15,
+        "j": 27,
+        "length0": 0.023961649109526823,
+        "area": 6.891792217756943e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 71904.4021788223,
+        "bar_type": 3,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 10,
+          "old_crease_id": "e_zf_10"
+        }
+      },
+      {
+        "i": 15,
+        "j": 26,
+        "length0": 0.002967097452880248,
+        "area": 2.8306233560596512e-05,
+        "youngs_modulus": 25000000.0,
+        "axial_stiffness": 238501.04361350538,
+        "bar_type": 2,
+        "material": "compliant_crease",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 0,
+        "j": 28,
+        "length0": 0.033256784938292906,
+        "area": 5.10594340401853e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 4378700.651695748,
+        "bar_type": 5,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 1,
+        "j": 28,
+        "length0": 0.033991127514818274,
+        "area": 5.10594340401853e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 4284103.427258347,
+        "bar_type": 5,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 2,
+        "j": 28,
+        "length0": 0.033256784938292906,
+        "area": 5.10594340401853e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 4378700.651695748,
+        "bar_type": 5,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 3,
+        "j": 28,
+        "length0": 0.03399061710659268,
+        "area": 5.10594340401853e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 4284167.758000614,
+        "bar_type": 5,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 4,
+        "j": 29,
+        "length0": 0.033991127514818274,
+        "area": 5.10594340401853e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 4284103.427258347,
+        "bar_type": 5,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 5,
+        "j": 29,
+        "length0": 0.033256784938292906,
+        "area": 5.10594340401853e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 4378700.651695748,
+        "bar_type": 5,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 6,
+        "j": 29,
+        "length0": 0.03399061710659268,
+        "area": 5.10594340401853e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 4284167.758000614,
+        "bar_type": 5,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 7,
+        "j": 29,
+        "length0": 0.033256784938292906,
+        "area": 5.10594340401853e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 4378700.651695748,
+        "bar_type": 5,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 8,
+        "j": 30,
+        "length0": 0.03399061710659268,
+        "area": 5.10594340401853e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 4284167.758000614,
+        "bar_type": 5,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 9,
+        "j": 30,
+        "length0": 0.033256784938292906,
+        "area": 5.10594340401853e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 4378700.651695748,
+        "bar_type": 5,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 10,
+        "j": 30,
+        "length0": 0.033991127514818274,
+        "area": 5.10594340401853e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 4284103.427258347,
+        "bar_type": 5,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 11,
+        "j": 30,
+        "length0": 0.033256784938292906,
+        "area": 5.10594340401853e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 4378700.651695748,
+        "bar_type": 5,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 12,
+        "j": 31,
+        "length0": 0.033256784938292906,
+        "area": 5.1059434040185304e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 4378700.651695749,
+        "bar_type": 5,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 13,
+        "j": 31,
+        "length0": 0.03399061710659268,
+        "area": 5.1059434040185304e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 4284167.758000615,
+        "bar_type": 5,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 14,
+        "j": 31,
+        "length0": 0.0332567849382929,
+        "area": 5.1059434040185304e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 4378700.65169575,
+        "bar_type": 5,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      },
+      {
+        "i": 15,
+        "j": 31,
+        "length0": 0.033991127514818274,
+        "area": 5.1059434040185304e-05,
+        "youngs_modulus": 2852000000.0,
+        "axial_stiffness": 4284103.427258348,
+        "bar_type": 5,
+        "material": "panel",
+        "source": {
+          "old_crease_index": 0,
+          "old_crease_id": null
+        }
+      }
+    ],
+    "springs": [
+      {
+        "bar_index": 1,
+        "edge": [
+          0,
+          1
+        ],
+        "ijkl": [
+          18,
+          0,
+          1,
+          28
+        ],
+        "rest_angle": 2.9949546556758047,
+        "stiffness": 0.049535908731043896,
+        "spring_type": "compliant_crease_bend",
+        "material": "panel",
+        "old_crease_index": 2,
+        "old_crease_id": "e_zf_02"
+      },
+      {
+        "bar_index": 2,
+        "edge": [
+          1,
+          2
+        ],
+        "ijkl": [
+          21,
+          1,
+          2,
+          28
+        ],
+        "rest_angle": 2.9949546556758047,
+        "stiffness": 0.049535908731043896,
+        "spring_type": "compliant_crease_bend",
+        "material": "panel",
+        "old_crease_index": 3,
+        "old_crease_id": "e_zf_03"
+      },
+      {
+        "bar_index": 4,
+        "edge": [
+          7,
+          4
+        ],
+        "ijkl": [
+          21,
+          7,
+          4,
+          29
+        ],
+        "rest_angle": 2.9949546556758047,
+        "stiffness": 0.049535908731043896,
+        "spring_type": "compliant_crease_bend",
+        "material": "panel",
+        "old_crease_index": 3,
+        "old_crease_id": "e_zf_03"
+      },
+      {
+        "bar_index": 5,
+        "edge": [
+          4,
+          5
+        ],
+        "ijkl": [
+          24,
+          4,
+          5,
+          29
+        ],
+        "rest_angle": 2.9949546556758047,
+        "stiffness": 0.049535908731043896,
+        "spring_type": "compliant_crease_bend",
+        "material": "panel",
+        "old_crease_index": 5,
+        "old_crease_id": "e_zf_05"
+      },
+      {
+        "bar_index": 10,
+        "edge": [
+          9,
+          10
+        ],
+        "ijkl": [
+          27,
+          9,
+          10,
+          30
+        ],
+        "rest_angle": 2.9949546556758047,
+        "stiffness": 0.049535908731043896,
+        "spring_type": "compliant_crease_bend",
+        "material": "panel",
+        "old_crease_index": 10,
+        "old_crease_id": "e_zf_10"
+      },
+      {
+        "bar_index": 11,
+        "edge": [
+          10,
+          11
+        ],
+        "ijkl": [
+          18,
+          10,
+          11,
+          30
+        ],
+        "rest_angle": 2.9949546556758047,
+        "stiffness": 0.049535908731043896,
+        "spring_type": "compliant_crease_bend",
+        "material": "panel",
+        "old_crease_index": 2,
+        "old_crease_id": "e_zf_02"
+      },
+      {
+        "bar_index": 12,
+        "edge": [
+          15,
+          12
+        ],
+        "ijkl": [
+          27,
+          15,
+          12,
+          31
+        ],
+        "rest_angle": 2.9949546556758038,
+        "stiffness": 0.049535908731043896,
+        "spring_type": "compliant_crease_bend",
+        "material": "panel",
+        "old_crease_index": 10,
+        "old_crease_id": "e_zf_10"
+      },
+      {
+        "bar_index": 15,
+        "edge": [
+          14,
+          15
+        ],
+        "ijkl": [
+          24,
+          14,
+          15,
+          31
+        ],
+        "rest_angle": 2.9949546556758047,
+        "stiffness": 0.049535908731043896,
+        "spring_type": "compliant_crease_bend",
+        "material": "panel",
+        "old_crease_index": 5,
+        "old_crease_id": "e_zf_05"
+      },
+      {
+        "bar_index": 17,
+        "edge": [
+          18,
+          0
+        ],
+        "ijkl": [
+          1,
+          18,
+          0,
+          16
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 0.09984056905115792,
+        "spring_type": "compliant_crease_bend",
+        "material": "compliant_crease",
+        "old_crease_index": 2,
+        "old_crease_id": "e_zf_02"
+      },
+      {
+        "bar_index": 18,
+        "edge": [
+          18,
+          1
+        ],
+        "ijkl": [
+          17,
+          18,
+          1,
+          0
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 0.09984020462302844,
+        "spring_type": "compliant_crease_bend",
+        "material": "compliant_crease",
+        "old_crease_index": 2,
+        "old_crease_id": "e_zf_02"
+      },
+      {
+        "bar_index": 20,
+        "edge": [
+          18,
+          16
+        ],
+        "ijkl": [
+          0,
+          18,
+          16,
+          11
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 0.02476795436279051,
+        "spring_type": "compliant_crease_bend",
+        "material": "compliant_crease",
+        "old_crease_index": 2,
+        "old_crease_id": "e_zf_02"
+      },
+      {
+        "bar_index": 21,
+        "edge": [
+          17,
+          18
+        ],
+        "ijkl": [
+          1,
+          17,
+          18,
+          10
+        ],
+        "rest_angle": 3.141592638688632,
+        "stiffness": 0.02476795436279051,
+        "spring_type": "compliant_crease_bend",
+        "material": "compliant_crease",
+        "old_crease_index": 2,
+        "old_crease_id": "e_zf_02"
+      },
+      {
+        "bar_index": 23,
+        "edge": [
+          18,
+          11
+        ],
+        "ijkl": [
+          16,
+          18,
+          11,
+          10
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 0.09984056905115792,
+        "spring_type": "compliant_crease_bend",
+        "material": "compliant_crease",
+        "old_crease_index": 2,
+        "old_crease_id": "e_zf_02"
+      },
+      {
+        "bar_index": 24,
+        "edge": [
+          10,
+          18
+        ],
+        "ijkl": [
+          17,
+          10,
+          18,
+          11
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 0.09984020462302844,
+        "spring_type": "compliant_crease_bend",
+        "material": "compliant_crease",
+        "old_crease_index": 2,
+        "old_crease_id": "e_zf_02"
+      },
+      {
+        "bar_index": 27,
+        "edge": [
+          21,
+          1
+        ],
+        "ijkl": [
+          2,
+          21,
+          1,
+          19
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 0.09984020462302844,
+        "spring_type": "compliant_crease_bend",
+        "material": "compliant_crease",
+        "old_crease_index": 3,
+        "old_crease_id": "e_zf_03"
+      },
+      {
+        "bar_index": 28,
+        "edge": [
+          21,
+          2
+        ],
+        "ijkl": [
+          20,
+          21,
+          2,
+          1
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 0.09984056905115792,
+        "spring_type": "compliant_crease_bend",
+        "material": "compliant_crease",
+        "old_crease_index": 3,
+        "old_crease_id": "e_zf_03"
+      },
+      {
+        "bar_index": 30,
+        "edge": [
+          21,
+          19
+        ],
+        "ijkl": [
+          1,
+          21,
+          19,
+          4
+        ],
+        "rest_angle": 3.141592638688632,
+        "stiffness": 0.02476795436279051,
+        "spring_type": "compliant_crease_bend",
+        "material": "compliant_crease",
+        "old_crease_index": 3,
+        "old_crease_id": "e_zf_03"
+      },
+      {
+        "bar_index": 31,
+        "edge": [
+          20,
+          21
+        ],
+        "ijkl": [
+          2,
+          20,
+          21,
+          7
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 0.02476795436279051,
+        "spring_type": "compliant_crease_bend",
+        "material": "compliant_crease",
+        "old_crease_index": 3,
+        "old_crease_id": "e_zf_03"
+      },
+      {
+        "bar_index": 33,
+        "edge": [
+          21,
+          4
+        ],
+        "ijkl": [
+          19,
+          21,
+          4,
+          7
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 0.09984020462302844,
+        "spring_type": "compliant_crease_bend",
+        "material": "compliant_crease",
+        "old_crease_index": 3,
+        "old_crease_id": "e_zf_03"
+      },
+      {
+        "bar_index": 34,
+        "edge": [
+          7,
+          21
+        ],
+        "ijkl": [
+          20,
+          7,
+          21,
+          4
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 0.09984056905115792,
+        "spring_type": "compliant_crease_bend",
+        "material": "compliant_crease",
+        "old_crease_index": 3,
+        "old_crease_id": "e_zf_03"
+      },
+      {
+        "bar_index": 37,
+        "edge": [
+          24,
+          4
+        ],
+        "ijkl": [
+          5,
+          24,
+          4,
+          22
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 0.09984020462302844,
+        "spring_type": "compliant_crease_bend",
+        "material": "compliant_crease",
+        "old_crease_index": 5,
+        "old_crease_id": "e_zf_05"
+      },
+      {
+        "bar_index": 38,
+        "edge": [
+          24,
+          5
+        ],
+        "ijkl": [
+          23,
+          24,
+          5,
+          4
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 0.09984056905115792,
+        "spring_type": "compliant_crease_bend",
+        "material": "compliant_crease",
+        "old_crease_index": 5,
+        "old_crease_id": "e_zf_05"
+      },
+      {
+        "bar_index": 40,
+        "edge": [
+          24,
+          22
+        ],
+        "ijkl": [
+          4,
+          24,
+          22,
+          15
+        ],
+        "rest_angle": 3.141592638688632,
+        "stiffness": 0.02476795436279051,
+        "spring_type": "compliant_crease_bend",
+        "material": "compliant_crease",
+        "old_crease_index": 5,
+        "old_crease_id": "e_zf_05"
+      },
+      {
+        "bar_index": 41,
+        "edge": [
+          23,
+          24
+        ],
+        "ijkl": [
+          5,
+          23,
+          24,
+          14
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 0.02476795436279051,
+        "spring_type": "compliant_crease_bend",
+        "material": "compliant_crease",
+        "old_crease_index": 5,
+        "old_crease_id": "e_zf_05"
+      },
+      {
+        "bar_index": 43,
+        "edge": [
+          24,
+          15
+        ],
+        "ijkl": [
+          22,
+          24,
+          15,
+          14
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 0.09984020462302844,
+        "spring_type": "compliant_crease_bend",
+        "material": "compliant_crease",
+        "old_crease_index": 5,
+        "old_crease_id": "e_zf_05"
+      },
+      {
+        "bar_index": 44,
+        "edge": [
+          14,
+          24
+        ],
+        "ijkl": [
+          23,
+          14,
+          24,
+          15
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 0.09984056905115792,
+        "spring_type": "compliant_crease_bend",
+        "material": "compliant_crease",
+        "old_crease_index": 5,
+        "old_crease_id": "e_zf_05"
+      },
+      {
+        "bar_index": 47,
+        "edge": [
+          27,
+          9
+        ],
+        "ijkl": [
+          10,
+          27,
+          9,
+          25
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 0.09984056905115792,
+        "spring_type": "compliant_crease_bend",
+        "material": "compliant_crease",
+        "old_crease_index": 10,
+        "old_crease_id": "e_zf_10"
+      },
+      {
+        "bar_index": 48,
+        "edge": [
+          27,
+          10
+        ],
+        "ijkl": [
+          26,
+          27,
+          10,
+          9
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 0.09984020462302844,
+        "spring_type": "compliant_crease_bend",
+        "material": "compliant_crease",
+        "old_crease_index": 10,
+        "old_crease_id": "e_zf_10"
+      },
+      {
+        "bar_index": 50,
+        "edge": [
+          27,
+          25
+        ],
+        "ijkl": [
+          9,
+          27,
+          25,
+          12
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 0.02476795436279051,
+        "spring_type": "compliant_crease_bend",
+        "material": "compliant_crease",
+        "old_crease_index": 10,
+        "old_crease_id": "e_zf_10"
+      },
+      {
+        "bar_index": 51,
+        "edge": [
+          26,
+          27
+        ],
+        "ijkl": [
+          10,
+          26,
+          27,
+          15
+        ],
+        "rest_angle": 3.141592638688632,
+        "stiffness": 0.02476795436279051,
+        "spring_type": "compliant_crease_bend",
+        "material": "compliant_crease",
+        "old_crease_index": 10,
+        "old_crease_id": "e_zf_10"
+      },
+      {
+        "bar_index": 53,
+        "edge": [
+          27,
+          12
+        ],
+        "ijkl": [
+          25,
+          27,
+          12,
+          15
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 0.09984056905115792,
+        "spring_type": "compliant_crease_bend",
+        "material": "compliant_crease",
+        "old_crease_index": 10,
+        "old_crease_id": "e_zf_10"
+      },
+      {
+        "bar_index": 54,
+        "edge": [
+          15,
+          27
+        ],
+        "ijkl": [
+          26,
+          15,
+          27,
+          12
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 0.09984020462302844,
+        "spring_type": "compliant_crease_bend",
+        "material": "compliant_crease",
+        "old_crease_index": 10,
+        "old_crease_id": "e_zf_10"
+      },
+      {
+        "bar_index": 56,
+        "edge": [
+          0,
+          28
+        ],
+        "ijkl": [
+          1,
+          0,
+          28,
+          3
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 14.027017189686571,
+        "spring_type": "panel_bend",
+        "material": "panel",
+        "old_crease_index": 0,
+        "old_crease_id": null
+      },
+      {
+        "bar_index": 57,
+        "edge": [
+          1,
+          28
+        ],
+        "ijkl": [
+          2,
+          1,
+          28,
+          0
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 14.336747548864484,
+        "spring_type": "panel_bend",
+        "material": "panel",
+        "old_crease_index": 0,
+        "old_crease_id": null
+      },
+      {
+        "bar_index": 58,
+        "edge": [
+          2,
+          28
+        ],
+        "ijkl": [
+          3,
+          2,
+          28,
+          1
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 14.027017189686571,
+        "spring_type": "panel_bend",
+        "material": "panel",
+        "old_crease_index": 0,
+        "old_crease_id": null
+      },
+      {
+        "bar_index": 59,
+        "edge": [
+          3,
+          28
+        ],
+        "ijkl": [
+          0,
+          3,
+          28,
+          2
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 14.33653226933679,
+        "spring_type": "panel_bend",
+        "material": "panel",
+        "old_crease_index": 0,
+        "old_crease_id": null
+      },
+      {
+        "bar_index": 60,
+        "edge": [
+          4,
+          29
+        ],
+        "ijkl": [
+          5,
+          4,
+          29,
+          7
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 14.336747548864484,
+        "spring_type": "panel_bend",
+        "material": "panel",
+        "old_crease_index": 0,
+        "old_crease_id": null
+      },
+      {
+        "bar_index": 61,
+        "edge": [
+          5,
+          29
+        ],
+        "ijkl": [
+          6,
+          5,
+          29,
+          4
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 14.027017189686571,
+        "spring_type": "panel_bend",
+        "material": "panel",
+        "old_crease_index": 0,
+        "old_crease_id": null
+      },
+      {
+        "bar_index": 62,
+        "edge": [
+          6,
+          29
+        ],
+        "ijkl": [
+          7,
+          6,
+          29,
+          5
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 14.33653226933679,
+        "spring_type": "panel_bend",
+        "material": "panel",
+        "old_crease_index": 0,
+        "old_crease_id": null
+      },
+      {
+        "bar_index": 63,
+        "edge": [
+          7,
+          29
+        ],
+        "ijkl": [
+          4,
+          7,
+          29,
+          6
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 14.027017189686571,
+        "spring_type": "panel_bend",
+        "material": "panel",
+        "old_crease_index": 0,
+        "old_crease_id": null
+      },
+      {
+        "bar_index": 64,
+        "edge": [
+          8,
+          30
+        ],
+        "ijkl": [
+          9,
+          8,
+          30,
+          11
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 14.33653226933679,
+        "spring_type": "panel_bend",
+        "material": "panel",
+        "old_crease_index": 0,
+        "old_crease_id": null
+      },
+      {
+        "bar_index": 65,
+        "edge": [
+          9,
+          30
+        ],
+        "ijkl": [
+          10,
+          9,
+          30,
+          8
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 14.027017189686571,
+        "spring_type": "panel_bend",
+        "material": "panel",
+        "old_crease_index": 0,
+        "old_crease_id": null
+      },
+      {
+        "bar_index": 66,
+        "edge": [
+          10,
+          30
+        ],
+        "ijkl": [
+          11,
+          10,
+          30,
+          9
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 14.336747548864484,
+        "spring_type": "panel_bend",
+        "material": "panel",
+        "old_crease_index": 0,
+        "old_crease_id": null
+      },
+      {
+        "bar_index": 67,
+        "edge": [
+          11,
+          30
+        ],
+        "ijkl": [
+          8,
+          11,
+          30,
+          10
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 14.027017189686571,
+        "spring_type": "panel_bend",
+        "material": "panel",
+        "old_crease_index": 0,
+        "old_crease_id": null
+      },
+      {
+        "bar_index": 68,
+        "edge": [
+          12,
+          31
+        ],
+        "ijkl": [
+          13,
+          12,
+          31,
+          15
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 14.027017189686571,
+        "spring_type": "panel_bend",
+        "material": "panel",
+        "old_crease_index": 0,
+        "old_crease_id": null
+      },
+      {
+        "bar_index": 69,
+        "edge": [
+          13,
+          31
+        ],
+        "ijkl": [
+          14,
+          13,
+          31,
+          12
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 14.33653226933679,
+        "spring_type": "panel_bend",
+        "material": "panel",
+        "old_crease_index": 0,
+        "old_crease_id": null
+      },
+      {
+        "bar_index": 70,
+        "edge": [
+          14,
+          31
+        ],
+        "ijkl": [
+          15,
+          14,
+          31,
+          13
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 14.027017189686568,
+        "spring_type": "panel_bend",
+        "material": "panel",
+        "old_crease_index": 0,
+        "old_crease_id": null
+      },
+      {
+        "bar_index": 71,
+        "edge": [
+          15,
+          31
+        ],
+        "ijkl": [
+          12,
+          15,
+          31,
+          14
+        ],
+        "rest_angle": 3.141592653589793,
+        "stiffness": 14.336747548864484,
+        "spring_type": "panel_bend",
+        "material": "panel",
+        "old_crease_index": 0,
+        "old_crease_id": null
+      }
+    ],
+    "triangles": [
+      [
+        18,
+        16,
+        0
+      ],
+      [
+        11,
+        16,
+        18
+      ],
+      [
+        11,
+        18,
+        10
+      ],
+      [
+        10,
+        17,
+        18
+      ],
+      [
+        1,
+        18,
+        17
+      ],
+      [
+        1,
+        18,
+        0
+      ],
+      [
+        21,
+        19,
+        1
+      ],
+      [
+        4,
+        19,
+        21
+      ],
+      [
+        4,
+        21,
+        7
+      ],
+      [
+        7,
+        20,
+        21
+      ],
+      [
+        2,
+        21,
+        20
+      ],
+      [
+        2,
+        21,
+        1
+      ],
+      [
+        24,
+        22,
+        4
+      ],
+      [
+        15,
+        22,
+        24
+      ],
+      [
+        15,
+        24,
+        14
+      ],
+      [
+        14,
+        23,
+        24
+      ],
+      [
+        5,
+        24,
+        23
+      ],
+      [
+        5,
+        24,
+        4
+      ],
+      [
+        27,
+        25,
+        9
+      ],
+      [
+        12,
+        25,
+        27
+      ],
+      [
+        12,
+        27,
+        15
+      ],
+      [
+        15,
+        26,
+        27
+      ],
+      [
+        10,
+        27,
+        26
+      ],
+      [
+        10,
+        27,
+        9
+      ],
+      [
+        28,
+        0,
+        1
+      ],
+      [
+        28,
+        1,
+        2
+      ],
+      [
+        28,
+        2,
+        3
+      ],
+      [
+        28,
+        0,
+        3
+      ],
+      [
+        29,
+        4,
+        5
+      ],
+      [
+        29,
+        5,
+        6
+      ],
+      [
+        29,
+        6,
+        7
+      ],
+      [
+        29,
+        4,
+        7
+      ],
+      [
+        30,
+        8,
+        9
+      ],
+      [
+        30,
+        9,
+        10
+      ],
+      [
+        30,
+        10,
+        11
+      ],
+      [
+        30,
+        8,
+        11
+      ],
+      [
+        31,
+        12,
+        13
+      ],
+      [
+        31,
+        13,
+        14
+      ],
+      [
+        31,
+        14,
+        15
+      ],
+      [
+        31,
+        12,
+        15
+      ]
+    ],
+    "old_pattern": {
+      "source_units": "m",
+      "compile_units": "m",
+      "node_count": 9,
+      "panel_count": 4,
+      "old_creases": [
+        {
+          "index": 1,
+          "id": "e_zf_01",
+          "old_nodes": [
+            1,
+            8
+          ],
+          "old_node_ids": [
+            "v_zf_02",
+            "v_zf_09"
+          ],
+          "type_count": 1,
+          "representation": "zero_width_or_boundary",
+          "width": 0.0,
+          "thickness": 0.0,
+          "refs": [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "index": 2,
+          "id": "e_zf_02",
+          "old_nodes": [
+            0,
+            1
+          ],
+          "old_node_ids": [
+            "v_zf_01",
+            "v_zf_02"
+          ],
+          "type_count": 2,
+          "representation": "compliant",
+          "width": 0.006,
+          "thickness": 0.001,
+          "refs": [
+            1,
+            11,
+            17,
+            18,
+            20,
+            21,
+            23,
+            24
+          ]
+        },
+        {
+          "index": 3,
+          "id": "e_zf_03",
+          "old_nodes": [
+            0,
+            4
+          ],
+          "old_node_ids": [
+            "v_zf_01",
+            "v_zf_05"
+          ],
+          "type_count": 2,
+          "representation": "compliant",
+          "width": 0.006,
+          "thickness": 0.001,
+          "refs": [
+            2,
+            4,
+            27,
+            28,
+            30,
+            31,
+            33,
+            34
+          ]
+        },
+        {
+          "index": 4,
+          "id": "e_zf_04",
+          "old_nodes": [
+            4,
+            8
+          ],
+          "old_node_ids": [
+            "v_zf_05",
+            "v_zf_09"
+          ],
+          "type_count": 1,
+          "representation": "zero_width_or_boundary",
+          "width": 0.0,
+          "thickness": 0.0,
+          "refs": [
+            3,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "index": 5,
+          "id": "e_zf_05",
+          "old_nodes": [
+            0,
+            3
+          ],
+          "old_node_ids": [
+            "v_zf_01",
+            "v_zf_04"
+          ],
+          "type_count": 2,
+          "representation": "compliant",
+          "width": 0.006,
+          "thickness": 0.001,
+          "refs": [
+            5,
+            15,
+            37,
+            38,
+            40,
+            41,
+            43,
+            44
+          ]
+        },
+        {
+          "index": 6,
+          "id": "e_zf_06",
+          "old_nodes": [
+            3,
+            7
+          ],
+          "old_node_ids": [
+            "v_zf_04",
+            "v_zf_08"
+          ],
+          "type_count": 1,
+          "representation": "zero_width_or_boundary",
+          "width": 0.0,
+          "thickness": 0.0,
+          "refs": [
+            6,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "index": 7,
+          "id": "e_zf_07",
+          "old_nodes": [
+            4,
+            7
+          ],
+          "old_node_ids": [
+            "v_zf_05",
+            "v_zf_08"
+          ],
+          "type_count": 1,
+          "representation": "zero_width_or_boundary",
+          "width": 0.0,
+          "thickness": 0.0,
+          "refs": [
+            7,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "index": 8,
+          "id": "e_zf_08",
+          "old_nodes": [
+            1,
+            5
+          ],
+          "old_node_ids": [
+            "v_zf_02",
+            "v_zf_06"
+          ],
+          "type_count": 1,
+          "representation": "zero_width_or_boundary",
+          "width": 0.0,
+          "thickness": 0.0,
+          "refs": [
+            8,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "index": 9,
+          "id": "e_zf_09",
+          "old_nodes": [
+            2,
+            5
+          ],
+          "old_node_ids": [
+            "v_zf_03",
+            "v_zf_06"
+          ],
+          "type_count": 1,
+          "representation": "zero_width_or_boundary",
+          "width": 0.0,
+          "thickness": 0.0,
+          "refs": [
+            9,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "index": 10,
+          "id": "e_zf_10",
+          "old_nodes": [
+            0,
+            2
+          ],
+          "old_node_ids": [
+            "v_zf_01",
+            "v_zf_03"
+          ],
+          "type_count": 2,
+          "representation": "compliant",
+          "width": 0.006,
+          "thickness": 0.001,
+          "refs": [
+            10,
+            12,
+            47,
+            48,
+            50,
+            51,
+            53,
+            54
+          ]
+        },
+        {
+          "index": 11,
+          "id": "e_zf_11",
+          "old_nodes": [
+            2,
+            6
+          ],
+          "old_node_ids": [
+            "v_zf_03",
+            "v_zf_07"
+          ],
+          "type_count": 1,
+          "representation": "zero_width_or_boundary",
+          "width": 0.0,
+          "thickness": 0.0,
+          "refs": [
+            13,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "index": 12,
+          "id": "e_zf_12",
+          "old_nodes": [
+            3,
+            6
+          ],
+          "old_node_ids": [
+            "v_zf_04",
+            "v_zf_07"
+          ],
+          "type_count": 1,
+          "representation": "zero_width_or_boundary",
+          "width": 0.0,
+          "thickness": 0.0,
+          "refs": [
+            14,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    "counts": {
+      "old_node_count": 9,
+      "old_panel_count": 4,
+      "old_crease_count": 12,
+      "new_node_count": 32,
+      "new_panel_count": 40,
+      "bar_count": 72,
+      "rot_spring_count": 48,
+      "bar_type_counts": {
+        "1": 16,
+        "2": 16,
+        "3": 16,
+        "4": 8,
+        "5": 16
+      },
+      "active_old_crease_indices": [
+        2,
+        3,
+        5,
+        10
+      ],
+      "active_edge_ids": [
+        "e_zf_02",
+        "e_zf_03",
+        "e_zf_05",
+        "e_zf_10"
+      ]
+    },
+    "rest_energy": {
+      "bar_panel": 0.0,
+      "bar_crease": 0.0,
+      "spring_panel": 0.0,
+      "spring_crease": 0.0,
+      "total": 0.0,
+      "max_bar_strain": 0.0,
+      "rms_bar_strain": 0.0
+    }
+  },
+  "fallback_representation": {
+    "representation": "zero_width",
+    "model_ref": "model",
+    "generation": {
+      "route": "export_playground_payload(..., crease_representation='zero_width')",
+      "same_typed_design": true,
+      "params": {
+        "axial": 1000000.0,
+        "crease": 1.0,
+        "facet": 1.0,
+        "fold_angle_scale": 1.0,
+        "hinge_rest": "embedding"
+      }
+    },
+    "reason": "The compliant positive-control model expands to 32 nodes, 72 bars, and 48 rotational springs; zero-width model is bundled as the simple fallback for Phase 2 worker/UI.",
+    "phase2_ui_contract": "QM may expose Crease: compliant/simple and switch to model when compliant step time exceeds budget."
+  }
+}

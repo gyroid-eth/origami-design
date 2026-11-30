@@ -1,0 +1,320 @@
+{
+  "schema": 2,
+  "claim": "headless-capable state recipes plus explicit exclusions; not all OPERATIONS recipes",
+  "recipeCoverage": {
+    "0.2-saved-state-reload": [
+      "saved_state_reload"
+    ],
+    "0.3-image-import-headless-load": [
+      "image_import"
+    ],
+    "2-miura-clean-flat-fold": [
+      "miura_fold_085",
+      "miura_fold_095"
+    ],
+    "3-fold-weld-close": [
+      "weld_closed"
+    ],
+    "4-kresling-snap": [
+      "snap_push",
+      "snap_release"
+    ],
+    "5-drive-edge": [
+      "drive_edge"
+    ],
+    "5.7-stiffness-sheet-imported": [
+      "stiffness_sheet",
+      "stiffness_imported"
+    ]
+  },
+  "recipeExclusions": {
+    "0-describe": "non-physical manifest; test_twin_parity audits method coverage and drift",
+    "0.1-recorder": "browser MediaRecorder/twin I/O; test_twin_parity owns its smoke contract",
+    "5.5-gaze-highlight": "browser-only overlay; test_twin_parity owns selection/highlight semantics",
+    "5.5.1-5.5.2-analyze": "analyze-server/browser orchestration; test_twin_parity owns option forwarding and scrub",
+    "5.8-tab-id-ping": "twin transport metadata with no headless worker state",
+    "6-preset-catalog": "manifest enumeration is audited by describe/parity; per-preset physics is not claimed"
+  },
+  "snapshots": {
+    "saved_state_reload": {
+      "params": {
+        "rows": 3,
+        "cols": 3,
+        "a": 1,
+        "b": 1.2,
+        "angleDeg": 60,
+        "foldPercent": 1,
+        "foldDepth": 1,
+        "restAngleDeg": 133.5,
+        "axialStiffness": 40,
+        "creaseStiffness": 0.9,
+        "facetStiffness": 3,
+        "discretization": "single",
+        "iterationsPerStep": 1,
+        "foldProgress": 1,
+        "restDepth": 1,
+        "modelSource": "json",
+        "modelName": "seam_cylinder_2x6",
+        "defaultProgress": 1,
+        "restAngleScale": 1
+      },
+      "energy": 1.574434922148484,
+      "maxFaceStrain": 16.84923807784115,
+      "maxBarStrainPct": 5.23074238444944,
+      "branchId": "-0+-0-0-0-0--+----",
+      "converged": true
+    },
+    "image_import": {
+      "params": {
+        "rows": 3,
+        "cols": 3,
+        "a": 1,
+        "b": 1.2,
+        "angleDeg": 60,
+        "foldPercent": 0,
+        "foldDepth": 0,
+        "restAngleDeg": 133.5,
+        "axialStiffness": 100,
+        "creaseStiffness": 0.7,
+        "facetStiffness": 0.3,
+        "discretization": "single",
+        "iterationsPerStep": 8,
+        "foldProgress": 0,
+        "restDepth": 0,
+        "modelSource": "json",
+        "modelName": "characterization_img",
+        "defaultProgress": 0,
+        "restAngleScale": 0
+      },
+      "energy": 5.492272201794322e-28,
+      "maxFaceStrain": 0,
+      "maxBarStrainPct": 1.9324214876108002e-14,
+      "branchId": "0000",
+      "converged": true
+    },
+    "miura_fold_085": {
+      "params": {
+        "rows": 6,
+        "cols": 6,
+        "a": 1,
+        "b": 1.2,
+        "angleDeg": 60,
+        "foldPercent": 0.85,
+        "foldDepth": 0.85,
+        "restAngleDeg": 151.29999999999998,
+        "axialStiffness": 30,
+        "creaseStiffness": 0.9,
+        "facetStiffness": 0.9,
+        "discretization": "single",
+        "iterationsPerStep": 30,
+        "foldProgress": 0.85,
+        "restDepth": 0.85,
+        "modelSource": "sheet",
+        "modelName": "parametric_miura_live",
+        "defaultProgress": 0.85,
+        "restAngleScale": 0.85
+      },
+      "energy": 0.006848486240782322,
+      "maxFaceStrain": 0.7223332460717751,
+      "maxBarStrainPct": 0.6242521555640056,
+      "branchId": "+--++-++--+-++--++--+-+-++--++--+-++--++--+-+--+--++--+-+-+-",
+      "converged": true
+    },
+    "miura_fold_095": {
+      "params": {
+        "rows": 6,
+        "cols": 6,
+        "a": 1,
+        "b": 1.2,
+        "angleDeg": 60,
+        "foldPercent": 0.95,
+        "foldDepth": 0.95,
+        "restAngleDeg": 169.1,
+        "axialStiffness": 30,
+        "creaseStiffness": 0.9,
+        "facetStiffness": 0.9,
+        "discretization": "single",
+        "iterationsPerStep": 30,
+        "foldProgress": 0.95,
+        "restDepth": 0.95,
+        "modelSource": "sheet",
+        "modelName": "parametric_miura_live",
+        "defaultProgress": 0.95,
+        "restAngleScale": 0.95
+      },
+      "energy": 0.0002527339524179219,
+      "maxFaceStrain": 0.11905545183552294,
+      "maxBarStrainPct": 0.10156966267372465,
+      "branchId": "+--++--+--+-++---+-++-+--++--+--+-+++--+-++-++-++--++-+-+-+-",
+      "converged": true
+    },
+    "weld_closed": {
+      "params": {
+        "rows": 3,
+        "cols": 3,
+        "a": 1,
+        "b": 1.2,
+        "angleDeg": 60,
+        "foldPercent": 1,
+        "foldDepth": 1,
+        "restAngleDeg": 133.5,
+        "axialStiffness": 40,
+        "creaseStiffness": 0.9,
+        "facetStiffness": 3,
+        "discretization": "single",
+        "iterationsPerStep": 24,
+        "foldProgress": 1,
+        "restDepth": 1,
+        "modelSource": "json",
+        "modelName": "seam_cylinder_2x6",
+        "defaultProgress": 1,
+        "restAngleScale": 1
+      },
+      "energy": 2.154587497117065,
+      "maxFaceStrain": 26.336572144028274,
+      "maxBarStrainPct": 6.192654365773994,
+      "branchId": "--+-0---0-0--+----",
+      "converged": true
+    },
+    "snap_push": {
+      "params": {
+        "rows": 3,
+        "cols": 3,
+        "a": 1,
+        "b": 1.2,
+        "angleDeg": 60,
+        "foldPercent": 1,
+        "foldDepth": 1,
+        "restAngleDeg": 133.5,
+        "axialStiffness": 1000000,
+        "creaseStiffness": 1,
+        "facetStiffness": 1,
+        "discretization": "single",
+        "iterationsPerStep": 24,
+        "foldProgress": 1,
+        "restDepth": 1,
+        "modelSource": "json",
+        "modelName": "kresling",
+        "defaultProgress": 1,
+        "restAngleScale": 1
+      },
+      "energy": 132513.59532632754,
+      "maxFaceStrain": 84.92128647978271,
+      "maxBarStrainPct": 2.709719855587896,
+      "branchId": "--+-+-+-+-+-",
+      "converged": true
+    },
+    "snap_release": {
+      "params": {
+        "rows": 3,
+        "cols": 3,
+        "a": 1,
+        "b": 1.2,
+        "angleDeg": 60,
+        "foldPercent": 1,
+        "foldDepth": 1,
+        "restAngleDeg": 133.5,
+        "axialStiffness": 1000000,
+        "creaseStiffness": 1,
+        "facetStiffness": 1,
+        "discretization": "single",
+        "iterationsPerStep": 24,
+        "foldProgress": 1,
+        "restDepth": 1,
+        "modelSource": "json",
+        "modelName": "kresling",
+        "defaultProgress": 1,
+        "restAngleScale": 1
+      },
+      "energy": 793.4998735059066,
+      "maxFaceStrain": 116.38237777380182,
+      "maxBarStrainPct": 0.002612226601867132,
+      "branchId": "--+-+-+-+-+-",
+      "converged": true
+    },
+    "drive_edge": {
+      "params": {
+        "rows": 3,
+        "cols": 3,
+        "a": 1,
+        "b": 1.2,
+        "angleDeg": 60,
+        "foldPercent": 0.3,
+        "foldDepth": 0.3,
+        "restAngleDeg": 53.4,
+        "axialStiffness": 30,
+        "creaseStiffness": 0.9,
+        "facetStiffness": 0.9,
+        "discretization": "single",
+        "iterationsPerStep": 24,
+        "foldProgress": 0.3,
+        "restDepth": 0.3,
+        "modelSource": "sheet",
+        "modelName": "parametric_miura_live",
+        "defaultProgress": 0.3,
+        "restAngleScale": 0.3
+      },
+      "energy": 3.522515584712056,
+      "maxFaceStrain": 81.44922657011699,
+      "maxBarStrainPct": 4.495535146970124,
+      "branchId": "++---++-+++-",
+      "converged": true
+    },
+    "stiffness_sheet": {
+      "params": {
+        "rows": 3,
+        "cols": 3,
+        "a": 1,
+        "b": 1.2,
+        "angleDeg": 60,
+        "foldPercent": 0.45,
+        "foldDepth": 0.45,
+        "restAngleDeg": 80.10000000000001,
+        "axialStiffness": 1000,
+        "creaseStiffness": 0.9,
+        "facetStiffness": 0.3,
+        "discretization": "single",
+        "iterationsPerStep": 24,
+        "foldProgress": 0.45,
+        "restDepth": 0.45,
+        "modelSource": "sheet",
+        "modelName": "parametric_miura_live",
+        "defaultProgress": 0.45,
+        "restAngleScale": 0.45
+      },
+      "energy": 7.881660092370946e-11,
+      "maxFaceStrain": 0.0005580605047570925,
+      "maxBarStrainPct": 0.00004027387773792722,
+      "branchId": "--++--++-+-+",
+      "converged": true
+    },
+    "stiffness_imported": {
+      "params": {
+        "rows": 3,
+        "cols": 3,
+        "a": 1,
+        "b": 1.2,
+        "angleDeg": 60,
+        "foldPercent": 1,
+        "foldDepth": 1,
+        "restAngleDeg": 133.5,
+        "axialStiffness": 40,
+        "creaseStiffness": 0.9,
+        "facetStiffness": 3,
+        "discretization": "single",
+        "iterationsPerStep": 24,
+        "foldProgress": 1,
+        "restDepth": 1,
+        "modelSource": "json",
+        "modelName": "seam_cylinder_2x6",
+        "defaultProgress": 1,
+        "restAngleScale": 1
+      },
+      "energy": 2.1545874971164207,
+      "maxFaceStrain": 26.33657214611024,
+      "maxBarStrainPct": 6.192653725664857,
+      "branchId": "--+-0---0-0--+----",
+      "converged": true
+    }
+  }
+}

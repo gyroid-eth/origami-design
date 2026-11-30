@@ -1,0 +1,1547 @@
+{
+  "schema": "origami_design_playground_v1",
+  "schema_version": 1,
+  "name": "kresling_foldweld",
+  "description": "Kresling n=6 fold-then-weld v3 loadable model. Flat development (14 unwelded nodes; column seam ends 120mm apart) folds isometrically to the validated bistable cylinder (rest3d), then welds the single 2-edge column seam e_column_0<->e_column_6. Bar lengths are preserved dev<->rest3d (isometric fold), so no non-equal-length bar rebuild is required; consistent-rest comes from rest3d realised dihedrals.",
+  "generator": "scripts/make_kresling_foldweld.mjs",
+  "default_progress": 0,
+  "provenance": {
+    "source_model": "webdemo/data/playground_kresling.json",
+    "source_run": "runs/tmp_ff_kresling_20260612-1507",
+    "geometry": {
+      "n": 6,
+      "radius_mm": 20,
+      "alpha_deg": 60,
+      "phi0_deg": 80,
+      "h0_mm": 35,
+      "phi1_deg": 160,
+      "h1_analytic_mm": 18.284620894011695,
+      "h1_relaxed_mm": 18.290067428638203,
+      "phi1_rule": "phi1 = 240 - phi0 for this n=6 parameterization"
+    },
+    "fold_isometry": "max rel edge-length delta dev<->rest3d = 0.000% (rigid triangle fold)"
+  },
+  "units": {
+    "length": "mm",
+    "model_hinge_rest_angle": "radians",
+    "edges_target_fold_angle": "degrees"
+  },
+  "stiffness": {
+    "axial": 30,
+    "crease": 0.8,
+    "facet": 0.8,
+    "fold_angle_scale": 1,
+    "hinge_rest": "embedding"
+  },
+  "topology": {
+    "euler_characteristic": 1,
+    "original_nodes": 14,
+    "canonical_nodes": 14,
+    "weld_pair_count": 0,
+    "max_preweld_gap": 0
+  },
+  "x_folded_embedding": [
+    [
+      20,
+      0,
+      0
+    ],
+    [
+      10.000000000000002,
+      17.32050807568877,
+      0
+    ],
+    [
+      -9.999999999999996,
+      17.320508075688775,
+      0
+    ],
+    [
+      -20,
+      2.4492935982947065e-15,
+      0
+    ],
+    [
+      -10.000000000000009,
+      -17.320508075688767,
+      0
+    ],
+    [
+      10.000000000000002,
+      -17.32050807568877,
+      0
+    ],
+    [
+      20,
+      0,
+      0
+    ],
+    [
+      3.4729635533386083,
+      19.69615506024416,
+      35
+    ],
+    [
+      -15.320888862379558,
+      12.85575219373079,
+      35
+    ],
+    [
+      -18.79385241571817,
+      -6.840402866513364,
+      35
+    ],
+    [
+      -3.4729635533386065,
+      -19.69615506024416,
+      35
+    ],
+    [
+      15.320888862379556,
+      -12.855752193730792,
+      35
+    ],
+    [
+      18.793852415718167,
+      6.8404028665133785,
+      35
+    ],
+    [
+      3.4729635533386083,
+      19.69615506024416,
+      35
+    ]
+  ],
+  "x_flat_development": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      19.999999999999996,
+      0,
+      0
+    ],
+    [
+      39.99999999999999,
+      0,
+      0
+    ],
+    [
+      59.999999999999986,
+      0,
+      0
+    ],
+    [
+      79.99999999999999,
+      0,
+      0
+    ],
+    [
+      99.99999999999999,
+      0,
+      0
+    ],
+    [
+      119.99999999999997,
+      0,
+      0
+    ],
+    [
+      25.32088886237957,
+      35.28362290192828,
+      0
+    ],
+    [
+      45.32088886237956,
+      35.28362290192828,
+      0
+    ],
+    [
+      65.32088886237956,
+      35.28362290192828,
+      0
+    ],
+    [
+      85.32088886237955,
+      35.28362290192828,
+      0
+    ],
+    [
+      105.32088886237955,
+      35.28362290192828,
+      0
+    ],
+    [
+      125.32088886237955,
+      35.28362290192828,
+      0
+    ],
+    [
+      145.32088886237955,
+      35.28362290192828,
+      0
+    ]
+  ],
+  "faces_vertices": [
+    [
+      0,
+      1,
+      7
+    ],
+    [
+      1,
+      8,
+      7
+    ],
+    [
+      1,
+      2,
+      8
+    ],
+    [
+      2,
+      9,
+      8
+    ],
+    [
+      2,
+      3,
+      9
+    ],
+    [
+      3,
+      10,
+      9
+    ],
+    [
+      3,
+      4,
+      10
+    ],
+    [
+      4,
+      11,
+      10
+    ],
+    [
+      4,
+      5,
+      11
+    ],
+    [
+      5,
+      12,
+      11
+    ],
+    [
+      5,
+      6,
+      12
+    ],
+    [
+      6,
+      13,
+      12
+    ]
+  ],
+  "model": {
+    "node_count": 14,
+    "positions0": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        19.999999999999996,
+        0,
+        0
+      ],
+      [
+        39.99999999999999,
+        0,
+        0
+      ],
+      [
+        59.999999999999986,
+        0,
+        0
+      ],
+      [
+        79.99999999999999,
+        0,
+        0
+      ],
+      [
+        99.99999999999999,
+        0,
+        0
+      ],
+      [
+        119.99999999999997,
+        0,
+        0
+      ],
+      [
+        25.32088886237957,
+        35.28362290192828,
+        0
+      ],
+      [
+        45.32088886237956,
+        35.28362290192828,
+        0
+      ],
+      [
+        65.32088886237956,
+        35.28362290192828,
+        0
+      ],
+      [
+        85.32088886237955,
+        35.28362290192828,
+        0
+      ],
+      [
+        105.32088886237955,
+        35.28362290192828,
+        0
+      ],
+      [
+        125.32088886237955,
+        35.28362290192828,
+        0
+      ],
+      [
+        145.32088886237955,
+        35.28362290192828,
+        0
+      ]
+    ],
+    "original_positions": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        19.999999999999996,
+        0,
+        0
+      ],
+      [
+        39.99999999999999,
+        0,
+        0
+      ],
+      [
+        59.999999999999986,
+        0,
+        0
+      ],
+      [
+        79.99999999999999,
+        0,
+        0
+      ],
+      [
+        99.99999999999999,
+        0,
+        0
+      ],
+      [
+        119.99999999999997,
+        0,
+        0
+      ],
+      [
+        25.32088886237957,
+        35.28362290192828,
+        0
+      ],
+      [
+        45.32088886237956,
+        35.28362290192828,
+        0
+      ],
+      [
+        65.32088886237956,
+        35.28362290192828,
+        0
+      ],
+      [
+        85.32088886237955,
+        35.28362290192828,
+        0
+      ],
+      [
+        105.32088886237955,
+        35.28362290192828,
+        0
+      ],
+      [
+        125.32088886237955,
+        35.28362290192828,
+        0
+      ],
+      [
+        145.32088886237955,
+        35.28362290192828,
+        0
+      ]
+    ],
+    "original_to_canonical": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "bars": [
+      {
+        "i": 0,
+        "j": 1,
+        "length0": 19.999999999999996,
+        "stiffness": 1.5000000000000002,
+        "source": "fold_edge:0"
+      },
+      {
+        "i": 7,
+        "j": 8,
+        "length0": 19.999999999999993,
+        "stiffness": 1.5000000000000004,
+        "source": "fold_edge:1"
+      },
+      {
+        "i": 1,
+        "j": 7,
+        "length0": 35.682571423193046,
+        "stiffness": 0.840746583092398,
+        "source": "fold_edge:2"
+      },
+      {
+        "i": 1,
+        "j": 2,
+        "length0": 19.999999999999996,
+        "stiffness": 1.5000000000000002,
+        "source": "fold_edge:3"
+      },
+      {
+        "i": 8,
+        "j": 9,
+        "length0": 20,
+        "stiffness": 1.5,
+        "source": "fold_edge:4"
+      },
+      {
+        "i": 2,
+        "j": 8,
+        "length0": 35.682571423193046,
+        "stiffness": 0.840746583092398,
+        "source": "fold_edge:5"
+      },
+      {
+        "i": 2,
+        "j": 3,
+        "length0": 19.999999999999993,
+        "stiffness": 1.5000000000000004,
+        "source": "fold_edge:6"
+      },
+      {
+        "i": 9,
+        "j": 10,
+        "length0": 19.999999999999986,
+        "stiffness": 1.500000000000001,
+        "source": "fold_edge:7"
+      },
+      {
+        "i": 3,
+        "j": 9,
+        "length0": 35.682571423193046,
+        "stiffness": 0.840746583092398,
+        "source": "fold_edge:8"
+      },
+      {
+        "i": 3,
+        "j": 4,
+        "length0": 20,
+        "stiffness": 1.5,
+        "source": "fold_edge:9"
+      },
+      {
+        "i": 10,
+        "j": 11,
+        "length0": 20,
+        "stiffness": 1.5,
+        "source": "fold_edge:10"
+      },
+      {
+        "i": 4,
+        "j": 10,
+        "length0": 35.682571423193046,
+        "stiffness": 0.840746583092398,
+        "source": "fold_edge:11"
+      },
+      {
+        "i": 4,
+        "j": 5,
+        "length0": 20,
+        "stiffness": 1.5,
+        "source": "fold_edge:12"
+      },
+      {
+        "i": 11,
+        "j": 12,
+        "length0": 20,
+        "stiffness": 1.5,
+        "source": "fold_edge:13"
+      },
+      {
+        "i": 5,
+        "j": 11,
+        "length0": 35.682571423193046,
+        "stiffness": 0.840746583092398,
+        "source": "fold_edge:14"
+      },
+      {
+        "i": 5,
+        "j": 6,
+        "length0": 19.999999999999986,
+        "stiffness": 1.500000000000001,
+        "source": "fold_edge:15"
+      },
+      {
+        "i": 12,
+        "j": 13,
+        "length0": 20,
+        "stiffness": 1.5,
+        "source": "fold_edge:16"
+      },
+      {
+        "i": 6,
+        "j": 12,
+        "length0": 35.682571423193046,
+        "stiffness": 0.840746583092398,
+        "source": "fold_edge:17"
+      },
+      {
+        "i": 0,
+        "j": 7,
+        "length0": 43.429039338516986,
+        "stiffness": 0.6907820310313233,
+        "source": "fold_edge:18"
+      },
+      {
+        "i": 1,
+        "j": 8,
+        "length0": 43.429039338516986,
+        "stiffness": 0.6907820310313233,
+        "source": "fold_edge:19"
+      },
+      {
+        "i": 2,
+        "j": 9,
+        "length0": 43.429039338516986,
+        "stiffness": 0.6907820310313233,
+        "source": "fold_edge:20"
+      },
+      {
+        "i": 3,
+        "j": 10,
+        "length0": 43.42903933851698,
+        "stiffness": 0.6907820310313234,
+        "source": "fold_edge:21"
+      },
+      {
+        "i": 4,
+        "j": 11,
+        "length0": 43.42903933851698,
+        "stiffness": 0.6907820310313234,
+        "source": "fold_edge:22"
+      },
+      {
+        "i": 5,
+        "j": 12,
+        "length0": 43.42903933851698,
+        "stiffness": 0.6907820310313234,
+        "source": "fold_edge:23"
+      },
+      {
+        "i": 6,
+        "j": 13,
+        "length0": 43.429039338516986,
+        "stiffness": 0.6907820310313233,
+        "source": "fold_edge:24"
+      }
+    ],
+    "hinges": [
+      {
+        "edge": [
+          1,
+          7
+        ],
+        "face_a": [
+          0,
+          1,
+          7
+        ],
+        "face_b": [
+          1,
+          8,
+          7
+        ],
+        "rest_angle": -1.4153150675090738,
+        "stiffness": 28.54605713855444,
+        "kind": "crease",
+        "assignment": "M",
+        "source": "fold_edge:2"
+      },
+      {
+        "edge": [
+          1,
+          8
+        ],
+        "face_a": [
+          1,
+          8,
+          7
+        ],
+        "face_b": [
+          1,
+          2,
+          8
+        ],
+        "rest_angle": 0.4307950927382738,
+        "stiffness": 34.74323147081359,
+        "kind": "crease",
+        "assignment": "V",
+        "source": "fold_edge:19"
+      },
+      {
+        "edge": [
+          2,
+          8
+        ],
+        "face_a": [
+          1,
+          2,
+          8
+        ],
+        "face_b": [
+          2,
+          9,
+          8
+        ],
+        "rest_angle": -1.415315067509074,
+        "stiffness": 28.54605713855444,
+        "kind": "crease",
+        "assignment": "M",
+        "source": "fold_edge:5"
+      },
+      {
+        "edge": [
+          2,
+          9
+        ],
+        "face_a": [
+          2,
+          9,
+          8
+        ],
+        "face_b": [
+          2,
+          3,
+          9
+        ],
+        "rest_angle": 0.4307950927382738,
+        "stiffness": 34.74323147081359,
+        "kind": "crease",
+        "assignment": "V",
+        "source": "fold_edge:20"
+      },
+      {
+        "edge": [
+          3,
+          9
+        ],
+        "face_a": [
+          2,
+          3,
+          9
+        ],
+        "face_b": [
+          3,
+          10,
+          9
+        ],
+        "rest_angle": -1.4153150675090742,
+        "stiffness": 28.54605713855444,
+        "kind": "crease",
+        "assignment": "M",
+        "source": "fold_edge:8"
+      },
+      {
+        "edge": [
+          3,
+          10
+        ],
+        "face_a": [
+          3,
+          10,
+          9
+        ],
+        "face_b": [
+          3,
+          4,
+          10
+        ],
+        "rest_angle": 0.4307950927382742,
+        "stiffness": 34.74323147081358,
+        "kind": "crease",
+        "assignment": "V",
+        "source": "fold_edge:21"
+      },
+      {
+        "edge": [
+          4,
+          10
+        ],
+        "face_a": [
+          3,
+          4,
+          10
+        ],
+        "face_b": [
+          4,
+          11,
+          10
+        ],
+        "rest_angle": -1.4153150675090742,
+        "stiffness": 28.54605713855444,
+        "kind": "crease",
+        "assignment": "M",
+        "source": "fold_edge:11"
+      },
+      {
+        "edge": [
+          4,
+          11
+        ],
+        "face_a": [
+          4,
+          11,
+          10
+        ],
+        "face_b": [
+          4,
+          5,
+          11
+        ],
+        "rest_angle": 0.43079509273827393,
+        "stiffness": 34.74323147081358,
+        "kind": "crease",
+        "assignment": "V",
+        "source": "fold_edge:22"
+      },
+      {
+        "edge": [
+          5,
+          11
+        ],
+        "face_a": [
+          4,
+          5,
+          11
+        ],
+        "face_b": [
+          5,
+          12,
+          11
+        ],
+        "rest_angle": -1.4153150675090742,
+        "stiffness": 28.54605713855444,
+        "kind": "crease",
+        "assignment": "M",
+        "source": "fold_edge:14"
+      },
+      {
+        "edge": [
+          5,
+          12
+        ],
+        "face_a": [
+          5,
+          12,
+          11
+        ],
+        "face_b": [
+          5,
+          6,
+          12
+        ],
+        "rest_angle": 0.43079509273827393,
+        "stiffness": 34.74323147081358,
+        "kind": "crease",
+        "assignment": "V",
+        "source": "fold_edge:23"
+      },
+      {
+        "edge": [
+          6,
+          12
+        ],
+        "face_a": [
+          5,
+          6,
+          12
+        ],
+        "face_b": [
+          6,
+          13,
+          12
+        ],
+        "rest_angle": -1.4153150675090742,
+        "stiffness": 28.54605713855444,
+        "kind": "crease",
+        "assignment": "M",
+        "source": "fold_edge:17"
+      }
+    ],
+    "triangles": [
+      [
+        0,
+        1,
+        7
+      ],
+      [
+        1,
+        8,
+        7
+      ],
+      [
+        1,
+        2,
+        8
+      ],
+      [
+        2,
+        9,
+        8
+      ],
+      [
+        2,
+        3,
+        9
+      ],
+      [
+        3,
+        10,
+        9
+      ],
+      [
+        3,
+        4,
+        10
+      ],
+      [
+        4,
+        11,
+        10
+      ],
+      [
+        4,
+        5,
+        11
+      ],
+      [
+        5,
+        12,
+        11
+      ],
+      [
+        5,
+        6,
+        12
+      ],
+      [
+        6,
+        13,
+        12
+      ]
+    ],
+    "metadata": {
+      "fold_weld_close_target": "kresling_cylinder_n6",
+      "generated_from": "scripts/make_kresling_foldweld.mjs (solver.js modelFromFold on flat dev)"
+    }
+  },
+  "nodes": [
+    {
+      "id": "v_b_0",
+      "original_index": 0,
+      "canonical_index": 0,
+      "dev": [
+        0,
+        0
+      ],
+      "rest3d": [
+        20,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "v_b_1",
+      "original_index": 1,
+      "canonical_index": 1,
+      "dev": [
+        19.999999999999996,
+        0
+      ],
+      "rest3d": [
+        10.000000000000002,
+        17.32050807568877,
+        0
+      ]
+    },
+    {
+      "id": "v_b_2",
+      "original_index": 2,
+      "canonical_index": 2,
+      "dev": [
+        39.99999999999999,
+        0
+      ],
+      "rest3d": [
+        -9.999999999999996,
+        17.320508075688775,
+        0
+      ]
+    },
+    {
+      "id": "v_b_3",
+      "original_index": 3,
+      "canonical_index": 3,
+      "dev": [
+        59.999999999999986,
+        0
+      ],
+      "rest3d": [
+        -20,
+        2.4492935982947065e-15,
+        0
+      ]
+    },
+    {
+      "id": "v_b_4",
+      "original_index": 4,
+      "canonical_index": 4,
+      "dev": [
+        79.99999999999999,
+        0
+      ],
+      "rest3d": [
+        -10.000000000000009,
+        -17.320508075688767,
+        0
+      ]
+    },
+    {
+      "id": "v_b_5",
+      "original_index": 5,
+      "canonical_index": 5,
+      "dev": [
+        99.99999999999999,
+        0
+      ],
+      "rest3d": [
+        10.000000000000002,
+        -17.32050807568877,
+        0
+      ]
+    },
+    {
+      "id": "v_b_6",
+      "original_index": 6,
+      "canonical_index": 6,
+      "dev": [
+        119.99999999999997,
+        0
+      ],
+      "rest3d": [
+        20,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "v_t_0",
+      "original_index": 7,
+      "canonical_index": 7,
+      "dev": [
+        25.32088886237957,
+        35.28362290192828
+      ],
+      "rest3d": [
+        3.4729635533386083,
+        19.69615506024416,
+        35
+      ]
+    },
+    {
+      "id": "v_t_1",
+      "original_index": 8,
+      "canonical_index": 8,
+      "dev": [
+        45.32088886237956,
+        35.28362290192828
+      ],
+      "rest3d": [
+        -15.320888862379558,
+        12.85575219373079,
+        35
+      ]
+    },
+    {
+      "id": "v_t_2",
+      "original_index": 9,
+      "canonical_index": 9,
+      "dev": [
+        65.32088886237956,
+        35.28362290192828
+      ],
+      "rest3d": [
+        -18.79385241571817,
+        -6.840402866513364,
+        35
+      ]
+    },
+    {
+      "id": "v_t_3",
+      "original_index": 10,
+      "canonical_index": 10,
+      "dev": [
+        85.32088886237955,
+        35.28362290192828
+      ],
+      "rest3d": [
+        -3.4729635533386065,
+        -19.69615506024416,
+        35
+      ]
+    },
+    {
+      "id": "v_t_4",
+      "original_index": 11,
+      "canonical_index": 11,
+      "dev": [
+        105.32088886237955,
+        35.28362290192828
+      ],
+      "rest3d": [
+        15.320888862379556,
+        -12.855752193730792,
+        35
+      ]
+    },
+    {
+      "id": "v_t_5",
+      "original_index": 12,
+      "canonical_index": 12,
+      "dev": [
+        125.32088886237955,
+        35.28362290192828
+      ],
+      "rest3d": [
+        18.793852415718167,
+        6.8404028665133785,
+        35
+      ]
+    },
+    {
+      "id": "v_t_6",
+      "original_index": 13,
+      "canonical_index": 13,
+      "dev": [
+        145.32088886237955,
+        35.28362290192828
+      ],
+      "rest3d": [
+        3.4729635533386083,
+        19.69615506024416,
+        35
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_bottom_0",
+      "vertices": [
+        "v_b_0",
+        "v_b_1"
+      ],
+      "canonical": [
+        0,
+        1
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_top_0",
+      "vertices": [
+        "v_t_0",
+        "v_t_1"
+      ],
+      "canonical": [
+        7,
+        8
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_diag_0",
+      "vertices": [
+        "v_b_1",
+        "v_t_0"
+      ],
+      "canonical": [
+        1,
+        7
+      ],
+      "assignment": "M",
+      "role": "crease",
+      "target_fold_angle_deg": -81.09158004954311,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_bottom_1",
+      "vertices": [
+        "v_b_1",
+        "v_b_2"
+      ],
+      "canonical": [
+        1,
+        2
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_top_1",
+      "vertices": [
+        "v_t_1",
+        "v_t_2"
+      ],
+      "canonical": [
+        8,
+        9
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_diag_1",
+      "vertices": [
+        "v_b_2",
+        "v_t_1"
+      ],
+      "canonical": [
+        2,
+        8
+      ],
+      "assignment": "M",
+      "role": "crease",
+      "target_fold_angle_deg": -81.09158004954313,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_bottom_2",
+      "vertices": [
+        "v_b_2",
+        "v_b_3"
+      ],
+      "canonical": [
+        2,
+        3
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_top_2",
+      "vertices": [
+        "v_t_2",
+        "v_t_3"
+      ],
+      "canonical": [
+        9,
+        10
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_diag_2",
+      "vertices": [
+        "v_b_3",
+        "v_t_2"
+      ],
+      "canonical": [
+        3,
+        9
+      ],
+      "assignment": "M",
+      "role": "crease",
+      "target_fold_angle_deg": -81.09158004954314,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_bottom_3",
+      "vertices": [
+        "v_b_3",
+        "v_b_4"
+      ],
+      "canonical": [
+        3,
+        4
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_top_3",
+      "vertices": [
+        "v_t_3",
+        "v_t_4"
+      ],
+      "canonical": [
+        10,
+        11
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_diag_3",
+      "vertices": [
+        "v_b_4",
+        "v_t_3"
+      ],
+      "canonical": [
+        4,
+        10
+      ],
+      "assignment": "M",
+      "role": "crease",
+      "target_fold_angle_deg": -81.09158004954314,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_bottom_4",
+      "vertices": [
+        "v_b_4",
+        "v_b_5"
+      ],
+      "canonical": [
+        4,
+        5
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_top_4",
+      "vertices": [
+        "v_t_4",
+        "v_t_5"
+      ],
+      "canonical": [
+        11,
+        12
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_diag_4",
+      "vertices": [
+        "v_b_5",
+        "v_t_4"
+      ],
+      "canonical": [
+        5,
+        11
+      ],
+      "assignment": "M",
+      "role": "crease",
+      "target_fold_angle_deg": -81.09158004954314,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_bottom_5",
+      "vertices": [
+        "v_b_5",
+        "v_b_6"
+      ],
+      "canonical": [
+        5,
+        6
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_top_5",
+      "vertices": [
+        "v_t_5",
+        "v_t_6"
+      ],
+      "canonical": [
+        12,
+        13
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_diag_5",
+      "vertices": [
+        "v_b_6",
+        "v_t_5"
+      ],
+      "canonical": [
+        6,
+        12
+      ],
+      "assignment": "M",
+      "role": "crease",
+      "target_fold_angle_deg": -81.09158004954314,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_column_0",
+      "vertices": [
+        "v_b_0",
+        "v_t_0"
+      ],
+      "canonical": [
+        0,
+        7
+      ],
+      "assignment": "M",
+      "role": "boundary",
+      "target_fold_angle_deg": -24.68274064885001,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_column_1",
+      "vertices": [
+        "v_b_1",
+        "v_t_1"
+      ],
+      "canonical": [
+        1,
+        8
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": 24.68274064884999,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_column_2",
+      "vertices": [
+        "v_b_2",
+        "v_t_2"
+      ],
+      "canonical": [
+        2,
+        9
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": 24.68274064884999,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_column_3",
+      "vertices": [
+        "v_b_3",
+        "v_t_3"
+      ],
+      "canonical": [
+        3,
+        10
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": 24.68274064885001,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_column_4",
+      "vertices": [
+        "v_b_4",
+        "v_t_4"
+      ],
+      "canonical": [
+        4,
+        11
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": 24.682740648849993,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_column_5",
+      "vertices": [
+        "v_b_5",
+        "v_t_5"
+      ],
+      "canonical": [
+        5,
+        12
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": 24.682740648849993,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_column_6",
+      "vertices": [
+        "v_b_6",
+        "v_t_6"
+      ],
+      "canonical": [
+        6,
+        13
+      ],
+      "assignment": "M",
+      "role": "boundary",
+      "target_fold_angle_deg": -24.68274064885001,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    }
+  ],
+  "weld_records": [
+    {
+      "id": "kresling_seam_001",
+      "type": "seam",
+      "join_label": "K1",
+      "weld_edges": [
+        "e_column_0",
+        "e_column_6"
+      ],
+      "vertex_pairs": [
+        [
+          "v_b_0",
+          "v_b_6"
+        ],
+        [
+          "v_t_0",
+          "v_t_6"
+        ]
+      ],
+      "edge_pairs": [
+        [
+          "e_column_0",
+          "e_column_6"
+        ]
+      ],
+      "fabrication_instruction": "Roll the flat strip into a cylinder and weld the column seam: join e_column_0 to e_column_6 edge-to-edge."
+    }
+  ],
+  "anchors": [
+    {
+      "id": "bottom_ring",
+      "label": "pin one bottom vertex",
+      "vertex_ids": [
+        "v_b_0"
+      ],
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "interaction_hints": {
+    "fold_weld_close": {
+      "default_weld_edges": [
+        "e_column_0",
+        "e_column_6"
+      ],
+      "expected_weld_pairs": [
+        [
+          0,
+          6
+        ],
+        [
+          6,
+          13
+        ]
+      ],
+      "result": "bistable_kresling_cylinder_n6"
+    }
+  }
+}

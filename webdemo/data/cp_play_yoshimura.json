@@ -1,0 +1,1574 @@
+{
+  "schema": "origami_design_playground_v1",
+  "schema_version": 1,
+  "name": "yoshimura_direct",
+  "description": "Yoshimura direct-built diamond strip",
+  "generator": "scripts/export_playground_json.py",
+  "default_progress": 0.0,
+  "provenance": {
+    "source": "sonnet_play",
+    "design_hash": "6e33a09a30c7d918505541114614fcc4b347274e8e9012dc46bf8b5f2bcaa1f6"
+  },
+  "units": {
+    "length": "mm",
+    "model_hinge_rest_angle": "radians",
+    "edges_target_fold_angle": "degrees"
+  },
+  "stiffness": {
+    "axial": 20.0,
+    "crease": 0.7,
+    "facet": 0.2,
+    "fold_angle_scale": 1.0,
+    "hinge_rest": "fold_angle"
+  },
+  "topology": {
+    "euler_characteristic": 1,
+    "original_nodes": 19,
+    "canonical_nodes": 19,
+    "weld_pair_count": 0,
+    "max_preweld_gap": 0.0
+  },
+  "model": {
+    "node_count": 19,
+    "positions0": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        24.0,
+        0.0,
+        0.0
+      ],
+      [
+        48.0,
+        0.0,
+        0.0
+      ],
+      [
+        72.0,
+        0.0,
+        0.0
+      ],
+      [
+        96.0,
+        0.0,
+        0.0
+      ],
+      [
+        120.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        24.0,
+        0.0
+      ],
+      [
+        24.0,
+        24.0,
+        0.0
+      ],
+      [
+        48.0,
+        24.0,
+        0.0
+      ],
+      [
+        72.0,
+        24.0,
+        0.0
+      ],
+      [
+        96.0,
+        24.0,
+        0.0
+      ],
+      [
+        120.0,
+        24.0,
+        0.0
+      ],
+      [
+        12.0,
+        12.0,
+        0.0
+      ],
+      [
+        36.0,
+        12.0,
+        0.0
+      ],
+      [
+        60.0,
+        12.0,
+        0.0
+      ],
+      [
+        84.0,
+        12.0,
+        0.0
+      ],
+      [
+        108.0,
+        12.0,
+        0.0
+      ],
+      [
+        0.0,
+        12.0,
+        0.0
+      ],
+      [
+        120.0,
+        12.0,
+        0.0
+      ]
+    ],
+    "original_positions": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        24.0,
+        0.0,
+        0.0
+      ],
+      [
+        48.0,
+        0.0,
+        0.0
+      ],
+      [
+        72.0,
+        0.0,
+        0.0
+      ],
+      [
+        96.0,
+        0.0,
+        0.0
+      ],
+      [
+        120.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        24.0,
+        0.0
+      ],
+      [
+        24.0,
+        24.0,
+        0.0
+      ],
+      [
+        48.0,
+        24.0,
+        0.0
+      ],
+      [
+        72.0,
+        24.0,
+        0.0
+      ],
+      [
+        96.0,
+        24.0,
+        0.0
+      ],
+      [
+        120.0,
+        24.0,
+        0.0
+      ],
+      [
+        12.0,
+        12.0,
+        0.0
+      ],
+      [
+        36.0,
+        12.0,
+        0.0
+      ],
+      [
+        60.0,
+        12.0,
+        0.0
+      ],
+      [
+        84.0,
+        12.0,
+        0.0
+      ],
+      [
+        108.0,
+        12.0,
+        0.0
+      ],
+      [
+        0.0,
+        12.0,
+        0.0
+      ],
+      [
+        120.0,
+        12.0,
+        0.0
+      ]
+    ],
+    "original_to_canonical": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "bars": [
+      {
+        "i": 0,
+        "j": 1,
+        "length0": 24.0,
+        "stiffness": 0.8333333333333334,
+        "source": "fold_edge:0"
+      },
+      {
+        "i": 6,
+        "j": 7,
+        "length0": 24.0,
+        "stiffness": 0.8333333333333334,
+        "source": "fold_edge:1"
+      },
+      {
+        "i": 1,
+        "j": 2,
+        "length0": 24.0,
+        "stiffness": 0.8333333333333334,
+        "source": "fold_edge:2"
+      },
+      {
+        "i": 7,
+        "j": 8,
+        "length0": 24.0,
+        "stiffness": 0.8333333333333334,
+        "source": "fold_edge:3"
+      },
+      {
+        "i": 2,
+        "j": 3,
+        "length0": 24.0,
+        "stiffness": 0.8333333333333334,
+        "source": "fold_edge:4"
+      },
+      {
+        "i": 8,
+        "j": 9,
+        "length0": 24.0,
+        "stiffness": 0.8333333333333334,
+        "source": "fold_edge:5"
+      },
+      {
+        "i": 3,
+        "j": 4,
+        "length0": 24.0,
+        "stiffness": 0.8333333333333334,
+        "source": "fold_edge:6"
+      },
+      {
+        "i": 9,
+        "j": 10,
+        "length0": 24.0,
+        "stiffness": 0.8333333333333334,
+        "source": "fold_edge:7"
+      },
+      {
+        "i": 4,
+        "j": 5,
+        "length0": 24.0,
+        "stiffness": 0.8333333333333334,
+        "source": "fold_edge:8"
+      },
+      {
+        "i": 10,
+        "j": 11,
+        "length0": 24.0,
+        "stiffness": 0.8333333333333334,
+        "source": "fold_edge:9"
+      },
+      {
+        "i": 0,
+        "j": 17,
+        "length0": 12.0,
+        "stiffness": 1.6666666666666667,
+        "source": "fold_edge:10"
+      },
+      {
+        "i": 17,
+        "j": 6,
+        "length0": 12.0,
+        "stiffness": 1.6666666666666667,
+        "source": "fold_edge:11"
+      },
+      {
+        "i": 5,
+        "j": 18,
+        "length0": 12.0,
+        "stiffness": 1.6666666666666667,
+        "source": "fold_edge:12"
+      },
+      {
+        "i": 18,
+        "j": 11,
+        "length0": 12.0,
+        "stiffness": 1.6666666666666667,
+        "source": "fold_edge:13"
+      },
+      {
+        "i": 12,
+        "j": 0,
+        "length0": 16.97056274847714,
+        "stiffness": 1.1785113019775793,
+        "source": "fold_edge:14"
+      },
+      {
+        "i": 12,
+        "j": 1,
+        "length0": 16.97056274847714,
+        "stiffness": 1.1785113019775793,
+        "source": "fold_edge:15"
+      },
+      {
+        "i": 12,
+        "j": 6,
+        "length0": 16.97056274847714,
+        "stiffness": 1.1785113019775793,
+        "source": "fold_edge:16"
+      },
+      {
+        "i": 12,
+        "j": 7,
+        "length0": 16.97056274847714,
+        "stiffness": 1.1785113019775793,
+        "source": "fold_edge:17"
+      },
+      {
+        "i": 13,
+        "j": 1,
+        "length0": 16.97056274847714,
+        "stiffness": 1.1785113019775793,
+        "source": "fold_edge:18"
+      },
+      {
+        "i": 13,
+        "j": 2,
+        "length0": 16.97056274847714,
+        "stiffness": 1.1785113019775793,
+        "source": "fold_edge:19"
+      },
+      {
+        "i": 13,
+        "j": 7,
+        "length0": 16.97056274847714,
+        "stiffness": 1.1785113019775793,
+        "source": "fold_edge:20"
+      },
+      {
+        "i": 13,
+        "j": 8,
+        "length0": 16.97056274847714,
+        "stiffness": 1.1785113019775793,
+        "source": "fold_edge:21"
+      },
+      {
+        "i": 14,
+        "j": 2,
+        "length0": 16.97056274847714,
+        "stiffness": 1.1785113019775793,
+        "source": "fold_edge:22"
+      },
+      {
+        "i": 14,
+        "j": 3,
+        "length0": 16.97056274847714,
+        "stiffness": 1.1785113019775793,
+        "source": "fold_edge:23"
+      },
+      {
+        "i": 14,
+        "j": 8,
+        "length0": 16.97056274847714,
+        "stiffness": 1.1785113019775793,
+        "source": "fold_edge:24"
+      },
+      {
+        "i": 14,
+        "j": 9,
+        "length0": 16.97056274847714,
+        "stiffness": 1.1785113019775793,
+        "source": "fold_edge:25"
+      },
+      {
+        "i": 15,
+        "j": 3,
+        "length0": 16.97056274847714,
+        "stiffness": 1.1785113019775793,
+        "source": "fold_edge:26"
+      },
+      {
+        "i": 15,
+        "j": 4,
+        "length0": 16.97056274847714,
+        "stiffness": 1.1785113019775793,
+        "source": "fold_edge:27"
+      },
+      {
+        "i": 15,
+        "j": 9,
+        "length0": 16.97056274847714,
+        "stiffness": 1.1785113019775793,
+        "source": "fold_edge:28"
+      },
+      {
+        "i": 15,
+        "j": 10,
+        "length0": 16.97056274847714,
+        "stiffness": 1.1785113019775793,
+        "source": "fold_edge:29"
+      },
+      {
+        "i": 16,
+        "j": 4,
+        "length0": 16.97056274847714,
+        "stiffness": 1.1785113019775793,
+        "source": "fold_edge:30"
+      },
+      {
+        "i": 16,
+        "j": 5,
+        "length0": 16.97056274847714,
+        "stiffness": 1.1785113019775793,
+        "source": "fold_edge:31"
+      },
+      {
+        "i": 16,
+        "j": 10,
+        "length0": 16.97056274847714,
+        "stiffness": 1.1785113019775793,
+        "source": "fold_edge:32"
+      },
+      {
+        "i": 16,
+        "j": 11,
+        "length0": 16.97056274847714,
+        "stiffness": 1.1785113019775793,
+        "source": "fold_edge:33"
+      },
+      {
+        "i": 12,
+        "j": 13,
+        "length0": 24.0,
+        "stiffness": 0.8333333333333334,
+        "source": "fold_edge:34"
+      },
+      {
+        "i": 13,
+        "j": 14,
+        "length0": 24.0,
+        "stiffness": 0.8333333333333334,
+        "source": "fold_edge:35"
+      },
+      {
+        "i": 14,
+        "j": 15,
+        "length0": 24.0,
+        "stiffness": 0.8333333333333334,
+        "source": "fold_edge:36"
+      },
+      {
+        "i": 15,
+        "j": 16,
+        "length0": 24.0,
+        "stiffness": 0.8333333333333334,
+        "source": "fold_edge:37"
+      },
+      {
+        "i": 17,
+        "j": 12,
+        "length0": 12.0,
+        "stiffness": 1.6666666666666667,
+        "source": "fold_edge:38"
+      },
+      {
+        "i": 16,
+        "j": 18,
+        "length0": 12.0,
+        "stiffness": 1.6666666666666667,
+        "source": "fold_edge:39"
+      }
+    ],
+    "hinges": [],
+    "triangles": [
+      [
+        0,
+        12,
+        17
+      ],
+      [
+        17,
+        12,
+        6
+      ],
+      [
+        5,
+        18,
+        16
+      ],
+      [
+        18,
+        11,
+        16
+      ],
+      [
+        0,
+        1,
+        12
+      ],
+      [
+        6,
+        7,
+        12
+      ],
+      [
+        1,
+        2,
+        13
+      ],
+      [
+        7,
+        8,
+        13
+      ],
+      [
+        2,
+        3,
+        14
+      ],
+      [
+        8,
+        9,
+        14
+      ],
+      [
+        3,
+        4,
+        15
+      ],
+      [
+        9,
+        10,
+        15
+      ],
+      [
+        4,
+        5,
+        16
+      ],
+      [
+        10,
+        11,
+        16
+      ],
+      [
+        12,
+        13,
+        1
+      ],
+      [
+        12,
+        13,
+        7
+      ],
+      [
+        13,
+        14,
+        2
+      ],
+      [
+        13,
+        14,
+        8
+      ],
+      [
+        14,
+        15,
+        3
+      ],
+      [
+        14,
+        15,
+        9
+      ],
+      [
+        15,
+        16,
+        4
+      ],
+      [
+        15,
+        16,
+        10
+      ]
+    ],
+    "weld_pairs": [],
+    "preweld_gaps": [],
+    "metadata": {
+      "source": "FOLD",
+      "axial_stiffness": 20.0,
+      "crease_stiffness": 0.7,
+      "facet_stiffness": 0.2,
+      "fold_angle_scale": 1.0,
+      "weld_strategy": "average"
+    }
+  },
+  "hinge_roles": [],
+  "nodes": [
+    {
+      "id": "b_0",
+      "original_index": 0,
+      "canonical_index": 0,
+      "dev": [
+        0.0,
+        0.0
+      ],
+      "rest3d": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "b_1",
+      "original_index": 1,
+      "canonical_index": 1,
+      "dev": [
+        24.0,
+        0.0
+      ],
+      "rest3d": [
+        24.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "b_2",
+      "original_index": 2,
+      "canonical_index": 2,
+      "dev": [
+        48.0,
+        0.0
+      ],
+      "rest3d": [
+        48.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "b_3",
+      "original_index": 3,
+      "canonical_index": 3,
+      "dev": [
+        72.0,
+        0.0
+      ],
+      "rest3d": [
+        72.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "b_4",
+      "original_index": 4,
+      "canonical_index": 4,
+      "dev": [
+        96.0,
+        0.0
+      ],
+      "rest3d": [
+        96.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "b_5",
+      "original_index": 5,
+      "canonical_index": 5,
+      "dev": [
+        120.0,
+        0.0
+      ],
+      "rest3d": [
+        120.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "t_0",
+      "original_index": 6,
+      "canonical_index": 6,
+      "dev": [
+        0.0,
+        24.0
+      ],
+      "rest3d": [
+        0.0,
+        24.0,
+        0.0
+      ]
+    },
+    {
+      "id": "t_1",
+      "original_index": 7,
+      "canonical_index": 7,
+      "dev": [
+        24.0,
+        24.0
+      ],
+      "rest3d": [
+        24.0,
+        24.0,
+        0.0
+      ]
+    },
+    {
+      "id": "t_2",
+      "original_index": 8,
+      "canonical_index": 8,
+      "dev": [
+        48.0,
+        24.0
+      ],
+      "rest3d": [
+        48.0,
+        24.0,
+        0.0
+      ]
+    },
+    {
+      "id": "t_3",
+      "original_index": 9,
+      "canonical_index": 9,
+      "dev": [
+        72.0,
+        24.0
+      ],
+      "rest3d": [
+        72.0,
+        24.0,
+        0.0
+      ]
+    },
+    {
+      "id": "t_4",
+      "original_index": 10,
+      "canonical_index": 10,
+      "dev": [
+        96.0,
+        24.0
+      ],
+      "rest3d": [
+        96.0,
+        24.0,
+        0.0
+      ]
+    },
+    {
+      "id": "t_5",
+      "original_index": 11,
+      "canonical_index": 11,
+      "dev": [
+        120.0,
+        24.0
+      ],
+      "rest3d": [
+        120.0,
+        24.0,
+        0.0
+      ]
+    },
+    {
+      "id": "m_0",
+      "original_index": 12,
+      "canonical_index": 12,
+      "dev": [
+        12.0,
+        12.0
+      ],
+      "rest3d": [
+        12.0,
+        12.0,
+        0.0
+      ]
+    },
+    {
+      "id": "m_1",
+      "original_index": 13,
+      "canonical_index": 13,
+      "dev": [
+        36.0,
+        12.0
+      ],
+      "rest3d": [
+        36.0,
+        12.0,
+        0.0
+      ]
+    },
+    {
+      "id": "m_2",
+      "original_index": 14,
+      "canonical_index": 14,
+      "dev": [
+        60.0,
+        12.0
+      ],
+      "rest3d": [
+        60.0,
+        12.0,
+        0.0
+      ]
+    },
+    {
+      "id": "m_3",
+      "original_index": 15,
+      "canonical_index": 15,
+      "dev": [
+        84.0,
+        12.0
+      ],
+      "rest3d": [
+        84.0,
+        12.0,
+        0.0
+      ]
+    },
+    {
+      "id": "m_4",
+      "original_index": 16,
+      "canonical_index": 16,
+      "dev": [
+        108.0,
+        12.0
+      ],
+      "rest3d": [
+        108.0,
+        12.0,
+        0.0
+      ]
+    },
+    {
+      "id": "m_L",
+      "original_index": 17,
+      "canonical_index": 17,
+      "dev": [
+        0.0,
+        12.0
+      ],
+      "rest3d": [
+        0.0,
+        12.0,
+        0.0
+      ]
+    },
+    {
+      "id": "m_R",
+      "original_index": 18,
+      "canonical_index": 18,
+      "dev": [
+        120.0,
+        12.0
+      ],
+      "rest3d": [
+        120.0,
+        12.0,
+        0.0
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_000",
+      "vertices": [
+        "b_0",
+        "b_1"
+      ],
+      "canonical": [
+        0,
+        1
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_001",
+      "vertices": [
+        "t_0",
+        "t_1"
+      ],
+      "canonical": [
+        6,
+        7
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_002",
+      "vertices": [
+        "b_1",
+        "b_2"
+      ],
+      "canonical": [
+        1,
+        2
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_003",
+      "vertices": [
+        "t_1",
+        "t_2"
+      ],
+      "canonical": [
+        7,
+        8
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_004",
+      "vertices": [
+        "b_2",
+        "b_3"
+      ],
+      "canonical": [
+        2,
+        3
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_005",
+      "vertices": [
+        "t_2",
+        "t_3"
+      ],
+      "canonical": [
+        8,
+        9
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_006",
+      "vertices": [
+        "b_3",
+        "b_4"
+      ],
+      "canonical": [
+        3,
+        4
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_007",
+      "vertices": [
+        "t_3",
+        "t_4"
+      ],
+      "canonical": [
+        9,
+        10
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_008",
+      "vertices": [
+        "b_4",
+        "b_5"
+      ],
+      "canonical": [
+        4,
+        5
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_009",
+      "vertices": [
+        "t_4",
+        "t_5"
+      ],
+      "canonical": [
+        10,
+        11
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_010",
+      "vertices": [
+        "b_0",
+        "m_L"
+      ],
+      "canonical": [
+        0,
+        17
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_011",
+      "vertices": [
+        "m_L",
+        "t_0"
+      ],
+      "canonical": [
+        6,
+        17
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_012",
+      "vertices": [
+        "b_5",
+        "m_R"
+      ],
+      "canonical": [
+        5,
+        18
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_013",
+      "vertices": [
+        "m_R",
+        "t_5"
+      ],
+      "canonical": [
+        11,
+        18
+      ],
+      "assignment": "B",
+      "role": "boundary",
+      "target_fold_angle_deg": 0.0,
+      "is_manufacturing_crease": false,
+      "is_simulation_hinge": false
+    },
+    {
+      "id": "e_014",
+      "vertices": [
+        "m_0",
+        "b_0"
+      ],
+      "canonical": [
+        0,
+        12
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": null,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_015",
+      "vertices": [
+        "m_0",
+        "b_1"
+      ],
+      "canonical": [
+        1,
+        12
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": null,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_016",
+      "vertices": [
+        "m_0",
+        "t_0"
+      ],
+      "canonical": [
+        6,
+        12
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": null,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_017",
+      "vertices": [
+        "m_0",
+        "t_1"
+      ],
+      "canonical": [
+        7,
+        12
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": null,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_018",
+      "vertices": [
+        "m_1",
+        "b_1"
+      ],
+      "canonical": [
+        1,
+        13
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": null,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_019",
+      "vertices": [
+        "m_1",
+        "b_2"
+      ],
+      "canonical": [
+        2,
+        13
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": null,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_020",
+      "vertices": [
+        "m_1",
+        "t_1"
+      ],
+      "canonical": [
+        7,
+        13
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": null,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_021",
+      "vertices": [
+        "m_1",
+        "t_2"
+      ],
+      "canonical": [
+        8,
+        13
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": null,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_022",
+      "vertices": [
+        "m_2",
+        "b_2"
+      ],
+      "canonical": [
+        2,
+        14
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": null,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_023",
+      "vertices": [
+        "m_2",
+        "b_3"
+      ],
+      "canonical": [
+        3,
+        14
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": null,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_024",
+      "vertices": [
+        "m_2",
+        "t_2"
+      ],
+      "canonical": [
+        8,
+        14
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": null,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_025",
+      "vertices": [
+        "m_2",
+        "t_3"
+      ],
+      "canonical": [
+        9,
+        14
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": null,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_026",
+      "vertices": [
+        "m_3",
+        "b_3"
+      ],
+      "canonical": [
+        3,
+        15
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": null,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_027",
+      "vertices": [
+        "m_3",
+        "b_4"
+      ],
+      "canonical": [
+        4,
+        15
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": null,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_028",
+      "vertices": [
+        "m_3",
+        "t_3"
+      ],
+      "canonical": [
+        9,
+        15
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": null,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_029",
+      "vertices": [
+        "m_3",
+        "t_4"
+      ],
+      "canonical": [
+        10,
+        15
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": null,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_030",
+      "vertices": [
+        "m_4",
+        "b_4"
+      ],
+      "canonical": [
+        4,
+        16
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": null,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_031",
+      "vertices": [
+        "m_4",
+        "b_5"
+      ],
+      "canonical": [
+        5,
+        16
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": null,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_032",
+      "vertices": [
+        "m_4",
+        "t_4"
+      ],
+      "canonical": [
+        10,
+        16
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": null,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_033",
+      "vertices": [
+        "m_4",
+        "t_5"
+      ],
+      "canonical": [
+        11,
+        16
+      ],
+      "assignment": "V",
+      "role": "crease",
+      "target_fold_angle_deg": null,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_034",
+      "vertices": [
+        "m_0",
+        "m_1"
+      ],
+      "canonical": [
+        12,
+        13
+      ],
+      "assignment": "M",
+      "role": "crease",
+      "target_fold_angle_deg": null,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_035",
+      "vertices": [
+        "m_1",
+        "m_2"
+      ],
+      "canonical": [
+        13,
+        14
+      ],
+      "assignment": "M",
+      "role": "crease",
+      "target_fold_angle_deg": null,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_036",
+      "vertices": [
+        "m_2",
+        "m_3"
+      ],
+      "canonical": [
+        14,
+        15
+      ],
+      "assignment": "M",
+      "role": "crease",
+      "target_fold_angle_deg": null,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_037",
+      "vertices": [
+        "m_3",
+        "m_4"
+      ],
+      "canonical": [
+        15,
+        16
+      ],
+      "assignment": "M",
+      "role": "crease",
+      "target_fold_angle_deg": null,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_038",
+      "vertices": [
+        "m_L",
+        "m_0"
+      ],
+      "canonical": [
+        12,
+        17
+      ],
+      "assignment": "M",
+      "role": "crease",
+      "target_fold_angle_deg": null,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    },
+    {
+      "id": "e_039",
+      "vertices": [
+        "m_4",
+        "m_R"
+      ],
+      "canonical": [
+        16,
+        18
+      ],
+      "assignment": "M",
+      "role": "crease",
+      "target_fold_angle_deg": null,
+      "is_manufacturing_crease": true,
+      "is_simulation_hinge": true
+    }
+  ],
+  "weld_records": [],
+  "anchors": [],
+  "push_candidates": [],
+  "interaction_hints": {
+    "flat_singular_rest": false,
+    "rest_energy": 0.0,
+    "suggested_nudge_amplitude": 0.0,
+    "note": "flat_singular_rest=true means positions0 is a perfectly flat sheet with non-zero hinge rest angles: the dihedral gradient is singular at z=0, so seed interactive solves with a small out-of-plane nudge"
+  }
+}

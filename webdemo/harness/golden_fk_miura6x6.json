@@ -1,0 +1,1177 @@
+{
+  "schema": "origami_h1_fk_oracle_v1",
+  "name": "miura_6x6_realised_tight_fk_oracle",
+  "owner": "StormyMendel",
+  "parent_task": "WindyVesalius msg 2682 H1 schema freeze",
+  "source": {
+    "golden_fk": "runs/tmp_a-dyn_20260613-165542/golden_fk_miura6x6.json",
+    "frames": "runs/tmp_a-dyn_20260613-165542/frames.json:miura_6x6.fk",
+    "driver_sample": "runs/tmp_a-dyn_20260613-165542/frames.json:miura_6x6.folded",
+    "teeth_fixture": "runs/tmp_a-dyn_20260613-165542/teeth_fk_miura6x6.json",
+    "source_schema": "golden_fk_miura6x6@1"
+  },
+  "policy": {
+    "tight_oracle": "realised model-equilibrium per-hinge dihedral from fkCoords",
+    "analytic_cross_check": "live load-time authentication; analytic exact values are not tight driver targets",
+    "coordinate_policy": "positions in samples are used only after Kabsch alignment or through intrinsic dihedral/branchId; no raw coordinate equality is allowed",
+    "cap_policy": "tight oracle comes from fkCoords fixed point; cap-state folded sample is only a comparison/teeth sample"
+  },
+  "fold_params": {
+    "rows": 6,
+    "cols": 6,
+    "a": 20,
+    "b": 30,
+    "angleDeg": 60,
+    "axialFoldDeg": 120
+  },
+  "tolerances": {
+    "tight_driver_max_dihedral_residual_deg": 1,
+    "tight_driver_rms_dihedral_residual_deg": 0.5,
+    "analytic_family_mean_deg": 2,
+    "kabsch_rms_rel": 0.005,
+    "oracle_max_bar_strain": 0.00025,
+    "driver_max_bar_strain": 0.001
+  },
+  "analytic_anchor": {
+    "axial_deg": 120,
+    "zigzag_deg": 147.7958,
+    "relation": "zigzag = 2*atan(tan(rho_axial/2)/cos(alpha))",
+    "axial_err_deg": 1.485,
+    "zigzag_err_deg": 0.594
+  },
+  "analytic_family_means_realised_deg": {
+    "zigzag": 147.201885733333,
+    "axial": 118.5153143
+  },
+  "branch_id": "--++--++--+-++--++--+---++--++--+-++--++--+---++--++--+-+-+-",
+  "footprint_bbox": [
+    97.0346,
+    96.828,
+    25.7608
+  ],
+  "max_bar_strain": 0.0001593,
+  "realised_per_hinge_dihedral_deg": [
+    {
+      "hinge": 0,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": -155.36178
+    },
+    {
+      "hinge": 1,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": -108.156536
+    },
+    {
+      "hinge": 2,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": 27.919052
+    },
+    {
+      "hinge": 3,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": 145.951346
+    },
+    {
+      "hinge": 4,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": 116.264447
+    },
+    {
+      "hinge": 5,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": -13.829872
+    },
+    {
+      "hinge": 6,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": -153.039838
+    },
+    {
+      "hinge": 7,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": -119.913075
+    },
+    {
+      "hinge": 8,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": 0.24508
+    },
+    {
+      "hinge": 9,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": 146.719094
+    },
+    {
+      "hinge": 10,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": 120.211619
+    },
+    {
+      "hinge": 11,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": -4.585293
+    },
+    {
+      "hinge": 12,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": -151.903351
+    },
+    {
+      "hinge": 13,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": -122.047748
+    },
+    {
+      "hinge": 14,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": -1.172964
+    },
+    {
+      "hinge": 15,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": 120.504764
+    },
+    {
+      "hinge": 16,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": -2.38107
+    },
+    {
+      "hinge": 17,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": -137.531639
+    },
+    {
+      "hinge": 18,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": 8.564737
+    },
+    {
+      "hinge": 19,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": 113.128737
+    },
+    {
+      "hinge": 20,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": 150.492479
+    },
+    {
+      "hinge": 21,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": 3.604402
+    },
+    {
+      "hinge": 22,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": -119.60224
+    },
+    {
+      "hinge": 23,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": -142.946482
+    },
+    {
+      "hinge": 24,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": 4.522473
+    },
+    {
+      "hinge": 25,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": 117.936438
+    },
+    {
+      "hinge": 26,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": 151.911704
+    },
+    {
+      "hinge": 27,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": 4.293274
+    },
+    {
+      "hinge": 28,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": -120.690042
+    },
+    {
+      "hinge": 29,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": -143.90569
+    },
+    {
+      "hinge": 30,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": 3.565801
+    },
+    {
+      "hinge": 31,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": 118.969844
+    },
+    {
+      "hinge": 32,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": 4.495413
+    },
+    {
+      "hinge": 33,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": -120.350939
+    },
+    {
+      "hinge": 34,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": -147.907338
+    },
+    {
+      "hinge": 35,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": -117.383065
+    },
+    {
+      "hinge": 36,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": 0.264889
+    },
+    {
+      "hinge": 37,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": 145.051512
+    },
+    {
+      "hinge": 38,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": 116.849818
+    },
+    {
+      "hinge": 39,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": -1.445279
+    },
+    {
+      "hinge": 40,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": -149.374442
+    },
+    {
+      "hinge": 41,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": -118.560831
+    },
+    {
+      "hinge": 42,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": -0.812966
+    },
+    {
+      "hinge": 43,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": 145.011038
+    },
+    {
+      "hinge": 44,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": 118.438931
+    },
+    {
+      "hinge": 45,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": -2.07827
+    },
+    {
+      "hinge": 46,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": -150.058903
+    },
+    {
+      "hinge": 47,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": -119.334838
+    },
+    {
+      "hinge": 48,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": -1.691753
+    },
+    {
+      "hinge": 49,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": 119.638827
+    },
+    {
+      "hinge": 50,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": -2.333191
+    },
+    {
+      "hinge": 51,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": -143.639842
+    },
+    {
+      "hinge": 52,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": 3.567928
+    },
+    {
+      "hinge": 53,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": 117.285538
+    },
+    {
+      "hinge": 54,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": 149.19272
+    },
+    {
+      "hinge": 55,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": 2.176233
+    },
+    {
+      "hinge": 56,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": -119.935089
+    },
+    {
+      "hinge": 57,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": -144.26262
+    },
+    {
+      "hinge": 58,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": 3.052845
+    },
+    {
+      "hinge": 59,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": 118.376363
+    },
+    {
+      "hinge": 60,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": 150.003315
+    },
+    {
+      "hinge": 61,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": 2.274694
+    },
+    {
+      "hinge": 62,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": -120.0216
+    },
+    {
+      "hinge": 63,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": -145.177295
+    },
+    {
+      "hinge": 64,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": 2.848213
+    },
+    {
+      "hinge": 65,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": 119.476486
+    },
+    {
+      "hinge": 66,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": 1.959911
+    },
+    {
+      "hinge": 67,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": -121.102904
+    },
+    {
+      "hinge": 68,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": -147.915187
+    },
+    {
+      "hinge": 69,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": -119.954667
+    },
+    {
+      "hinge": 70,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": -0.022246
+    },
+    {
+      "hinge": 71,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": 146.739789
+    },
+    {
+      "hinge": 72,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": 119.800613
+    },
+    {
+      "hinge": 73,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": -0.119676
+    },
+    {
+      "hinge": 74,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": -148.905945
+    },
+    {
+      "hinge": 75,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": -118.801968
+    },
+    {
+      "hinge": 76,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": -0.840314
+    },
+    {
+      "hinge": 77,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": 145.771646
+    },
+    {
+      "hinge": 78,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": 117.926665
+    },
+    {
+      "hinge": 79,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": -1.569618
+    },
+    {
+      "hinge": 80,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": -149.337488
+    },
+    {
+      "hinge": 81,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": -117.083405
+    },
+    {
+      "hinge": 82,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": -0.666012
+    },
+    {
+      "hinge": 83,
+      "kind": "crease",
+      "family": "axial",
+      "dihedralDeg": 117.711392
+    },
+    {
+      "hinge": 84,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": -2.951321
+    },
+    {
+      "hinge": 85,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": -147.387478
+    },
+    {
+      "hinge": 86,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": 12.501938
+    },
+    {
+      "hinge": 87,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": 147.102863
+    },
+    {
+      "hinge": 88,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": 0.325271
+    },
+    {
+      "hinge": 89,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": -143.895038
+    },
+    {
+      "hinge": 90,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": -0.48241
+    },
+    {
+      "hinge": 91,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": 145.978215
+    },
+    {
+      "hinge": 92,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": 2.761804
+    },
+    {
+      "hinge": 93,
+      "kind": "crease",
+      "family": "zigzag",
+      "dihedralDeg": -143.580495
+    },
+    {
+      "hinge": 94,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": -0.45461
+    },
+    {
+      "hinge": 95,
+      "kind": "facet_bend",
+      "family": "facet",
+      "dihedralDeg": 2.161253
+    }
+  ],
+  "samples": {
+    "kabsch_reference_positions": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        6.976279731915,
+        9.843374664323,
+        15.95116852631
+      ],
+      [
+        14.542254530944,
+        11.341602688614,
+        -2.502376352759
+      ],
+      [
+        27.034146737208,
+        12.329407458191,
+        13.084978018411
+      ],
+      [
+        35.955989743864,
+        11.720679606464,
+        -4.805261558623
+      ],
+      [
+        48.535819075891,
+        11.216544785506,
+        10.734492074646
+      ],
+      [
+        57.656391389955,
+        10.542429465912,
+        -7.05211727804
+      ],
+      [
+        19.082915469729,
+        22.859908607556,
+        -3.643586680723
+      ],
+      [
+        32.134237534016,
+        25.504324700791,
+        11.278887949684
+      ],
+      [
+        41.956309412881,
+        23.026656473907,
+        -5.964098764861
+      ],
+      [
+        54.477267187434,
+        23.937647439762,
+        9.605483498093
+      ],
+      [
+        63.997536103108,
+        21.937334919182,
+        -7.867189583787
+      ],
+      [
+        76.45102759741,
+        21.798918421366,
+        7.781849836509
+      ],
+      [
+        85.860817290988,
+        20.387026695311,
+        -9.809615327945
+      ],
+      [
+        -5.804539891944,
+        39.582242676085,
+        -4.648150000835
+      ],
+      [
+        5.870510581093,
+        39.992847945994,
+        11.585251915807
+      ],
+      [
+        16.300526795555,
+        38.564051180714,
+        -5.42097179978
+      ],
+      [
+        28.118489254717,
+        38.213281866463,
+        10.710245944113
+      ],
+      [
+        38.363860748391,
+        37.454444528707,
+        -6.450418870384
+      ],
+      [
+        50.253516607173,
+        36.30525563535,
+        9.590825374947
+      ],
+      [
+        60.440744599932,
+        36.167631161052,
+        -7.619775845054
+      ],
+      [
+        21.788648243929,
+        51.237447665379,
+        -6.305509656686
+      ],
+      [
+        33.500219651125,
+        51.56850608483,
+        9.903252039294
+      ],
+      [
+        44.115789015945,
+        49.708065161798,
+        -6.945725447974
+      ],
+      [
+        55.836634473254,
+        49.608073075733,
+        9.258594561593
+      ],
+      [
+        66.343016055443,
+        48.216677969546,
+        -7.703833067768
+      ],
+      [
+        78.032166633193,
+        47.58297443628,
+        8.511661791709
+      ],
+      [
+        88.507770031821,
+        46.725408361681,
+        -8.503848751285
+      ],
+      [
+        -3.404916572948,
+        67.514761800658,
+        -6.889757984087
+      ],
+      [
+        7.698245350755,
+        66.869148490699,
+        9.732658477413
+      ],
+      [
+        18.690813559086,
+        65.623942118141,
+        -6.927386529459
+      ],
+      [
+        29.899316707675,
+        64.674725308733,
+        9.610025141684
+      ],
+      [
+        40.795600571894,
+        63.924992164443,
+        -7.142537681358
+      ],
+      [
+        52.009887410781,
+        62.486543270554,
+        9.355442529845
+      ],
+      [
+        62.816852041438,
+        62.181692972224,
+        -7.470392892315
+      ],
+      [
+        24.659827537798,
+        78.110598552122,
+        -7.176871072721
+      ],
+      [
+        35.761911762824,
+        77.472771826281,
+        9.446395630486
+      ],
+      [
+        46.768640022441,
+        76.190217833339,
+        -7.203983754667
+      ],
+      [
+        57.879541030176,
+        75.500407013399,
+        9.411896996161
+      ],
+      [
+        68.958501796778,
+        74.266301994913,
+        -7.194085182479
+      ],
+      [
+        80.096076172682,
+        73.031657520926,
+        9.372468707085
+      ],
+      [
+        91.23008007186,
+        71.804733334184,
+        -7.196420246693
+      ],
+      [
+        1.242728489879,
+        96.828029723127,
+        -8.315865840285
+      ],
+      [
+        9.953048801193,
+        92.764990451035,
+        9.223290475201
+      ],
+      [
+        21.014673929488,
+        91.574556424599,
+        -7.396546018634
+      ],
+      [
+        32.207075757432,
+        91.019468100512,
+        9.168824998817
+      ],
+      [
+        43.762815340148,
+        90.550342435524,
+        -7.148138793406
+      ],
+      [
+        54.981625902455,
+        89.44008876721,
+        9.371385876236
+      ],
+      [
+        66.506736194253,
+        88.796318183198,
+        -6.96143669004
+      ]
+    ],
+    "driver_folded_positions": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        6.906061625198,
+        10.251695665266,
+        15.724679893626
+      ],
+      [
+        14.426917609827,
+        11.400820893616,
+        -2.772478996904
+      ],
+      [
+        26.920713798958,
+        12.678503894884,
+        12.789984890927
+      ],
+      [
+        35.81792174405,
+        11.664134911991,
+        -5.09340388481
+      ],
+      [
+        48.399013417149,
+        11.408783748918,
+        10.45034013784
+      ],
+      [
+        57.50423963705,
+        10.312843228478,
+        -7.322999785944
+      ],
+      [
+        18.980260512013,
+        22.880025075608,
+        -4.139600241956
+      ],
+      [
+        32.06917448613,
+        25.796041693263,
+        10.702949499645
+      ],
+      [
+        41.879538958718,
+        22.915498367499,
+        -6.485854130384
+      ],
+      [
+        54.415480414688,
+        24.074860545538,
+        9.054848030515
+      ],
+      [
+        63.915415842772,
+        21.651543572124,
+        -8.37572112822
+      ],
+      [
+        76.375027488662,
+        21.757414540703,
+        7.268807545569
+      ],
+      [
+        85.766598921113,
+        19.925974962186,
+        -10.293821514287
+      ],
+      [
+        -5.771123821912,
+        39.779124133526,
+        -5.509766346814
+      ],
+      [
+        5.909043835235,
+        40.463008916926,
+        10.709176583609
+      ],
+      [
+        16.324536084846,
+        38.620482958951,
+        -6.264283031486
+      ],
+      [
+        28.142970691558,
+        38.531443385395,
+        9.870967274063
+      ],
+      [
+        38.377725408792,
+        37.35265692021,
+        -7.272330971583
+      ],
+      [
+        50.262555388123,
+        36.451283430597,
+        8.78832943638
+      ],
+      [
+        60.440884065159,
+        35.897323492026,
+        -8.419315212119
+      ],
+      [
+        21.879522748001,
+        51.267849085844,
+        -7.407589613611
+      ],
+      [
+        33.603284467609,
+        51.845837100448,
+        8.785813199851
+      ],
+      [
+        44.207485051719,
+        49.564726715546,
+        -8.018614155199
+      ],
+      [
+        55.93529016976,
+        49.710908410459,
+        8.18164578949
+      ],
+      [
+        66.430804657149,
+        47.893785157568,
+        -8.747431926722
+      ],
+      [
+        78.120717408688,
+        47.504595221818,
+        7.476022883445
+      ],
+      [
+        88.586473162891,
+        46.223411848071,
+        -9.519054520589
+      ],
+      [
+        -3.165966174478,
+        67.756898510242,
+        -8.328318164632
+      ],
+      [
+        7.934309329651,
+        67.359385524766,
+        8.303375328001
+      ],
+      [
+        18.915053329211,
+        65.687086004974,
+        -8.327268673653
+      ],
+      [
+        30.116914006564,
+        64.983403337535,
+        8.226791253469
+      ],
+      [
+        41.005770058203,
+        63.808349309475,
+        -8.50676400403
+      ],
+      [
+        52.20930256282,
+        62.614415338456,
+        8.018197989277
+      ],
+      [
+        63.01046598725,
+        61.885758917919,
+        -8.798506955324
+      ],
+      [
+        24.981972363331,
+        78.12429413186,
+        -8.828694609313
+      ],
+      [
+        36.081195140761,
+        77.732626158655,
+        7.804141718395
+      ],
+      [
+        47.076629304711,
+        76.023559393286,
+        -8.814889106583
+      ],
+      [
+        58.183188145814,
+        75.57920228328,
+        7.812192278484
+      ],
+      [
+        69.251597770528,
+        73.920522456312,
+        -8.763864475382
+      ],
+      [
+        80.380726494788,
+        72.927944143224,
+        7.824422373316
+      ],
+      [
+        91.502973701784,
+        71.27606432232,
+        -8.715465154118
+      ],
+      [
+        1.728204501322,
+        97.01743803646,
+        -10.349660063373
+      ],
+      [
+        10.404792260566,
+        93.23743547611,
+        7.269289700588
+      ],
+      [
+        21.454088836105,
+        91.61728469516,
+        -9.322143115205
+      ],
+      [
+        32.641842086293,
+        91.304369439057,
+        7.252974068354
+      ],
+      [
+        44.193225778139,
+        90.411427110522,
+        -9.049212814416
+      ],
+      [
+        55.403788418474,
+        89.541918994327,
+        7.490786170224
+      ],
+      [
+        66.922195973191,
+        88.47396012662,
+        -8.824472121432
+      ]
+    ]
+  },
+  "teeth_reference": {
+    "schema": "teeth_fk_miura6x6@2",
+    "source": "runs/tmp_a-dyn_20260613-165542/teeth_fk_miura6x6.json",
+    "note": "Imported case outcomes only; this fixture's analytic_anchor and tolerances remain authoritative.",
+    "driver_vs_oracle": [
+      {
+        "name": "rigid_move",
+        "expect": "PASS",
+        "max_dihedral_diff_deg": 5.68e-14,
+        "pass": true,
+        "proves": "descriptor intrinsic (Kabsch footprint, not raw coords)"
+      },
+      {
+        "name": "wrong_branch",
+        "expect": "FAIL",
+        "max_dihedral_diff_deg": 310.7,
+        "fails": true,
+        "proves": "sign-flip degeneracy caught"
+      },
+      {
+        "name": "partial_fold",
+        "expect": "FAIL",
+        "max_dihedral_diff_deg": 62.9,
+        "fails": true,
+        "proves": "amplitude/partial-fold degeneracy caught"
+      }
+    ],
+    "cross_check": [
+      {
+        "name": "true_miura",
+        "expect": "PASS",
+        "residual_deg": 0.32,
+        "pass": true,
+        "proves": "realised zigzag follows rigid-Miura closed form (anchor genuine)"
+      },
+      {
+        "name": "scrambled_non_miura",
+        "expect": "FAIL",
+        "residual_deg": 28.36,
+        "fails": true,
+        "proves": "analytic-match assert is non-vacuous"
+      }
+    ]
+  },
+  "expected_teeth": {
+    "wrong_branch_driver_oracle_fail": true,
+    "partial_fold_driver_oracle_fail": true,
+    "rigid_transform_driver_oracle_pass": true,
+    "bad_analytic_anchor_cross_check_fail": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "refined_staggered_sector_band_manifest_v1",
+  "source_model": "tests/fixtures/kresling_refined_L1/source_model.json",
+  "state_a": "tests/fixtures/kresling_refined_L1/state_A_relaxed.json",
+  "state_b": "tests/fixtures/kresling_refined_L1/state_B_relaxed.json",
+  "facet_kb_kc": 10.0,
+  "internal_bar_ea_scale": 0.1,
+  "band_count": 17,
+  "stagger_lag": 0.4,
+  "stagger_lead": 0,
+  "sector_nodes": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "schedule": "alpha_i(t)=clamp((t - order_i*lag/(N-1))/(1-lag), 0, 1)"
+}

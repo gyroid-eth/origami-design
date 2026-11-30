@@ -1,0 +1,49 @@
+name: Deploy Live Demo (GitHub Pages)
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "webdemo/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage static Playground site
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp -R webdemo/. _site/
+          # Exclude local-only Node servers and test scripts from static hosting
+          rm -rf _site/twin-server _site/analyze-server _site/harness
+          rm -f _site/serve.mjs _site/dev_servers.sh _site/state_bridge.mjs _site/headless_session.mjs _site/test_*.mjs
+          # Make root URL open the main Origami Physics Playground directly
+          cp _site/playground.html _site/index.html
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
