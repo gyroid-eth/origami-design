@@ -876,7 +876,7 @@ export class DurableDocumentHost {
     this.hostname = options.hostname || osHostname();
     this.handoffDir = options.handoffDir || null;
     this.faultInjector = options.faultInjector || null;
-    this.lockfPath = options.lockfPath || "/usr/bin/lockf";
+    this.lockfPath = options.lockfPath;
     this.machine = null;
     this.lock = null;
     this.documents = new Map();
